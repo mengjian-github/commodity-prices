@@ -937,6 +937,7 @@
   ],
   "footerNote": "Independent site; not affiliated with the World Bank. Pink Sheet data reused under CC BY 4.0 with attribution. Historical monthly averages only — no forecasts or investment advice.",
   "contactEmail": "hello@commodityprices.org",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -944,7 +945,6 @@
       "google_sign_in"
     ]
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-DCJ8N146XJ",
     "clarity": "zwjjqi7fam",

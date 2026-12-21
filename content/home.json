@@ -31,7 +31,7 @@
         },
         {
           "title": "Gaps are shown",
-          "body": "The Pink Sheet reports month-end data published early the following month, so a missing month stays visible as a labelled gap with the reason, never filled with a guess."
+          "body": "A missing month stays visible as a labelled gap with the reason, never filled with a guess."
         }
       ],
       "table": {
@@ -117,11 +117,19 @@
       "items": [
         {
           "title": "Not a quote or an opinion",
-          "body": "No live or intraday quotes, no forecasts and no investment advice. This site adds only conversions, history views and exports to the monthly averages."
-        }
-      ]
+      "body": "No live or intraday quotes, no forecasts and no investment advice. This site adds only conversions, history views and exports to the monthly averages."
     }
-  ],
+  ]
+  }
+],
+"closing": {
+  "heading": "Check a commodity price now",
+  "note": "Pick a commodity and a month and this dashboard shows the official monthly average price as the World Bank's Pink Sheet publishes it, free and with no account.",
+  "action": {
+    "label": "Check the dashboard",
+    "href": "#tool"
+  }
+},
   "faq": [
     {
       "question": "Is this a live commodity price feed?",
@@ -137,8 +145,8 @@
     },
     {
       "question": "Do I need an account to use the tools?",
-      "answer": "No. Every dashboard, conversion and CSV export runs anonymously in your browser. An optional Pro plan adds saved views, update emails and batch export, but the [free tools](/) are not limited versions of it."
-    },
+      "answer": "No. Every dashboard, conversion and CSV export runs anonymously in your browser. An optional Pro plan adds saved views, update emails and batch export, but the [free tools](/) are not limited versions of it. Questions about the site itself go through the [contact form](/contact/)."
+  },
     {
       "question": "Can I convert US$ per tonne to US$ per kilogram?",
       "answer": "Yes. The converter divides a tonne price by 1,000, so 8,500 US$ per tonne is 8.50 US$ per kilogram. Coffee is published in US$ per kilogram already, so no conversion is needed."
