@@ -188,7 +188,7 @@
       },
       {
         "@type": "SoftwareApplication",
-        "name": "Commodity Prices dashboard",
+        "name": "Commodity Prices",
         "applicationCategory": "BusinessApplication",
         "operatingSystem": "Web",
         "offers": {
