@@ -107,7 +107,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
         <div className="container">
           <section className="tool-hero" id="tool">
             <h1>{content.h1}</h1>
-            <p className="tool-lede">{content.heroText}</p>
+            <p className="tool-lede">{renderCopy(content.heroText)}</p>
 
             <div
               className="tool-panel"
@@ -197,7 +197,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           {content.sections.map((section) => (
             <section key={section.id} id={section.id} className="page-section">
               <h2>{section.title}</h2>
-              <p>{section.body}</p>
+              <p>{renderCopy(section.body)}</p>
               {section.items && (
                 <ul className="points">
                   {section.items.map((item) => (
@@ -242,7 +242,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                 {content.faq.map((item) => (
                   <div key={item.question} className="faq-item">
                     <dt>{item.question}</dt>
-                    <dd>{item.answer}</dd>
+                    <dd>{renderCopy(item.answer)}</dd>
                   </div>
                 ))}
               </dl>
@@ -253,4 +253,22 @@ export default function HomePage({ content, config }: NativeRouteProps) {
       <SiteFooter config={config} />
     </>
   );
+}
+
+
+function renderCopy(value: string) {
+  const text = String(value ?? "");
+  const chunks = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)\s]+\))/g);
+  return chunks.map((chunk, index) => {
+    const bold = /^\*\*([^*]+)\*\*$/.exec(chunk);
+    if (bold) return <strong key={index}>{bold[1]}</strong>;
+    const link = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(chunk);
+    if (!link) return chunk;
+    const label = link[1];
+    const href = link[2];
+    if (href.startsWith("https://")) {
+      return <a key={index} href={href} data-prose-link="" rel="nofollow noopener" target="_blank">{label}</a>;
+    }
+    return <a key={index} href={href} data-prose-link="">{label}</a>;
+  });
 }
