@@ -794,13 +794,6 @@
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in"
-    ]
-  },
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -943,6 +936,13 @@
     }
   ],
   "footerNote": "Independent site; not affiliated with the World Bank. Pink Sheet data reused under CC BY 4.0 with attribution. Historical monthly averages only — no forecasts or investment advice.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in"
+    ]
+  },
   "analyticsTags": {
     "ga4": "G-DCJ8N146XJ",
     "clarity": "zwjjqi7fam",
