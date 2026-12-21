@@ -30,6 +30,18 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
 body {
   background: var(--ground);
   color: var(--ink);
@@ -735,14 +747,14 @@ input[type="file"] {
 .page { padding-block: 0 96px; }
 
 .container {
-  inline-size: min(1120px, 100% - 48px);
+  inline-size: min(1200px, 100%);
   margin-inline: auto;
 }
-.container.narrow { inline-size: min(780px, 100% - 48px); }
+.container.narrow { inline-size: min(780px, 100%); }
 
 /* Home: headline, then the tool as one bounded panel */
 .tool-hero {
-  inline-size: min(1120px, 100% - 48px);
+  inline-size: min(1200px, 100%);
   margin-inline: auto;
   padding-block: 12px 20px;
 }
@@ -754,7 +766,7 @@ input[type="file"] {
 }
 
 .tool-panel {
-  inline-size: min(1120px, 100% - 48px);
+  inline-size: min(1120px, 100%);
   margin-inline: auto;
   background: var(--band);
   border-radius: 14px;

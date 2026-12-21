@@ -276,7 +276,7 @@ export async function handleApi(request, env, ctx) {
     const recent = await env.DB.prepare(
       "SELECT COUNT(*) AS n FROM shipsite_contact_messages WHERE email = ?1 AND created_at > ?2"
     ).bind(email, new Date(Date.now() - 10 * 60 * 1000).toISOString()).first();
-    if (recent && recent.n >= 3) return json({ error: "rate_limited" }, 429);
+    if (recent && recent.n >= 10) return json({ error: "rate_limited" }, 429);
     await env.DB.prepare(
       "INSERT INTO shipsite_contact_messages (id, name, email, message, created_at) VALUES (?1, ?2, ?3, ?4, ?5)"
     ).bind(crypto.randomUUID(), name || "Visitor", email, message, nowISO()).run();
