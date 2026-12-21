@@ -1,0 +1,52 @@
+{
+  "title": "Contact — Commodity Prices",
+  "description": "Write to Commodity Prices about a figure that looks wrong, a missing commodity or feature, a billing question, or a privacy request.",
+  "h1": "Contact Commodity Prices",
+  "heroText": "Use the form below to reach the site's owner. Messages are read by a person, not an automated queue, and a reply needs the details listed under each subject.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-to-write-about",
+      "title": "What to write about",
+      "body": "Four kinds of messages reach this site most often. Whichever yours is, include enough detail to act on it.",
+      "items": [
+        {
+          "title": "A figure that looks wrong",
+          "body": "Name the commodity, the month, the value shown and the value you expected. Corrections are checked against the source file and logged on the updates page."
+        },
+        {
+          "title": "A missing commodity or feature",
+          "body": "Say what you were trying to do and which series or export format would have helped. Requests shape what future dataset versions add."
+        },
+        {
+          "title": "A billing question",
+          "body": "For a question about a Pro subscription or a charge, include the date of the charge. Refund cases are handled under the refund policy, linked from the [pricing page](/pricing/)."
+        },
+        {
+          "title": "A privacy request",
+          "body": "Ask for details or deletion of any personal data held about you. What is and is not held is described in the privacy policy."
+        }
+      ]
+    },
+    {
+      "id": "response-time",
+      "title": "When to expect a reply",
+      "body": "Pro subscribers get a reply within 2 days. Other messages are answered as soon as the owner can read them; there is no paid support queue to jump ahead of."
+    },
+    {
+      "id": "what-we-cannot-help-with",
+      "title": "What this site cannot help with",
+      "body": "The site publishes historical monthly averages only. It cannot give investment advice, forecasts, or live intraday quotes, and messages asking for a price prediction will not receive one."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Contact Commodity Prices",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Commodity Prices",
+      "url": "https://commodityprices.org/"
+    }
+  }
+}

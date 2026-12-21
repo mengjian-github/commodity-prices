@@ -1,0 +1,105 @@
+{
+  "title": "Dataset Updates & Release Notes — Commodity Prices",
+  "description": "Release notes for the monthly dataset behind Commodity Prices: release cadence, data lag, corrections, and source attribution for every series.",
+  "h1": "Dataset updates & release notes",
+  "heroText": "This page records every change to the monthly dataset behind Commodity Prices: new releases, corrections to past values, and notes on coverage. The numbers on the dashboard come from the World Bank's Pink Sheet monthly commodity data, and each release notes exactly what was added or revised. For what the dashboard shows, see [the price history dashboard](/).",
+  "ctas": [
+    {
+      "label": "Browse the price history",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-updates-work",
+      "title": "How updates work",
+      "body": "The underlying World Bank Pink Sheet monthly commodity tables are re-read each time this site's dataset is rebuilt, and each rebuild gets a version number. The newest version is what the dashboard serves until the next rebuild.",
+      "items": [
+        {
+          "title": "Release notes, not a schedule",
+          "body": "Each rebuild of the dataset produces a release note here: what was reloaded, what changed and what was corrected. No publication calendar is promised in advance."
+        },
+        {
+          "title": "Versioned datasets",
+          "body": "Every version is stored, so a chart or CSV export can be reproduced even after the dataset moves on."
+        },
+        {
+          "title": "Coverage",
+          "body": "The first releases carry copper price, aluminum price, green coffee price and wheat price series. More commodities are added version by version, announced here."
+        }
+      ]
+    },
+    {
+      "id": "data-lag",
+      "title": "Data lag and benchmark definitions",
+      "body": "Monthly averages are published with a lag: the most recent month available in the Pink Sheet typically appears here weeks after that month ends. Every series carries its benchmark definition, its original unit, and its source URL, so you always know what the number measures.",
+      "items": [
+        {
+          "title": "Units as published",
+          "body": "Series stay in their original unit, most of them USD per tonne. The converter on each commodity page turns that into USD per kilogram and other units without changing the underlying data."
+        },
+        {
+          "title": "Percent change",
+          "body": "Percent change figures are computed from consecutive monthly averages. They describe history, not direction: no series on this site is a forecast."
+        },
+        {
+          "title": "Source attribution",
+          "body": "Each table and chart names its source and links to the original World Bank commodity data page, so the figure can be checked against the publisher's own file."
+        },
+        {
+          "title": "Gaps and stale values",
+          "body": "Missing months are shown as gaps, never interpolated silently. A value older than the latest release is labelled stale rather than quietly left in place."
+        }
+      ]
+    },
+    {
+      "id": "corrections",
+      "title": "Corrections",
+      "body": "Past values are compared against the source file each time the dataset is rebuilt, and any revision found is adopted and recorded here. Nothing is edited silently.",
+      "steps": [
+        {
+          "title": "Revisions noticed",
+          "body": "Each rebuild compares the source file against the version the dashboard served before it."
+        },
+        {
+          "title": "Revisions applied",
+          "body": "Changed values are adopted in the next rebuilt version, and its release note lists the series and months affected."
+        },
+        {
+          "title": "Spotted an error",
+          "body": "If a figure on the dashboard looks wrong to you, write through the [contact page](/contact/) with the commodity, month and value you expected. Corrections are checked against the source file and logged here."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Why does a figure here differ from the latest World Bank file?",
+      "answer": "This site serves a numbered version of the dataset, and the dashboard updates only at a release. If the World Bank has published a newer month or revision that a release has not picked up yet, the difference is listed in the next release note. The source URL on every series shows the publisher's current file."
+    },
+    {
+      "question": "When is the dataset rebuilt?",
+      "answer": "As part of the site's own release process, not on a promised calendar. Each rebuild gets a version number, and its release note appears on this page when that version goes live."
+    },
+    {
+      "question": "Can I be notified when a release lands?",
+      "answer": "Yes. The paid plan includes an update email series, described on the [pricing page](/pricing/). Free visitors can check this page or the dashboard at any time without an account."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Dataset updates & release notes",
+    "author": {
+      "@type": "Organization",
+      "name": "Commodity Prices"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Commodity Prices",
+      "url": "https://commodityprices.org/"
+    },
+    "isAccessibleForFree": true
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "title": "Refund Policy — Commodity Prices",
+  "description": "If a Pro charge was made in error or the plan does not work as described, write within 14 days of the charge for a refund.",
+  "h1": "Refund policy",
+  "heroText": "Pro is a subscription, and the site's aim is that nobody pays for something that does not work for them. This page states exactly when a charge is refunded.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "when-you-get-a-refund",
+      "title": "When a charge is refunded",
+      "body": "Write through the contact page within 14 days of a charge if the charge was made in error, if a renewal caught you after you meant to cancel, or if Pro does not work as described on the pricing page. The charge is refunded in those cases. Include the date and amount of the charge so the case can be matched.",
+      "steps": [
+        {
+          "title": "How a refund is paid",
+          "body": "Refunds go back through Stripe to the original payment method. The site never asks for card details over email or the contact form."
+        }
+      ]
+    },
+    {
+      "id": "cancelling",
+      "title": "Cancelling instead of refunding",
+      "body": "A subscription you no longer want does not need a refund: cancel from your account at any time. Cancellation stops all future charges, and Pro stays active until the end of the period already paid for.",
+      "items": [
+        {
+          "title": "What cancellation does not do",
+          "body": "Cancelling does not delete your account or reverse a charge already made; it only stops the next one. If the charge itself was a mistake, that is a refund case as described above."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refund policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Commodity Prices",
+      "url": "https://commodityprices.org/"
+    }
+  }
+}

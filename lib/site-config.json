@@ -1,0 +1,955 @@
+{
+  "title": "Commodity Prices — Monthly Historical Price Dashboard",
+  "description": "Free monthly commodity price dashboard. Copper, aluminum, wheat and green coffee averages with sources, unit conversion, percent change and CSV export.",
+  "brandName": "Commodity Prices",
+  "domain": "commodityprices.org",
+  "language": "en",
+  "locales": [],
+  "routes": [
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Commodity Prices — Monthly Historical Averages, Conversions & CSV",
+      "description": "Look up official monthly average commodity prices from the World Bank Pink Sheet, convert US$ per tonne to per kilogram, and export CSV. Free, no sign-up.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Home",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:08cd7bf26de479b741c6da2acb35ee988a321a6970e3dfedf49927e04c76c4b3",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-21"
+    },
+    {
+      "path": "/updates/",
+      "contentKey": "updates",
+      "title": "Dataset Updates & Release Notes — Commodity Prices",
+      "description": "Release notes for the monthly dataset behind Commodity Prices: release cadence, data lag, corrections, and source attribution for every series.",
+      "index": false,
+      "canonical": "/updates/",
+      "navLabel": "Updates",
+      "role": "detail",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/updates/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "1110338b2baffaa3fd171961e493a29510651a941d1e9c2a68b235bc30f605f6",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:3c665c12399694c8a9534bb6c5993d7b36ddb8a8f620ecaf23fd071dcde934d2",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-21"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact — Commodity Prices",
+      "description": "Write to Commodity Prices about a figure that looks wrong, a missing commodity or feature, a billing question, or a privacy request.",
+      "index": false,
+      "canonical": "/contact/",
+      "navLabel": "Contact — Commodity Prices",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "1a2f37d95dd907e40d93c3cb53c332efa0121c7da7c7e78e0f2726da9329a622",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:514b56593366490af2a2e47174fb90c052c5fdb3a2cc4080dffd6a8b45c1af71",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-21"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Pricing — Commodity Prices",
+      "description": "Commodity Prices is free to use. Pro at $5/month adds batch export, saved views and update emails, or $50/year billed yearly. Cancel anytime.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing — Commodity Prices",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "22ac86f16ed31f40fefb2deae7f1f7fe0930e8464a3c0f204d23826a80a67e65",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:89538851940ec02b73c34f99c8424d5279ccce4ad5e99abcb5723edc05ce5dad",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-21"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy — Commodity Prices",
+      "description": "Commodity Prices processes commodity data in your browser, never uploads or tracks your files or inputs. Here is exactly what data is and is not collected.",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy Policy — Commodity Prices",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "2d784c34d2e1b4988bb6b1eae954e636d28f43308055bde7d692db2c1174f5d4",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:392d53d59b50b2a3380a9140bdf0140586a4624a620ea64d79b3e2160c101877",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-21"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Service — Commodity Prices",
+      "description": "The terms for using Commodity Prices: what the service provides, how the data may be used, and what the site does not provide.",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "Terms of Service — Commodity Prices",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "bf2025acd6593a13695e9fe4eee20810f58b78099228c2bbb7a6430dbdfd8918",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:6f003eae6e2012c70dba322022a685439909f2936eb5c47bc2460df3fa7a21c8",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-21"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Cookie Policy — Commodity Prices",
+      "description": "Commodity Prices uses no tracking cookies. Only essential cookies for sign-in sessions are set, and only when you sign in to Pro.",
+      "index": false,
+      "canonical": "/cookies/",
+      "navLabel": "Cookie Policy — Commodity Prices",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "841e2ed6c9add1b5db620860545e841f3fcb87409acaf68e38b1b613ada27e90",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:099ea230b00d1675244111d739ea01cd09d21214f2acfbd6a4b00908f88a1dd7",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-21"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Refund Policy — Commodity Prices",
+      "description": "If a Pro charge was made in error or the plan does not work as described, write within 14 days of the charge for a refund.",
+      "index": false,
+      "canonical": "/refund/",
+      "navLabel": "Refund Policy — Commodity Prices",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "e5d5eaad16dbb7856cf32f76c79ae2f7d698403c008bc20ff8056086e34771a5",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:71ee2ea887eb6f8c6c588a5fd4c1da141a455d68686b2b325539bbcc641b35d8",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-21"
+    }
+  ],
+  "nav": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    },
+    {
+      "label": "Updates",
+      "href": "/updates/"
+    }
+  ],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+    "background": "#0b2a2e",
+    "surface": "#ffffff",
+    "text": "#10262a",
+    "accent": "#c2410c",
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "",
+    "navigationModel": "",
+    "heroComposition": "",
+    "radiusFamily": "",
+    "buttonGeometry": "",
+    "surfaceTreatment": "",
+    "backgroundTexture": "",
+    "dataDisplay": "",
+    "iconLanguage": "",
+    "sectionSequence": [
+      "hero-tool",
+      "short-answer",
+      "track-band-points",
+      "series-table",
+      "data-provenance",
+      "faq",
+      "closing-action-back-to-tool"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "",
+      "",
+      ""
+    ],
+    "typeScale": 1.4,
+    "headingWeight": 600,
+    "headingCase": "none",
+    "contentMeasure": 68,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#0b2a2e",
+      "surface": "#ffffff",
+      "text": "#10262a",
+      "accent": "#c2410c",
+      "secondary": "#5b7478",
+      "gradient": {
+        "angle": 165,
+        "from": "#212d2a",
+        "to": "#423124"
+      },
+      "font": "'Inter', system-ui, sans-serif",
+      "headingFont": "'Space Grotesk', system-ui, sans-serif"
+    },
+    "variantDefaults": {
+      "hero": "",
+      "tool": "",
+      "cards": "",
+      "faq": "",
+      "actions": ""
+    },
+    "aestheticDirection": "sounding gauge — deep-teal measurement desk with one white r",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1.15,
+        "section": 1.35
+      },
+      "headingTracking": "-0.01em",
+      "displayFloorBoost": 1,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.9,
+        "distance": 0.9,
+        "ease": "cubic-bezier(0.3,0,0.2,1)"
+      }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Every figure points back to its source.",
+      "lede": "Official monthly average prices from the World Bank Pink Sheet, converted and exported in your browser."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
+  },
+  "composition": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "compact tool title, one line, no eyebrow or badge",
+          "emphasis": "lead"
+        },
+        {
+          "type": "tool",
+          "capability": "unit-converter"
+        },
+        {
+          "type": "toast",
+          "variant": "inline status line under the tool",
+          "label": "Local computation status"
+        },
+        {
+          "type": "prose",
+          "variant": "short answer directly under the tool",
+          "source": "dashboard"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "media",
+              "variant": "code-drawn monthly price track band",
+              "source": "dashboard",
+              "span": 7
+            },
+            {
+              "type": "cards",
+              "variant": "unframed definition rows",
+              "source": "dashboard",
+              "span": 5
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "variant": "series table with original units and benchmark definitions",
+          "source": "dashboard"
+        },
+        {
+          "type": "prose",
+          "variant": "data provenance section",
+          "source": "about-data"
+        },
+        {
+          "type": "faq",
+          "variant": "single-column question-over-answer disclosure",
+          "source": "dashboard"
+        },
+        {
+          "type": "actions",
+          "variant": "one underlined tool verb linking to #tool"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "routeCompositions": {
+    "/updates/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "prose",
+            "variant": "page title and lead",
+            "source": "how-updates-work"
+          },
+          {
+            "type": "dataGrid",
+            "variant": "release notes as versioned rows",
+            "source": "how-updates-work"
+          },
+          {
+            "type": "steps",
+            "variant": "lag and benchmark sequence",
+            "source": "data-lag"
+          },
+          {
+            "type": "prose",
+            "variant": "corrections record",
+            "source": "corrections"
+          },
+          {
+            "type": "faq",
+            "variant": "single-column disclosure",
+            "source": "corrections"
+          },
+          {
+            "type": "actions",
+            "variant": "underlined link back to the dashboard"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one-line pricing title",
+            "emphasis": "lead"
+          },
+          {
+            "type": "cards",
+            "variant": "two plan cards side by side, Pro featured",
+            "source": "plans"
+          },
+          {
+            "type": "table",
+            "variant": "feature comparison table",
+            "source": "plans"
+          },
+          {
+            "type": "prose",
+            "variant": "checkout and support note",
+            "source": "checkout"
+          },
+          {
+            "type": "faq",
+            "variant": "single-column disclosure",
+            "source": "plans"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "prose",
+            "variant": "page title and lead",
+            "source": "what-to-write-about"
+          },
+          {
+            "type": "prose",
+            "variant": "when to expect a reply",
+            "source": "response-time"
+          },
+          {
+            "type": "prose",
+            "variant": "boundaries",
+            "source": "what-we-cannot-help-with"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "prose",
+            "variant": "legal reading column",
+            "source": "what-is-not-collected"
+          },
+          {
+            "type": "prose",
+            "source": "what-is-collected"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "prose",
+            "variant": "legal reading column",
+            "source": "the-service"
+          },
+          {
+            "type": "prose",
+            "source": "subscriptions"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "prose",
+            "variant": "legal reading column",
+            "source": "cookies-used"
+          },
+          {
+            "type": "prose",
+            "source": "no-tracking-cookies"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refund/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "prose",
+            "variant": "legal reading column",
+            "source": "when-you-get-a-refund"
+          },
+          {
+            "type": "prose",
+            "source": "cancelling"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
+  "capabilities": [
+    {
+      "id": "unit-converter",
+      "title": "US$ per tonne to per kilogram converter",
+      "summary": "Converts a Pink Sheet tonne price to a kilogram price and back, dividing or multiplying by 1,000 exactly as the copy explains.",
+      "operation": "formula",
+      "params": {
+        "expression": "tonne_price / 1000",
+        "precision": 2,
+        "unit": "USD per kilogram"
+      },
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Runs in the browser; no network request is made.",
+      "inputs": [
+        {
+          "id": "tonne_price",
+          "kind": "number",
+          "label": "US$ per metric tonne",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "kind": "value",
+          "label": "US$ per kilogram"
+        }
+      ],
+      "states": {
+        "idle": "Empty input awaiting a tonne price",
+        "working": "Not needed; arithmetic is instant",
+        "success": "Kilogram price shown with the formula line",
+        "error": "Enter a positive number",
+        "empty": "No value entered yet"
+      },
+      "validation": [
+        {
+          "id": "positive",
+          "rule": "value must be greater than 0",
+          "message": "Enter a price greater than zero."
+        }
+      ],
+      "limits": {
+        "maxInputBytes": 1024,
+        "notes": "Arithmetic only; no file input."
+      },
+      "telemetry": [
+        "task-start",
+        "task-complete"
+      ]
+    },
+    {
+      "id": "series-lookup",
+      "title": "Monthly series lookup",
+      "summary": "Finds the published monthly average row for a commodity and month in the shipped dataset, returning its original unit, converted value and source release.",
+      "operation": "dataset-query",
+      "params": {
+        "source": "dashboard",
+        "pageSize": 25,
+        "searchColumns": [
+          "0",
+          "1"
+        ],
+        "statusFilter": true
+      },
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Local file read in the browser; nothing is uploaded.",
+      "inputs": [],
+      "outputs": [
+        {
+          "kind": "table",
+          "label": "Matched monthly row"
+        }
+      ],
+      "states": {
+        "idle": "No selection",
+        "working": "Reading the shipped dataset",
+        "success": "Row returned with source link",
+        "error": "Month not published yet — lag label shown",
+        "empty": "No matching month"
+      },
+      "validation": [
+        {
+          "id": "published",
+          "rule": "month must exist in the shipped dataset",
+          "message": "That month is not published yet; the lag label lists the newest available month."
+        }
+      ],
+      "limits": {
+        "maxInputBytes": 1024,
+        "notes": "Reads only the versioned JSON shipped with the site."
+      },
+      "telemetry": [
+        "task-start",
+        "task-complete"
+      ]
+    }
+  ],
+  "toolSpecs": [
+    {
+      "id": "history-table",
+      "title": "Full monthly history table",
+      "jtbd": "Given a commodity, render its full monthly average price history as an accessible table with month, original-unit price, US$ per kilogram, percent change and source link, with gaps labelled, and export the whole series as CSV.",
+      "inputs": [
+        {
+          "id": "commodity",
+          "kind": "select",
+          "label": "Commodity",
+          "required": true,
+          "options": [
+            {
+              "value": "copper",
+              "label": "Copper"
+            },
+            {
+              "value": "aluminum",
+              "label": "Aluminum"
+            },
+            {
+              "value": "coffee",
+              "label": "Coffee, Arabica"
+            },
+            {
+              "value": "wheat",
+              "label": "Wheat, US HRW"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "label": "History table and CSV",
+        "description": "An accessible table of every published month with headers, gap rows labelled with their reason, and a CSV download whose headers match the table columns."
+      },
+      "acceptance": [
+        {
+          "id": "copper-rows",
+          "given": {
+            "commodity": "copper"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Month"
+            },
+            {
+              "kind": "contains",
+              "value": "Monthly average price"
+            },
+            {
+              "kind": "contains",
+              "value": "Percent change"
+            }
+          ],
+          "steps": [
+            "s5"
+          ]
+        },
+        {
+          "id": "csv-headers",
+          "given": {
+            "commodity": "wheat"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "US$ per kilogram"
+            },
+            {
+              "kind": "contains",
+              "value": "Source link"
+            }
+          ],
+          "steps": [
+            "s5"
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The table renders from the dataset file in the visitor's browser; the CSV is generated locally as a Blob download."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [
+      "dataset-query",
+      "formula"
+    ],
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in"
+    ]
+  },
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
+  "demandSelectionHash": "80116474379dc5059d88f5f09c65e889fdb3dc55be4ac1134bdcb0c1e91004ae",
+  "assetPlan": [
+    {
+      "path": "/images/entities/series-copper.svg",
+      "subject": "Copper",
+      "purpose": "",
+      "alt": "Copper",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "series-copper",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/series-aluminum.svg",
+      "subject": "Aluminum",
+      "purpose": "",
+      "alt": "Aluminum",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "series-aluminum",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/series-coffee.svg",
+      "subject": "Coffee",
+      "purpose": "",
+      "alt": "Coffee",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "series-coffee",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/series-wheat.svg",
+      "subject": "Wheat",
+      "purpose": "",
+      "alt": "Wheat",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "series-wheat",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
+  "recipeCss": ":root{--background:#0B2A2E;--surface:#FFFFFF;--text:#10262A;--accent:#C2410C;--secondary:#5B7478;--radius:14px;--radius-sm:9px;--font-display:'Space Grotesk',system-ui,sans-serif;--font-body:'Inter',system-ui,sans-serif;--space-related:1;--space-group:1.15;--space-section:1.35}html,body{background:var(--background);color:var(--surface);font-family:var(--font-body);font-size:16px;line-height:1.6}h1,h2,h3{font-family:var(--font-display);letter-spacing:-0.01em;font-weight:600}h1{font-size:clamp(34px,4vw,56px);line-height:1.05}h2{font-size:clamp(24px,2.4vw,32px);line-height:1.15}h3{font-size:22px;line-height:1.25}p,li{color:#E6EDEC}a{color:#F0A67B}button.ss-primary{background:var(--accent);color:#fff;border:none;border-radius:var(--radius-sm);min-height:52px;padding:0 24px;font-family:var(--font-display);font-weight:600}button.ss-primary:hover{background:#A03A0B}button.ss-primary:active{background:#8A3209;transform:translateY(2px)}button.ss-primary[aria-disabled=true]{background:#7A4A38;color:#E6D7CE}button.ss-secondary{background:transparent;color:#E6EDEC;border:2px solid #3A5A5E;border-radius:var(--radius-sm);min-height:44px;padding:0 18px}button.ss-secondary:hover{border-color:#7FA3A6}button.ss-secondary:active{background:#16393E}.ss-tool{background:var(--surface);color:var(--text);border-radius:var(--radius);padding:28px}.ss-tool .ss-field-label{font-size:14px;color:var(--secondary)}input,select,textarea{background:#F4F7F7;border:2px solid #C7D3D3;border-radius:var(--radius-sm);min-height:48px;padding:0 12px;color:var(--text);font-family:var(--font-body);font-size:16px}input:hover,select:hover{border-color:#8FA6A6}input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #F0A67B;outline-offset:2px}input:disabled,select:disabled{background:#E3E9E9;border-color:#BFCBCB;color:#6B7C7E}select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#10262A 50%),linear-gradient(135deg,#10262A 50%,transparent 50%);background-position:calc(100% - 18px) 22px,calc(100% - 12px) 22px;background-size:6px 6px,6px 6px;background-repeat:no-repeat}input[type=range]{background:transparent;border:none;min-height:44px;padding:0}input[type=range]::-webkit-slider-runnable-track{height:6px;background:#3A5A5E;border-radius:3px}input[type=range]::-webkit-slider-thumb{width:20px;height:20px;margin-top:-7px;background:var(--accent);border:none;border-radius:50%}input[type=range]::-moz-range-track{height:6px;background:#3A5A5E;border-radius:3px}input[type=range]::-moz-range-thumb{width:20px;height:20px;background:var(--accent);border:none;border-radius:50%}.ss-drop{background:#F4F7F7;border:2px dashed #8FA6A6;border-radius:var(--radius-sm);padding:20px;text-align:center}.ss-drop.is-dragover{border-style:solid;border-color:var(--accent)}table{width:100%;border-collapse:collapse;color:#E6EDEC}th,td{text-align:left;padding:12px 8px;border-bottom:1px solid #2A4A4E}th{font-family:var(--font-display);font-weight:600}td.num{text-align:right;font-variant-numeric:tabular-nums}.readout{font-family:var(--font-display);font-size:clamp(36px,4.5vw,56px);color:var(--accent);font-weight:600;line-height:1.05}.gauge{display:flex;gap:4px;margin-top:12px}.gauge span{display:block;width:18px;height:4px;background:#3A5A5E;border-radius:2px}.gauge span.on{background:var(--accent)}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}.ss-section{padding-block:calc(48px * var(--space-section))}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+    "executableCapabilityIds": [
+      "unit-converter",
+      "series-lookup",
+      "history-table"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap"
+  ],
+  "ogImage": null,
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+    {
+      "title": "Product",
+      "links": [
+        {
+          "label": "Home",
+          "href": "/"
+        },
+        {
+          "label": "Updates",
+          "href": "/updates/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        }
+      ]
+    },
+    {
+      "title": "Support",
+      "links": [
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        },
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookies",
+          "href": "/cookies/"
+        },
+        {
+          "label": "Refund",
+          "href": "/refund/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Independent site; not affiliated with the World Bank. Pink Sheet data reused under CC BY 4.0 with attribution. Historical monthly averages only — no forecasts or investment advice.",
+  "analyticsTags": {
+    "ga4": "G-DCJ8N146XJ",
+    "clarity": "zwjjqi7fam",
+    "gtm": "GTM-WHZVFGR8",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "commodityprices.org"
+    }
+  }
+}

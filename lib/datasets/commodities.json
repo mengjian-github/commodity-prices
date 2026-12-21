@@ -1,0 +1,579 @@
+{
+ "collection": "commodities",
+ "observedAt": "2026-12-21T14:00:40.533Z",
+ "source": {
+  "name": "World Bank Commodity Price Data (The Pink Sheet)",
+  "publisher": "World Bank",
+  "url": "https://www.worldbank.org/en/research/commodity-markets",
+  "release": "Monthly prices, updated December 02, 2026",
+  "license": "CC BY 4.0",
+  "fileUrl": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+ },
+ "commodities": [
+  {
+   "id": "copper",
+   "name": "Copper",
+   "series": "Copper",
+   "unit": "US$ per metric tonne",
+   "benchmark": "Standard grade, cathodes, LME spot",
+   "perKg": true
+  },
+  {
+   "id": "aluminum",
+   "name": "Aluminum",
+   "series": "Aluminum",
+   "unit": "US$ per metric tonne",
+   "benchmark": "High grade, minimum 99.7% pure, LME spot",
+   "perKg": true
+  },
+  {
+   "id": "coffee",
+   "name": "Coffee, Arabica",
+   "series": "Coffee, Arabica",
+   "unit": "US$ per kilogram",
+   "benchmark": "Other Mild Arabicas, New York spot",
+   "perKg": false
+  },
+  {
+   "id": "wheat",
+   "name": "Wheat, US HRW",
+   "series": "Wheat, US HRW",
+   "unit": "US$ per metric tonne",
+   "benchmark": "US hard red winter, ordinary protein, FOB Gulf",
+   "perKg": true
+  }
+ ],
+ "months": [
+  {
+   "month": "2022M01",
+   "values": {
+    "coffee": 5.98,
+    "wheat": 374.2,
+    "aluminum": 3006.0,
+    "copper": 9782.0
+   }
+  },
+  {
+   "month": "2022M02",
+   "values": {
+    "coffee": 6.17,
+    "wheat": 390.5,
+    "aluminum": 3246.0,
+    "copper": 9943.0
+   }
+  },
+  {
+   "month": "2022M03",
+   "values": {
+    "coffee": 5.7,
+    "wheat": 486.3,
+    "aluminum": 3498.0,
+    "copper": 10231.0
+   }
+  },
+  {
+   "month": "2022M04",
+   "values": {
+    "coffee": 5.85,
+    "wheat": 495.3,
+    "aluminum": 3244.0,
+    "copper": 10161.0
+   }
+  },
+  {
+   "month": "2022M05",
+   "values": {
+    "coffee": 5.74,
+    "wheat": 522.3,
+    "aluminum": 2830.0,
+    "copper": 9377.0
+   }
+  },
+  {
+   "month": "2022M06",
+   "values": {
+    "coffee": 6.03,
+    "wheat": 459.6,
+    "aluminum": 2563.0,
+    "copper": 9024.0
+   }
+  },
+  {
+   "month": "2022M07",
+   "values": {
+    "coffee": 5.64,
+    "wheat": 382.5,
+    "aluminum": 2408.0,
+    "copper": 7545.0
+   }
+  },
+  {
+   "month": "2022M08",
+   "values": {
+    "coffee": 5.92,
+    "wheat": 382.9,
+    "aluminum": 2431.0,
+    "copper": 7982.0
+   }
+  },
+  {
+   "month": "2022M09",
+   "values": {
+    "coffee": 5.9,
+    "wheat": 419.1,
+    "aluminum": 2225.0,
+    "copper": 7746.0
+   }
+  },
+  {
+   "month": "2022M10",
+   "values": {
+    "coffee": 5.29,
+    "wheat": 438.0,
+    "aluminum": 2256.0,
+    "copper": 7651.0
+   }
+  },
+  {
+   "month": "2022M11",
+   "values": {
+    "coffee": 4.72,
+    "wheat": 422.7,
+    "aluminum": 2351.0,
+    "copper": 8050.0
+   }
+  },
+  {
+   "month": "2022M12",
+   "values": {
+    "coffee": 4.63,
+    "wheat": 386.3,
+    "aluminum": 2402.0,
+    "copper": 8375.0
+   }
+  },
+  {
+   "month": "2023M01",
+   "values": {
+    "coffee": 4.56,
+    "wheat": 380.4,
+    "aluminum": 2502.0,
+    "copper": 9038.0
+   }
+  },
+  {
+   "month": "2023M02",
+   "values": {
+    "coffee": 5.06,
+    "wheat": 394.8,
+    "aluminum": 2416.0,
+    "copper": 8937.0
+   }
+  },
+  {
+   "month": "2023M03",
+   "values": {
+    "coffee": 4.9,
+    "wheat": 369.9,
+    "aluminum": 2296.0,
+    "copper": 8856.0
+   }
+  },
+  {
+   "month": "2023M04",
+   "values": {
+    "coffee": 5.06,
+    "wheat": 378.2,
+    "aluminum": 2343.0,
+    "copper": 8809.0
+   }
+  },
+  {
+   "month": "2023M05",
+   "values": {
+    "coffee": 4.85,
+    "wheat": 367.7,
+    "aluminum": 2269.0,
+    "copper": 8217.0
+   }
+  },
+  {
+   "month": "2023M06",
+   "values": {
+    "coffee": 4.57,
+    "wheat": 345.5,
+    "aluminum": 2185.0,
+    "copper": 8397.0
+   }
+  },
+  {
+   "month": "2023M07",
+   "values": {
+    "coffee": 4.27,
+    "wheat": 345.5,
+    "aluminum": 2160.0,
+    "copper": 8477.0
+   }
+  },
+  {
+   "month": "2023M08",
+   "values": {
+    "coffee": 4.12,
+    "wheat": 315.8,
+    "aluminum": 2137.0,
+    "copper": 8349.0
+   }
+  },
+  {
+   "month": "2023M09",
+   "values": {
+    "coffee": 4.05,
+    "wheat": 314.7,
+    "aluminum": 2185.0,
+    "copper": 8277.0
+   }
+  },
+  {
+   "month": "2023M10",
+   "values": {
+    "coffee": 4.05,
+    "wheat": 298.1,
+    "aluminum": 2192.0,
+    "copper": 7937.0
+   }
+  },
+  {
+   "month": "2023M11",
+   "values": {
+    "coffee": 4.35,
+    "wheat": 283.6,
+    "aluminum": 2202.0,
+    "copper": 8190.0
+   }
+  },
+  {
+   "month": "2023M12",
+   "values": {
+    "coffee": 4.65,
+    "wheat": 291.1,
+    "aluminum": 2182.0,
+    "copper": 8400.0
+   }
+  },
+  {
+   "month": "2024M01",
+   "values": {
+    "coffee": 4.47,
+    "wheat": 283.9,
+    "aluminum": 2193.0,
+    "copper": 8339.0
+   }
+  },
+  {
+   "month": "2024M02",
+   "values": {
+    "coffee": 4.6,
+    "wheat": 278.5,
+    "aluminum": 2179.0,
+    "copper": 8305.0
+   }
+  },
+  {
+   "month": "2024M03",
+   "values": {
+    "coffee": 4.61,
+    "wheat": 274.8,
+    "aluminum": 2226.0,
+    "copper": 8689.0
+   }
+  },
+  {
+   "month": "2024M04",
+   "values": {
+    "coffee": 5.27,
+    "wheat": 272.3,
+    "aluminum": 2506.0,
+    "copper": 9464.0
+   }
+  },
+  {
+   "month": "2024M05",
+   "values": {
+    "coffee": 5.08,
+    "wheat": 289.4,
+    "aluminum": 2565.0,
+    "copper": 10139.0
+   }
+  },
+  {
+   "month": "2024M06",
+   "values": {
+    "coffee": 5.48,
+    "wheat": 265.6,
+    "aluminum": 2498.0,
+    "copper": 9648.0
+   }
+  },
+  {
+   "month": "2024M07",
+   "values": {
+    "coffee": 5.67,
+    "wheat": 260.3,
+    "aluminum": 2349.0,
+    "copper": 9385.0
+   }
+  },
+  {
+   "month": "2024M08",
+   "values": {
+    "coffee": 5.76,
+    "wheat": 250.9,
+    "aluminum": 2344.0,
+    "copper": 8972.0
+   }
+  },
+  {
+   "month": "2024M09",
+   "values": {
+    "coffee": 6.12,
+    "wheat": 269.7,
+    "aluminum": 2450.0,
+    "copper": 9237.0
+   }
+  },
+  {
+   "month": "2024M10",
+   "values": {
+    "coffee": 6.1,
+    "wheat": 272.9,
+    "aluminum": 2596.0,
+    "copper": 9534.0
+   }
+  },
+  {
+   "month": "2024M11",
+   "values": {
+    "coffee": 6.72,
+    "wheat": 253.8,
+    "aluminum": 2582.0,
+    "copper": 9076.0
+   }
+  },
+  {
+   "month": "2024M12",
+   "values": {
+    "coffee": 7.57,
+    "wheat": 252.2,
+    "aluminum": 2541.0,
+    "copper": 8916.0
+   }
+  },
+  {
+   "month": "2025M01",
+   "values": {
+    "coffee": 7.81,
+    "wheat": 254.1,
+    "aluminum": 2573.0,
+    "copper": 8991.0
+   }
+  },
+  {
+   "month": "2025M02",
+   "values": {
+    "coffee": 9.05,
+    "wheat": 264.6,
+    "aluminum": 2658.0,
+    "copper": 9331.0
+   }
+  },
+  {
+   "month": "2025M03",
+   "values": {
+    "coffee": 8.92,
+    "wheat": 255.4,
+    "aluminum": 2658.0,
+    "copper": 9740.0
+   }
+  },
+  {
+   "month": "2025M04",
+   "values": {
+    "coffee": 8.64,
+    "wheat": 249.6,
+    "aluminum": 2372.0,
+    "copper": 9177.0
+   }
+  },
+  {
+   "month": "2025M05",
+   "values": {
+    "coffee": 8.77,
+    "wheat": 237.0,
+    "aluminum": 2449.0,
+    "copper": 9533.0
+   }
+  },
+  {
+   "month": "2025M06",
+   "values": {
+    "coffee": 8.01,
+    "wheat": 240.1,
+    "aluminum": 2526.0,
+    "copper": 9835.0
+   }
+  },
+  {
+   "month": "2025M07",
+   "values": {
+    "coffee": 7.18,
+    "wheat": 235.0,
+    "aluminum": 2606.0,
+    "copper": 9771.0
+   }
+  },
+  {
+   "month": "2025M08",
+   "values": {
+    "coffee": 8.08,
+    "wheat": 231.1,
+    "aluminum": 2597.0,
+    "copper": 9670.0
+   }
+  },
+  {
+   "month": "2025M09",
+   "values": {
+    "coffee": 8.83,
+    "wheat": 233.8,
+    "aluminum": 2653.0,
+    "copper": 9984.0
+   }
+  },
+  {
+   "month": "2025M10",
+   "values": {
+    "coffee": 8.9,
+    "wheat": 230.8,
+    "aluminum": 2793.0,
+    "copper": 10740.0
+   }
+  },
+  {
+   "month": "2025M11",
+   "values": {
+    "coffee": 9.05,
+    "wheat": 245.9,
+    "aluminum": 2819.0,
+    "copper": 10812.0
+   }
+  },
+  {
+   "month": "2025M12",
+   "values": {
+    "coffee": 8.4,
+    "wheat": 242.8,
+    "aluminum": 2876.0,
+    "copper": 11785.0
+   }
+  },
+  {
+   "month": "2026M01",
+   "values": {
+    "coffee": 8.02,
+    "wheat": 249.9,
+    "aluminum": 3142.0,
+    "copper": 13012.0
+   }
+  },
+  {
+   "month": "2026M02",
+   "values": {
+    "coffee": 7.08,
+    "wheat": 257.6,
+    "aluminum": 3065.0,
+    "copper": 12951.0
+   }
+  },
+  {
+   "month": "2026M03",
+   "values": {
+    "coffee": 7.37,
+    "wheat": 276.0,
+    "aluminum": 3373.0,
+    "copper": 12529.0
+   }
+  },
+  {
+   "month": "2026M04",
+   "values": {
+    "coffee": 7.3,
+    "wheat": 282.0,
+    "aluminum": 3600.0,
+    "copper": 12951.0
+   }
+  },
+  {
+   "month": "2026M05",
+   "values": {
+    "coffee": 6.95,
+    "wheat": 303.0,
+    "aluminum": 3666.0,
+    "copper": 13543.0
+   }
+  },
+  {
+   "month": "2026M06",
+   "values": {
+    "coffee": 6.79,
+    "wheat": 286.0,
+    "aluminum": 3439.0,
+    "copper": 13552.0
+   }
+  },
+  {
+   "month": "2026M07",
+   "values": {
+    "coffee": 7.91,
+    "wheat": 310.0,
+    "aluminum": 3161.0,
+    "copper": 13543.0
+   }
+  },
+  {
+   "month": "2026M08",
+   "values": {
+    "coffee": 7.97,
+    "wheat": 330.0,
+    "aluminum": 3251.0,
+    "copper": 14326.0
+   }
+  },
+  {
+   "month": "2026M09",
+   "values": {
+    "coffee": 7.26,
+    "wheat": 347.0,
+    "aluminum": 3283.0,
+    "copper": 14474.0
+   }
+  },
+  {
+   "month": "2026M10",
+   "values": {
+    "coffee": 7.4,
+    "wheat": 317.0,
+    "aluminum": 3061.0,
+    "copper": 14508.0
+   }
+  },
+  {
+   "month": "2026M11",
+   "values": {
+    "coffee": 7.05,
+    "wheat": 281.0,
+    "aluminum": 3093.0,
+    "copper": 13109.0
+   }
+  }
+ ]
+}

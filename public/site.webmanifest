@@ -1,0 +1,16 @@
+{
+  "name": "Commodity Prices",
+  "short_name": "Commodity Prices",
+  "description": "Free monthly commodity price dashboard. Copper, aluminum, wheat and green coffee averages with sources, unit conversion, percent change and CSV export.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#0b2a2e",
+  "theme_color": "#0b2a2e",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

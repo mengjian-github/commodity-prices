@@ -1,0 +1,39 @@
+{
+  "title": "Terms of Service — Commodity Prices",
+  "description": "The terms for using Commodity Prices: what the service provides, how the data may be used, and what the site does not provide.",
+  "h1": "Terms of service",
+  "heroText": "By using Commodity Prices you accept these terms. The site provides historical monthly commodity averages for information; it is not a trading or investment service.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "the-service",
+      "title": "The service",
+      "body": "Commodity Prices publishes historical monthly averages of commodity series with their benchmark definitions, units and source attribution. The data comes from public series such as the World Bank's Pink Sheet monthly commodity data; each series names and links its source, and the publisher's terms govern further redistribution of that data.",
+      "items": [
+        {
+          "title": "No investment advice",
+          "body": "Nothing on this site is investment advice, a forecast or a recommendation. Percent change and comparison figures describe recorded history only."
+        },
+        {
+          "title": "No warranty of fitness",
+          "body": "The data is provided as published by its sources, with gaps and revisions logged. Verify any figure against its linked source before relying on it for a purchase or contract."
+        }
+      ]
+    },
+    {
+      "id": "subscriptions",
+      "title": "Subscriptions",
+      "body": "Pro is billed as described on the [pricing page](/pricing/) and renews until cancelled. Cancellation stops future charges, and the [refund policy](/refund/) states when a charge already made is returned."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Terms of service",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Commodity Prices",
+      "url": "https://commodityprices.org/"
+    }
+  }
+}

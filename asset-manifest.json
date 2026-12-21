@@ -1,0 +1,9 @@
+{
+  "available": [
+    "/images/entities/series-copper.svg",
+    "/images/entities/series-aluminum.svg",
+    "/images/entities/series-coffee.svg",
+    "/images/entities/series-wheat.svg"
+  ],
+  "missing": []
+}

@@ -1,0 +1,50 @@
+{
+  "title": "Privacy Policy — Commodity Prices",
+  "description": "Commodity Prices processes commodity data in your browser, never uploads or tracks your files or inputs. Here is exactly what data is and is not collected.",
+  "h1": "Privacy policy",
+  "heroText": "This site is built so that using it does not create a record of you. The commodity series are served as versioned datasets and the converter, charts and CSV export run locally in your browser.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-is-not-collected",
+      "title": "What is not collected",
+      "body": "Your inputs and exports never leave your browser: nothing you convert, chart or download is uploaded, stored or tracked. The free tools work without an account, so anonymous use creates no personal profile.",
+      "items": [
+        {
+          "title": "No tracking",
+          "body": "The site does not run advertising or analytics trackers and does not sell or share data about visitors."
+        },
+        {
+          "title": "No uploads",
+          "body": "There is no upload step anywhere in the tools. What you do with the datasets stays on your device and works offline after the page has loaded."
+        }
+      ]
+    },
+    {
+      "id": "what-is-collected",
+      "title": "What is collected",
+      "body": "If you sign in with Google to use Pro, the site stores your Google account email to identify your account and your saved views. If you subscribe to Pro, payment is processed by Stripe and the site stores the subscription status, not your card details. Write through the contact page to ask what is held about you or to have it deleted.",
+      "steps": [
+        {
+          "title": "Deletion requests",
+          "body": "A request through the contact page is actioned directly, and the response confirms what was removed."
+        }
+      ]
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Privacy policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Commodity Prices",
+      "url": "https://commodityprices.org/"
+    }
+  }
+}
