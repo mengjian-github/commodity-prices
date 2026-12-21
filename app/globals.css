@@ -750,7 +750,10 @@ input[type="file"] {
   inline-size: min(1200px, 100%);
   margin-inline: auto;
 }
-.container.narrow { inline-size: min(780px, 100%); }
+.container.narrow {
+  inline-size: min(1200px, 100%);
+}
+.container.narrow > * { max-inline-size: 780px; }
 
 /* Home: headline, then the tool as one bounded panel */
 .tool-hero {
