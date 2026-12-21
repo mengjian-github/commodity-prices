@@ -5,8 +5,7 @@ import type { ReactNode } from "react";
 import { Brand, Footer, Header } from "@/components/Layout";
 import type { SiteConfig } from "@/lib/site-config";
 
-type NavItem = { label: string; href: string };
-type FooterGroup = { title?: string; links: NavItem[] };
+type FooterGroup = { title?: string; links: { label: string; href: string }[] };
 
 /**
  * The site's own chrome. The header takes the approved config straight from the
@@ -17,7 +16,8 @@ type FooterGroup = { title?: string; links: NavItem[] };
 export function SiteHeader({ config, currentPath }: { config: SiteConfig; currentPath?: string }) {
   const pathname = usePathname();
   const here = (currentPath ?? pathname ?? "/").replace(/\/$/, "") || "/";
-  const nav = (config.nav ?? []) as NavItem[];
+  // config.nav is typed in lib/site-config.ts as { label: string; href: string }[]
+  const nav = config.nav ?? [];
   const links: ReactNode = nav.map((item) => {
     const href = (item.href ?? "/").replace(/\/$/, "") || "/";
     return (
