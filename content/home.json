@@ -30,16 +30,8 @@
           "body": "The source document and release behind each monthly average price is one click away, so a number can be checked before it goes into a cost sheet."
         },
         {
-          "title": "Lag is labelled",
-          "body": "The Pink Sheet reports month-end data published early the following month, and the dashboard shows which months are not yet available."
-        },
-        {
           "title": "Gaps are shown",
-          "body": "Missing periods stay visible as gaps with the reason, never filled with a guess."
-        },
-        {
-          "title": "History and updates",
-          "body": "The full monthly table for each commodity opens from the dashboard, and the [update notes](/updates/) record what each dataset release adds or revises."
+          "body": "The Pink Sheet reports month-end data published early the following month, so a missing month stays visible as a labelled gap with the reason, never filled with a guess."
         }
       ],
       "table": {
@@ -121,27 +113,11 @@
     {
       "id": "about-data",
       "title": "Where the data comes from",
-      "body": "Every figure on this site is a monthly average price from the World Bank's Pink Sheet, its long-running commodity price data report, which has published benchmark prices for metals, agricultural goods and energy since 1960.",
+      "body": "Every figure here is a monthly average from the World Bank's Pink Sheet, free to reuse under Creative Commons Attribution 4.0 with attribution to the World Bank's Commodity Markets group. Each commodity's source link opens the release it came from.",
       "items": [
         {
-          "title": "License and reuse",
-          "body": "The Pink Sheet is published under Creative Commons Attribution 4.0, so the values can be reused commercially with attribution to the World Bank's Commodity Markets group."
-        },
-        {
-          "title": "How the site is built",
-          "body": "The dataset ships as versioned files with the site, loads into your browser and is processed locally; nothing you look up is uploaded, stored or tracked, and the tools work after the page has loaded even offline."
-        },
-        {
-          "title": "What this site is not",
-          "body": "No live or intraday quotes, no forecasts and no investment advice: the Pink Sheet reports month-end averages, and this site adds only conversions, history views and exports to them."
-        },
-        {
-          "title": "An optional paid plan",
-          "body": "Pro saves views, emails update summaries and batches CSV export of up to 4 commodities per export; the dashboards, conversions and per-commodity CSV stay free and anonymous."
-        },
-        {
-          "title": "Questions and corrections",
-          "body": "Questions about a value or a missing month go through the [contact form](/contact/); include the commodity, the month and the result you expected."
+          "title": "Not a quote or an opinion",
+          "body": "No live or intraday quotes, no forecasts and no investment advice. This site adds only conversions, history views and exports to the monthly averages."
         }
       ]
     }
@@ -149,7 +125,7 @@
   "faq": [
     {
       "question": "Is this a live commodity price feed?",
-      "answer": "No. The site publishes monthly average prices from the World Bank Pink Sheet, which reports month-end data early the following month. There are no live quotes, no forecasts and no investment advice anywhere on the site."
+      "answer": "No. There are no live quotes, no forecasts and no investment advice anywhere on the site. The site publishes monthly average prices from the World Bank Pink Sheet."
     },
     {
       "question": "Where do the numbers come from?",
@@ -157,11 +133,11 @@
     },
     {
       "question": "Why is the latest month missing?",
-      "answer": "Because of the data lag. The Pink Sheet publishes a month's average early in the following month, so the newest complete month is usually the previous calendar month. The dashboard labels the lag and lists which periods are not yet published."
+      "answer": "Because of the data lag described in the dashboard section above: the newest complete month is usually the previous calendar month, and the dashboard labels which periods are not yet published."
     },
     {
       "question": "Do I need an account to use the tools?",
-      "answer": "No. Every dashboard, conversion and CSV export runs anonymously in your browser. An optional Pro plan adds saved views, update emails and batch export, but the free tools are not limited versions of it."
+      "answer": "No. Every dashboard, conversion and CSV export runs anonymously in your browser. An optional Pro plan adds saved views, update emails and batch export, but the [free tools](/) are not limited versions of it."
     },
     {
       "question": "Can I convert US$ per tonne to US$ per kilogram?",

@@ -75,6 +75,15 @@ export function ContentPage({ content, showForm }: NativeRouteProps & { showForm
             <h1>{content.h1}</h1>
             <p className="tool-lede">{renderCopy(content.heroText)}</p>
           </section>
+          {content.show_last_updated && content.lastUpdated && (
+            <p className="page-updated">
+              <time dateTime={content.lastUpdated}>
+                Last updated {new Date(content.lastUpdated + "T00:00:00Z").toLocaleDateString("en-US", {
+                  year: "numeric", month: "long", day: "numeric", timeZone: "UTC",
+                })}
+              </time>
+            </p>
+          )}
           {content.sections.map((section) => (
             <section key={section.id} id={section.id} className="page-section">
               <h2>{section.title}</h2>

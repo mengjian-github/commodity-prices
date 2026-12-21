@@ -2,6 +2,8 @@
   "title": "Pricing — Commodity Prices",
   "description": "Commodity Prices is free to use. Pro at $5/month adds batch export, saved views and update emails, or $50/year billed yearly. Cancel anytime.",
   "h1": "Pricing",
+  "show_last_updated": true,
+  "lastUpdated": "2026-12-21",
   "heroText": "Commodity Prices is free for anyone who needs historical monthly averages: browse the dashboard, read charts and export CSV without an account. Pro is for people who work with these series every week and want batch exports, saved views and release emails.",
   "ctas": [
     {
@@ -48,7 +50,7 @@
     },
     {
       "question": "Does the yearly plan renew automatically?",
-      "answer": "Yes, $50 is charged once a year until you cancel. You can cancel before any renewal and you will not be charged again."
+      "answer": "Yes, the yearly plan is charged once a year until you cancel. You can cancel before any renewal and you will not be charged again."
     },
     {
       "question": "What happens to my saved views if I cancel?",

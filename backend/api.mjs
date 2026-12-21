@@ -269,7 +269,9 @@ export async function handleApi(request, env, ctx) {
     } catch {
       return json({ error: "bad_request" }, 400);
     }
-    const name = String(payload.name || "").trim().slice(0, 200);
+    // The form posts only what its fields carry (email, message, path); an
+    // omitted name falls back to the visitor's email instead of a blank row.
+    const name = String(payload.name || payload.email || "").trim().slice(0, 200);
     const email = String(payload.email || "").trim().slice(0, 320);
     const message = String(payload.message || "").trim().slice(0, 5000);
     if (!email.includes("@") || !message) return json({ error: "bad_request" }, 400);

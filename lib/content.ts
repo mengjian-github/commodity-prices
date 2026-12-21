@@ -72,8 +72,11 @@ export type PageContent = {
   h1: string;
   heroText: string;
   ctas: PageCta[];
+  show_last_updated?: boolean;
+  lastUpdated?: string;
   sections: PageSection[];
   faq?: { question: string; answer: string }[];
+  closing?: { heading: string; action: { label: string; href: string }; note: string };
   schema?: Record<string, unknown>;
   hero?: PageImage;
   gallery?: PageImage[];

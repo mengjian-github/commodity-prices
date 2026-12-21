@@ -254,6 +254,16 @@ export default function HomePage({ content, config }: NativeRouteProps) {
               </dl>
             </section>
           )}
+
+          {content.closing && (
+            <section id="closing" className="page-section closing-section">
+              <h2>{content.closing.heading}</h2>
+              <p>{renderCopy(content.closing.note)}</p>
+              <a className="ss-btn ss-primary" href={content.closing.action.href}>
+                {content.closing.action.label}
+              </a>
+            </section>
+          )}
         </div>
       </main>
       <SiteFooter config={config} />

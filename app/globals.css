@@ -839,6 +839,10 @@ input[type="file"] {
 .contact-form textarea { min-height: 140px; padding-block: 10px; }
 .contact-form [data-shipsite-status] { margin: 0; font-size: 14px; color: var(--ink-soft); }
 
+/* The CSV export is the tool panel's main action: at least 160px wide and
+   clearly weighted, never a small button lost in the meta row. */
+.tool-meta-row .ss-secondary { min-inline-size: 160px; justify-content: center; }
+
 @media (max-width: 640px) {
   .tool-controls .field { min-inline-size: 100%; }
   .tool-panel { padding: 18px 16px 22px; }
