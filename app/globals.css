@@ -1,6 +1,6 @@
-// The site's own stylesheet: the design's tokens, type, controls and every look the pages paint.
-// The platform's app/frame.css and app/frame-theme.css set the geometry (lines, spacing and type scale); this file
-// sets colour, font, radius and motion, and every state a control has.
+/* The site's own stylesheet: the design's tokens, type, controls and every look the pages paint. */
+/* The platform's app/frame.css and app/frame-theme.css set the geometry (lines, spacing and type scale); this file */
+/* sets colour, font, radius and motion, and every state a control has. */
 
 :root {
   --ground: #ffffff;
