@@ -729,3 +729,111 @@ input[type="file"] {
   .ss-table th,
   .ss-table td { padding: 9px 11px; }
 }
+
+/* ---------- Page layer: the pages' own classes ---------- */
+
+.page { padding-block: 0 96px; }
+
+.container {
+  inline-size: min(1120px, 100% - 48px);
+  margin-inline: auto;
+}
+.container.narrow { inline-size: min(780px, 100% - 48px); }
+
+/* Home: headline, then the tool as one bounded panel */
+.tool-hero {
+  inline-size: min(1120px, 100% - 48px);
+  margin-inline: auto;
+  padding-block: 12px 20px;
+}
+.tool-lede {
+  margin: 6px 0 0;
+  max-width: 62ch;
+  font-size: 17px;
+  color: var(--ink-soft);
+}
+
+.tool-panel {
+  inline-size: min(1120px, 100% - 48px);
+  margin-inline: auto;
+  background: var(--band);
+  border-radius: 14px;
+  padding: 24px clamp(20px, 3vw, 32px) 28px;
+}
+
+.tool-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  align-items: flex-end;
+}
+.tool-controls .field { min-inline-size: 260px; }
+
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field-label { font-size: 14px; font-weight: 600; color: var(--ink); }
+.field-hint { font-size: 13px; color: var(--ink-soft); margin: 0; }
+
+.tool-output-heading { font-size: 20px; margin: 20px 0 4px; }
+.tool-meta-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 4px 0 12px;
+}
+.tool-meta-row p { margin: 0; }
+.tool-meta { font-size: 13.5px; color: var(--ink-soft); }
+.tool-note { font-size: 13px; color: var(--ink-soft); margin: 8px 0 0; }
+
+/* Result table */
+.price-table { background: var(--ground); border-radius: var(--radius); }
+.price-table th { font-size: 13.5px; color: var(--ink-soft); }
+.price-table td.num { font-variant-numeric: tabular-nums; }
+.price-table .unit { font-size: 12.5px; font-weight: 400; color: var(--ink-soft); }
+.price-table .gap-cell { color: var(--ink-soft); font-style: italic; text-align: left; }
+
+/* Inner pages */
+.page-hero { padding-block: 24px 8px; }
+.page-hero h1 { margin: 0 0 6px; }
+.page-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-block: 28px 8px;
+}
+.page-section h2 { margin: 0; }
+.page-section p { margin: 0; }
+
+.points { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
+.points li { margin: 0; }
+
+.plain-table { background: var(--ground); }
+.plain-table caption {
+  text-align: left;
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  padding-block: 8px;
+}
+
+.faq { margin: 0; display: flex; flex-direction: column; gap: 14px; }
+.faq-item dt { font-weight: 650; }
+.faq-item dd { margin: 4px 0 0; color: var(--ink-soft); }
+
+.contact-form { display: flex; flex-direction: column; gap: 14px; max-width: 520px; }
+.contact-form textarea { min-height: 140px; padding-block: 10px; }
+.contact-form [data-shipsite-status] { margin: 0; font-size: 14px; color: var(--ink-soft); }
+
+@media (max-width: 640px) {
+  .tool-controls .field { min-inline-size: 100%; }
+  .tool-panel { padding: 18px 16px 22px; }
+}
+
+.page-lede {
+  max-width: 62ch;
+  margin: 0 auto 40px;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+
+.tool-hero h1 { text-wrap: initial; font-size: clamp(26px, 3vw, 36px); }

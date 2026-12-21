@@ -107,7 +107,6 @@ export default function HomePage({ content, config }: NativeRouteProps) {
         <div className="container">
           <section className="tool-hero" id="tool">
             <h1>{content.h1}</h1>
-            <p className="tool-lede">{renderCopy(content.heroText)}</p>
 
             <div
               className="tool-panel"
@@ -132,20 +131,22 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                   </select>
                   <span className="field-hint">{s["tool.commodity.hint"]}</span>
                 </label>
-                <button type="button" className="ss-secondary" onClick={downloadCsv} aria-label={s["tool.download.aria"]}>
-                  {s["tool.download"]}
-                </button>
               </div>
 
               <h2 className="tool-output-heading">{s["tool.output.heading"]}</h2>
               <div data-tool-output aria-live="polite">
               {commodity && (
-                <p className="tool-meta">
-                  {commodity.name} · {commodity.unit} ·{" "}
-                  <time dateTime={data.observedAt.slice(0, 10)}>
-                    {s["tool.lastChecked"]} {data.observedAt.slice(0, 10)}
-                  </time>
-                </p>
+                <div className="tool-meta-row">
+                  <p className="tool-meta">
+                    {commodity.name} · {commodity.unit} ·{" "}
+                    <time dateTime={data.observedAt.slice(0, 10)}>
+                      {s["tool.lastChecked"]} {data.observedAt.slice(0, 10)}
+                    </time>
+                  </p>
+                  <button type="button" className="ss-secondary" onClick={downloadCsv} aria-label={s["tool.download.aria"]}>
+                    {s["tool.download"]}
+                  </button>
+                </div>
               )}
 
               <div className="ss-scroll">
@@ -196,6 +197,8 @@ export default function HomePage({ content, config }: NativeRouteProps) {
               </div>
             </div>
           </section>
+
+          <p className="page-lede">{renderCopy(content.heroText)}</p>
 
           {content.sections.map((section) => (
             <section key={section.id} id={section.id} className="page-section">

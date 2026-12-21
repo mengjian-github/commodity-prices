@@ -83,7 +83,7 @@ export function ContentPage({ content, showForm }: NativeRouteProps & { showForm
                 <ul className="points">
                   {section.items.map((item) => (
                     <li key={item.title}>
-                      <strong>{item.title}</strong> — {item.body}
+                      <strong>{item.title}</strong> — {renderInline(item.body)}
                     </li>
                   ))}
                 </ul>
