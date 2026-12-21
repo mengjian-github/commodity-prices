@@ -5,20 +5,10 @@
   "heroText": "Commodity Prices is free for anyone who needs historical monthly averages: browse the dashboard, read charts and export CSV without an account. Pro is for people who work with these series every week and want batch exports, saved views and release emails.",
   "ctas": [
     {
-      "label": "Get Pro monthly",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "pro",
-      "provider": "stripe"
-    },
-    {
-      "label": "Get Pro yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro-yearly",
-      "provider": "stripe"
+      "id": "pro-coming-soon",
+      "label": "Pro — coming soon",
+      "href": "/contact/",
+      "primary": true
     }
   ],
   "sections": [
