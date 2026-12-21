@@ -119,6 +119,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                 <label className="field">
                   <span className="field-label">{s["tool.commodity.label"]}</span>
                   <select
+                    data-tool-input="commodity"
                     aria-label={s["tool.commodity.label"]}
                     value={commodityId}
                     onChange={(e) => setCommodityId(e.target.value)}
@@ -137,6 +138,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
               </div>
 
               <h2 className="tool-output-heading">{s["tool.output.heading"]}</h2>
+              <div data-tool-output aria-live="polite">
               {commodity && (
                 <p className="tool-meta">
                   {commodity.name} · {commodity.unit} ·{" "}
@@ -191,6 +193,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                 </table>
               </div>
               <p className="tool-note">{s["tool.scrollHint"]}</p>
+              </div>
             </div>
           </section>
 
