@@ -21,6 +21,24 @@ function getCookie(request, name) {
 
 const nowISO = () => new Date().toISOString();
 
+// The relay path serves this host (the owner's domain). A host mismatch on a
+// probe answers 403 before anything else runs.
+const RELAY_HOST = "commodityprices.org";
+
+// Approved pricing contract (pricing.md): recurring plans in subscription
+// mode, the one-time pack in payment mode. The plan amount in cents is the
+// amount this project accepts — nothing else fulfils.
+const TIERS = {
+  pro: { mode: "subscription", amount_usd: 2900, currency: "usd", plan: "pro" },
+  "pro-annual": { mode: "subscription", amount_usd: 29000, currency: "usd", plan: "pro" },
+  "credits-100": { mode: "payment", amount_usd: 900, currency: "usd", plan: "pro" },
+};
+
+const PLAN_LIMIT_KEYS = { pro: "pro", "pro-yearly": "pro", "pro-annual": "pro", "credits-100": "pro" };
+
+// 32 hex chars, compared without leaking which bytes differ.
+const HEX32 = /^[0-9a-f]{32}$/i;
+
 async function getSession(request, env) {
   if (!env.DB) return null;
   const sid = getCookie(request, SESSION_COOKIE);
