@@ -13,16 +13,16 @@ const RELAY_HOST = "commodityprices.org";
 // takes "subscription") so a pack added to the contract slots in correctly.
 export const TIERS = {
   pro: { mode: "subscription", amount_usd: 500, currency: "usd", plan: "pro", period: "month" },
-  "pro-yearly": { mode: "subscription", amount_usd: 5000, currency: "usd", plan: "pro", period: "year" },
+  "pro-annual": { mode: "subscription", amount_usd: 5000, currency: "usd", plan: "pro", period: "year" },
 };
 
 // plan id -> the row it grants. Every plan of this project grants Pro; a
 // tier's own period still decides what is charged.
-export const PLAN_LIMIT_KEYS = { pro: "pro", "pro-yearly": "pro" };
+export const PLAN_LIMIT_KEYS = { pro: "pro", "pro-annual": "pro" };
 
 // A tier must be asked for with its approved period: a monthly price on a
 // yearly plan (or the reverse) is a wrong-period checkout, rejected.
-export const PLAN_PERIOD = { pro: "month", "pro-yearly": "year" };
+export const PLAN_PERIOD = { pro: "month", "pro-annual": "year" };
 
 // Read .shipsite/plan/offline-checkout.json (copied into this repo at
 // offline-checkout.json when the plan ships it): the offline harness the
@@ -58,7 +58,7 @@ const stripeSecret = (env) => env.PAYMENT_TEST_SECRET_KEY || env.PAYMENT_SECRET_
 
 // The site's own webhook secret: Stripe's signing secret when it is bound,
 // otherwise OWNER_RELAY_SECRET (the same key the relay signs with).
-const webhookSecret = (env) =>
+export const webhookSecret = (env) =>
   env.STRIPE_WEBHOOK_SECRET || env.PAYMENT_WEBHOOK_SECRET || env.OWNER_RELAY_SECRET || null;
 
 async function hmacHex(secret, message) {
@@ -79,6 +79,34 @@ function constantTimeEquals(a, b) {
   let diff = 0;
   for (let i = 0; i < a.length; i += 1) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
   return diff === 0;
+}
+
+// The origin a redirect should return to (the request's own origin).
+function originFrom(request) {
+  try { return new URL(request.url).origin; } catch { return ""; }
+}
+
+// Form-encoded Stripe API call. Returns the parsed JSON body, or null on a
+// non-2xx or network failure. No network is ever reached from the offline
+// harness: it injects its own fetch over this seam.
+async function stripeFetch(secret, path, method, params) {
+  const form = new URLSearchParams();
+  for (const [key, value] of Object.entries(params || {})) {
+    if (value === undefined || value === null) continue;
+    if (Array.isArray(value)) value.forEach((v, i) => form.set(`${key}[${i}]`, String(v)));
+    else if (typeof value === "object") {
+      for (const [k, v] of Object.entries(value)) if (v !== undefined && v !== null) form.set(`${key}[${k}]`, String(v));
+    } else form.set(key, String(value));
+  }
+  try {
+    const res = await fetch(`https://api.stripe.com${path}`, {
+      method,
+      headers: { authorization: `Bearer ${secret}`, "content-type": "application/x-www-form-urlencoded" },
+      body: method === "GET" ? undefined : form,
+    });
+    if (!res.ok) return null;
+    return await res.json();
+  } catch { return null; }
 }
 
 // Every Stripe event this project acts on. Anything else is acknowledged with
@@ -124,7 +152,7 @@ function objectMatchesProject(obj, projectId) {
 
 // Fulfil at most once across the direct webhook and the relay path: the dedupe
 // row is claimed first and the status flip is conditional on the claim.
-async function fulfilOrder(env, orderId, order, eventId, eventType) {
+export async function fulfilOrder(env, orderId, order, eventId, eventType) {
   if (!env.DB) return false;
   const claimed = await env.DB.prepare(
     "INSERT INTO ship_event (event_id, event_type, provider_order_id, refund_id, created_at) " +
@@ -141,7 +169,7 @@ async function fulfilOrder(env, orderId, order, eventId, eventType) {
 
 // Verified signature + raw body, whatever secret the path names. Fails closed:
 // no secret, no signature, stale timestamp or a mismatching MAC all refuse.
-async function verifySignedEvent(request, secret, opts = {}) {
+export async function verifySignedEvent(request, secret, opts = {}) {
   const body = await request.text();
   const sigHeader = request.headers.get("stripe-signature") || "";
   if (!secret) return { ok: false, reason: "secret_missing", body };
@@ -192,7 +220,7 @@ async function revokePlan(env, email, plan) {
 
 // One shared fulfilment body for the direct webhook and the relay path, so a
 // buyer is granted once no matter which path delivers the same event first.
-async function handlePayEvent(env, event) {
+export async function handlePayEvent(env, event) {
   const type = event && event.type;
   const projectId = env.SHIPSITE_PROJECT_ID || "";
   const data = event && event.data && event.data.object ? event.data.object : null;
@@ -377,7 +405,7 @@ async function handlePayEvent(env, event) {
 
 // The Shipsite relay: signed with OWNER_RELAY_SECRET, verified in constant
 // time, and failing closed when the secret is absent.
-async function handleRelay(request, env) {
+export async function handleRelay(request, env) {
   const secret = env.OWNER_RELAY_SECRET || null;
   if (!secret) return json({ error: "relay_secret_missing" }, 503);
 
@@ -418,7 +446,7 @@ function shipsiteOrderMetadata(env, order, plan) {
   return md;
 }
 
-async function handleCheckout(request, env) {
+export async function handleCheckout(request, env) {
   if (!env.DB) return json({ error: "database_unavailable" }, 503);
   const secret = stripeSecret(env);
   if (!secret) return json({ error: "payment_not_configured" }, 503);
@@ -430,9 +458,7 @@ async function handleCheckout(request, env) {
   if (!tier) return json({ error: "invalid_plan" }, 400);
   const priceId = plan === "pro-annual"
     ? env.PAYMENT_PRICE_PRO_ANNUAL
-    : plan === "credits-100"
-      ? env.PAYMENT_PRICE_CREDITS_100
-      : env.PAYMENT_PRICE_PRO;
+    : env.PAYMENT_PRICE_PRO;
   if (!priceId) return json({ error: "price_not_configured" }, 503);
 
   const session = await stripeFetch(secret, "/v1/checkout/sessions", "POST", {
