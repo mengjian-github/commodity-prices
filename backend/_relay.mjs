@@ -86,6 +86,15 @@ function originFrom(request) {
   try { return new URL(request.url).origin; } catch { return ""; }
 }
 
+// The provider transport seam. The offline harness (scripts/
+// offline-checkout.test.mjs) replaces this with a mock that captures the
+// exact request and never touches the network; the Worker always uses fetch.
+export const providerTransport = {
+  async request(secret, path, method, params) {
+    return stripeFetch(secret, path, method, params);
+  },
+};
+
 // Form-encoded Stripe API call. Returns the parsed JSON body, or null on a
 // non-2xx or network failure. No network is ever reached from the offline
 // harness: it injects its own fetch over this seam.
@@ -461,7 +470,7 @@ export async function handleCheckout(request, env) {
     : env.PAYMENT_PRICE_PRO;
   if (!priceId) return json({ error: "price_not_configured" }, 503);
 
-  const session = await stripeFetch(secret, "/v1/checkout/sessions", "POST", {
+  const session = await providerTransport.request(secret, "/v1/checkout/sessions", "POST", {
     mode: tier.mode,
     success_url: `${originFrom(request)}/pricing/?checkout=success`,
     cancel_url: `${originFrom(request)}/pricing/?checkout=cancelled`,
