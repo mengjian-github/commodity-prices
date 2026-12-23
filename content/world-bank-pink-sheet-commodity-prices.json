@@ -1,6 +1,8 @@
 {
   "title": "World Bank Pink Sheet Commodity Prices: Latest & History",
   "description": "What the World Bank Pink Sheet contains, its latest monthly prices with units, and how to look up month-by-month history, plus per-kg conversion and CSV.",
+  "show_last_updated": true,
+  "lastUpdated": "2026-12-23",
   "h1": "World Bank Pink Sheet commodity prices: what's inside, latest month, full history",
   "heroText": "The World Bank Pink Sheet is a monthly publication of benchmark commodity prices. Below, the latest release is shown with its real release month, original units, per-kilogram equivalents, source links and data-lag labels, using values rendered directly from this site's versioned dataset rather than retyped into the guide. If you already know which commodity you need, open the [monthly average price dashboard](/) to go straight to its history, conversions and CSV download.",
   "ctas": [
@@ -19,7 +21,7 @@
     {
       "id": "whats-inside",
       "title": "What's inside the Pink Sheet",
-      "body": "The Pink Sheet is the World Bank's monthly commodity price data report, covering about 70 benchmark price series with monthly observations back to 1960. It is released in the first week of each month. The familiar label world bank pink sheet therefore refers to a structured statistical publication, not a price ticker or a single commodity index.\n\nIts value for procurement and cost work is consistency. A series is tied to a stated benchmark rather than to an unnamed market average, and the monthly figure averages observations over the month. That makes it useful for costing a contract period or building a historical cost series, provided you compare like with like.",
+      "body": "The Pink Sheet covers about 70 benchmark price series with monthly observations back to 1960. It is released in the first week of each month. The familiar label world bank pink sheet therefore refers to a structured statistical publication, not a price ticker or a single commodity index.\n\nIts value for procurement and cost work is consistency. A series is tied to a stated benchmark rather than to an unnamed market average, and the monthly figure averages observations over the month. That makes it useful for costing a contract period or building a historical cost series, provided you compare like with like.",
       "items": [
         {
           "title": "A benchmark definition for each series",
