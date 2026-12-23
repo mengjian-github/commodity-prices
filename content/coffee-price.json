@@ -1,0 +1,116 @@
+{
+  "title": "Coffee Price History: Monthly Averages, Per Kg & CSV",
+  "description": "Arabica coffee monthly average prices from the World Bank Pink Sheet in US$ per kilogram, with tonne conversion, percent change, source links and CSV export.",
+  "h1": "Coffee monthly average price in US$ per kilogram",
+  "heroText": "This page runs the site's monthly average query table with the Arabica coffee series selected, and answers everything below it. Each row gives the month, the value, its original unit, a lag or gap marker, and a link to the Pink Sheet table it was read from. The converter beside the table shows the same figure in US$ per tonne and US$ per kilogram with the percent change, and the export button downloads the visible rows as a CSV. Nothing here is an intraday price, and no series on this site is a forecast.",
+  "ctas": [
+    {
+      "label": "Query coffee monthly averages",
+      "href": "/#converter",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "coffee-price-tool",
+      "title": "Coffee monthly average query",
+      "body": "The query table below is preset to the Arabica coffee series, so the coffee price history you came for is on screen before you touch anything: choose a month, and the row shows its value, its original unit, a lag or gap marker, and a per-row link to the source. The table renders only from this site's shipped dataset — it never fetches a live quote. The input is visible without scrolling at 320×568 and on desktop.",
+      "items": [
+        {
+          "title": "Preset rows for Arabica",
+          "body": "Every row is a monthly average price from the shipped dataset: month, value, original unit, lag or gap marker, and a per-row source link to the Pink Sheet document it came from."
+        },
+        {
+          "title": "Switch away and back",
+          "body": "Pick another commodity from the control and the table follows it; return to Arabica coffee and the preset is restored with its rows intact."
+        }
+      ]
+    },
+    {
+      "id": "conversion",
+      "title": "US$ per tonne and US$ per kilogram",
+      "body": "Coffee ships from the source as US$ per kilogram, so the dataset's source unit and the per-kilogram figure are the same number, and the tonne figure is the one that needs converting. The site's own formula is: US$ per tonne = US$ per kilogram × 1,000. Percent change is taken from the same local calculation on consecutive monthly averages, computed in the browser from the rows you see.",
+      "items": [
+        {
+          "title": "Worked example",
+          "body": "If a month reads 6.40 US$ per kilogram, then 6.40 × 1,000 = 6,400 US$ per tonne. The two cells sit side by side above, both derived from the single stored value, neither re-keyed."
+        },
+        {
+          "title": "Percent change, month over month",
+          "body": "Computed locally as (this month − previous month) ÷ previous month × 100, on the same rows the table shows. A missing previous month leaves the change blank rather than guessed."
+        }
+      ]
+    },
+    {
+      "id": "definition-source",
+      "title": "What the coffee price measures, and when it updates",
+      "body": "The figure is the World Bank Pink Sheet monthly average price for the Arabica coffee benchmark: an average across the month, not a quote from any moment. Data lags — month-end data is published early the following month — so the newest month may not be in the table yet. The update date read from this site's dataset metadata is shown above the table. Source attribution and licence wording follow the site's standing [methodology](/methodology/) page, which links onward to the World Bank commodity data.",
+      "items": [
+        {
+          "title": "Benchmark definition",
+          "body": "Arabica coffee, monthly average, in the unit the publisher states for that series — here US$ per kilogram."
+        },
+        {
+          "title": "Data lag",
+          "body": "Month-end data is published early the following month, so a recent month can be absent from the shipped dataset until the next rebuild. Missing months appear as gaps, never interpolated."
+        },
+        {
+          "title": "Update date",
+          "body": "Read from the dataset metadata on this page rather than asserted in prose: it is the rebuild date of the version you are querying."
+        }
+      ]
+    },
+    {
+      "id": "procurement-use",
+      "title": "Using the figure in procurement and cost accounting",
+      "body": "Pick the buying month from the table, read its percent change against the previous month, and carry the per-kilogram figure straight into a cost sheet — the number in the table is the number in the sheet, because the source unit and the quote unit are both US$ per kilogram.",
+      "items": [
+        {
+          "title": "Compare before you commit",
+          "body": "The month-over-month percent change tells you whether the buying month sits above or below the one before it, on the same official monthly averages."
+        },
+        {
+          "title": "Carry the unit across",
+          "body": "Quote in US$ per kilogram, or multiply by 1,000 for a tonne line item; both come from one stored value, so the two lines in a cost sheet cannot drift apart."
+        },
+        {
+          "title": "The standing boundary",
+          "body": "No today or intraday price, no forecast, and no investment advice — this is a monthly historical reference for costing and reporting."
+        }
+      ]
+    },
+    {
+      "id": "csv-export",
+      "title": "CSV export of the preset table",
+      "body": "The export button on the table downloads the rows currently visible as a CSV, computed in your browser from the same shipped dataset the table renders — the file's row count matches the visible rows. The exporter writes the columns you see in the table: month, value, original unit, lag or gap marker, and the per-row source link. To query beyond the preset, open the [full monthly average tool](/#converter); the commodity control on this page switches to all varieties.",
+      "items": [
+        {
+          "title": "What the file contains",
+          "body": "One row per visible month with its value, source unit, marker and source link — the same fields the table shows, so a spreadsheet reader and a page reader see identical figures."
+        },
+        {
+          "title": "Full tool and other varieties",
+          "body": "The entry to the complete monthly average query is on the [dashboard](/), and the control beside the table switches this page's query to every variety the dataset carries."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "What is a monthly average price?",
+      "answer": "It is one figure summarising a whole month of the benchmark: for Arabica coffee, the World Bank Pink Sheet's average for that month in US$ per kilogram. It is not a quote from any single moment, so it answers \"what did coffee cost that month\", not \"what is coffee worth right now\"."
+    },
+    {
+      "question": "Why is the newest month sometimes missing from the table?",
+      "answer": "Because of data lag: month-end data is published early the following month, and this page serves the shipped dataset version. A month not yet in that version appears as an absent row rather than a placeholder, and the next rebuild picks it up."
+    },
+    {
+      "question": "How is the per-kilogram figure derived from the source unit?",
+      "answer": "For coffee the source unit is already US$ per kilogram, so the per-kilogram figure is the stored value unchanged. The tonne figure uses the site's stated formula, US$ per tonne = US$ per kilogram × 1,000, which is the conversion shown in the block above."
+    },
+    {
+      "question": "How do I check a value against its source?",
+      "answer": "Every row carries its own link to the Pink Sheet document it was read from. Open it, find the month in the publisher's table, and compare — the row's value, unit and marker are what you are checking against that document."
+    }
+  ]
+}

@@ -33,7 +33,7 @@
     {
       "id": "data-lag",
       "title": "Data lag and benchmark definitions",
-      "body": "Monthly averages are published with a lag: the most recent month available in the Pink Sheet typically appears here weeks after that month ends. Every series carries its benchmark definition, its original unit, and its source URL, so you always know what the number measures.",
+      "body": "Monthly averages are published with a lag: the most recent month available in the Pink Sheet typically appears here weeks after that month ends. Every series carries its benchmark definition, its original unit, and its source URL, so you always know what the number measures. On the [coffee preset](/coffee-price/) that lag is visible as the newest months left blank.",
       "items": [
         {
           "title": "Units as published",
@@ -45,7 +45,7 @@
         },
         {
           "title": "Source attribution",
-          "body": "Each table and chart names its source and links to the original World Bank commodity data page, so the figure can be checked against the publisher's own file."
+          "body": "Each table and chart names its source and links to the original World Bank commodity data page, so the figure can be checked against the publisher's own file. The [coffee preset](/coffee-price/) opens on the Arabica series, so its table and export read from the release this page describes."
         },
         {
           "title": "Gaps and stale values",

@@ -234,6 +234,17 @@
       "copyContractRef": "copy:71ee2ea887eb6f8c6c588a5fd4c1da141a455d68686b2b325539bbcc641b35d8",
       "verdict": "not_applicable",
       "lastModified": "2026-12-21"
+    },
+    {
+      "path": "/coffee-price/",
+      "contentKey": "coffee-price",
+      "role": "tool_variant",
+      "title": "Coffee Price History: Monthly Averages, Per Kg & CSV",
+      "description": "Arabica coffee monthly average prices from the World Bank Pink Sheet in US$ per kilogram, with tonne conversion, percent change, source links and CSV export.",
+      "index": true,
+      "navLabel": "Coffee price",
+      "lastModified": "2026-12-23",
+      "canonical": "/coffee-price/"
     }
   ],
   "nav": [
@@ -248,6 +259,10 @@
     {
       "label": "Updates",
       "href": "/updates/"
+    },
+    {
+      "label": "Coffee price",
+      "href": "/coffee-price/"
     }
   ],
   "navGroups": [],
@@ -912,10 +927,8 @@
     {
       "title": "Support",
       "links": [
-        {
-          "label": "Contact",
-          "href": "/contact/"
-        },
+        { "label": "Coffee price", "href": "/coffee-price/" },
+        { "label": "Contact", "href": "/contact/" },
         {
           "label": "Privacy",
           "href": "/privacy/"
