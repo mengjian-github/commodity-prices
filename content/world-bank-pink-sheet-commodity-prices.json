@@ -1,0 +1,108 @@
+{
+  "title": "World Bank Pink Sheet Commodity Prices: Latest & History",
+  "description": "What the World Bank Pink Sheet contains, its latest monthly prices with units, and how to look up month-by-month history, plus per-kg conversion and CSV.",
+  "h1": "World Bank Pink Sheet commodity prices: what's inside, latest month, full history",
+  "heroText": "The World Bank Pink Sheet is a monthly publication of benchmark commodity prices. Below, the latest release is shown with its real release month, original units, per-kilogram equivalents, source links and data-lag labels, using values rendered directly from this site's versioned dataset rather than retyped into the guide. If you already know which commodity you need, open the [monthly average price dashboard](/) to go straight to its history, conversions and CSV download.",
+  "ctas": [
+    {
+      "label": "Open the monthly average table",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "latest-pink-sheet-prices",
+      "title": "Latest Pink Sheet month: the representative prices",
+      "body": "**The latest-month dataset table on this page is the answer block:** it covers all four series currently shipped here—copper, aluminum, green coffee and wheat—and is populated from the site's versioned dataset. Its release-month heading identifies the month those monthly averages describe, which is not necessarily the month in which you are reading this page. Each row shows the value in the unit published for that series, its per-kilogram equivalent where conversion applies, the benchmark definition, a link to the source table and a label if the observation is lagging or older than the latest release. The [World Bank commodity markets release page](https://www.worldbank.org/en/research/commodity-markets) remains the place to check whether the publisher has issued a newer file.\n\nUse the per-kilogram column for comparing products quoted in kilograms with those quoted in tonnes, but keep the original value when citing the Pink Sheet. That preserves both the publisher's figure and your own unit convention. A lag or stale label is part of the value's provenance: it tells you not to read the observation as a current market quote. To inspect any of these four series across earlier months, [open the dashboard](/) rather than copying figures out of this guide."
+    },
+    {
+      "id": "whats-inside",
+      "title": "What's inside the Pink Sheet",
+      "body": "The Pink Sheet is the World Bank's monthly commodity price data report, covering about 70 benchmark price series with monthly observations back to 1960. It is released in the first week of each month. The familiar label world bank pink sheet therefore refers to a structured statistical publication, not a price ticker or a single commodity index.\n\nIts value for procurement and cost work is consistency. A series is tied to a stated benchmark rather than to an unnamed market average, and the monthly figure averages observations over the month. That makes it useful for costing a contract period or building a historical cost series, provided you compare like with like.",
+      "items": [
+        {
+          "title": "A benchmark definition for each series",
+          "body": "A series name alone is not the whole specification. The benchmark definition can identify the grade, origin, delivery basis or market convention that the price represents. Keep that definition attached when you move a value into a spreadsheet, because a monthly average from a different specification is not an interchangeable substitute."
+        },
+        {
+          "title": "Published units, kept visible",
+          "body": "Many series are published in US$ per metric tonne, while others are published in US$ per kilogram or another quoted unit. The original unit travels with the observation. A number without its unit cannot safely be compared with a quotation from a supplier."
+        },
+        {
+          "title": "Monthly averages, not end-of-month closes",
+          "body": "A row for a month represents that month's average. It is not the price on the first trading day, the final trading day or the average of only the days you selected. That distinction matters when you reconcile it with an invoice or a contract that uses a differently defined pricing period."
+        },
+        {
+          "title": "One wide publication, many commodities",
+          "body": "Energy, metals, agricultural raw materials and other groups share the publication. People searching for pink sheet commodity prices often want one series and its history, but the source package is organized for readers who need the whole commodity release."
+        }
+      ]
+    },
+    {
+      "id": "check-history-at-source",
+      "title": "How to check month-by-month history at the source",
+      "body": "Checking against the publisher is straightforward once, and slower when repeated. Use this route when you want to audit a figure independently or see the file exactly as the World Bank issued it.",
+      "items": [
+        {
+          "title": "1. Open the current release page",
+          "body": "Go to the World Bank's [commodity markets page](https://www.worldbank.org/en/research/commodity-markets). Confirm the release or update information shown there, then locate the monthly Pink Sheet files. Avoid using a search-result PDF whose date you have not checked, because older copies can remain easy to find after a newer release appears."
+        },
+        {
+          "title": "2. Download the monthly data file",
+          "body": "Choose the monthly spreadsheet download rather than relying on a chart image or a summary article. Save the original file before making changes. A local copy gives you an audit trail: you can record the release month and show precisely which table supplied a number."
+        },
+        {
+          "title": "3. Find the series and read its header rows",
+          "body": "Open the monthly table and locate the commodity column. Read the series label, benchmark notes and unit rows above the observations before copying anything. Do not assume that a similarly named series has the same specification or unit, and do not mix a value from a companion table with columns from the monthly table."
+        },
+        {
+          "title": "4. Follow one column across the date rows",
+          "body": "Move down the date column to the months you need and select from the same commodity column each time. Record each month with its value so that columns cannot become shifted during a paste. For a gap, leave it empty rather than carrying the previous month forward. If you are checking pink sheet monthly prices across a long span, verify that you have stayed on one worksheet and one series throughout."
+        },
+        {
+          "title": "5. Do the honest trade-off",
+          "body": "The method is authoritative but cumbersome: one commodity sits inside one wide bundled table with many unrelated columns. Filtering, unit conversion and exporting are manual steps, and a small paste or column-selection mistake can invalidate an otherwise careful check. This is where a focused view of world bank commodity price data saves time."
+        }
+      ]
+    },
+    {
+      "id": "tonne-kilogram-conversion",
+      "title": "Tonne ↔ kilogram conversion, checked on the latest value",
+      "body": "One metric tonne equals 1,000 kilograms. Therefore, a monthly average published in US$ per metric tonne converts to US$ per kilogram by dividing by 1,000; to go back from US$ per kilogram to US$ per metric tonne, multiply by 1,000.\n\n**Worked check on the rendered copper value:** take the copper monthly average from the latest-month table, keeping its displayed US$/metric tonne unit, and call that value *P*. The per-kilogram result is **P ÷ 1,000 US$/kg**. Now check it against the per-kilogram figure rendered beside it in the same row: the two should agree, subject only to displayed rounding. The input is the dataset's rendered original-unit value, the operation is division by 1,000, and the adjacent dataset field is the independent check—nothing in this example substitutes a hand-typed price.\n\nFor a series already published per kilogram, leave the number unchanged and keep its unit label. Dividing such a series by 1,000 would apply the conversion twice.",
+      "items": [
+        {
+          "title": "Mistake to avoid: converting the label, not the value",
+          "body": "Changing “tonne” to “kg” in a column heading while leaving the figures untouched makes a table look consistent when it is not. Convert every value in the series and verify the direction of the arithmetic: per-kilogram numbers are smaller than their per-tonne equivalents."
+        },
+        {
+          "title": "Mistake to avoid: mixing original and converted inputs",
+          "body": "Do not calculate a month-over-month percentage change using one month in US$/tonne and the next in US$/kg. Either calculate in the original unit throughout or convert the whole compared pair first. Consistent units are essential before any comparison or export."
+        }
+      ]
+    },
+    {
+      "id": "get-one-commodity-history",
+      "title": "Get one commodity's history without opening the bundle",
+      "body": "When the question is “What was this commodity's monthly average, and how did it change?”, the [homepage monthly average table](/) is the shorter route. Choose copper, aluminum, green coffee or wheat and read that commodity's history in one place. The dashboard keeps the monthly observations together with their units and source information, so your history view does not depend on transcribing columns from the World Bank workbook.\n\nFrom that same screen, read the price history chart for the shape of the series and the month-over-month percent change for the movement between consecutive monthly averages. Treat that percentage as a description of past monthly values, not as a forecast or a trading signal. When the figures are ready for a costing model or a report, use the one-click **Download CSV** control to take the selected commodity's data with you.\n\nThe practical gain is focus. Instead of downloading a wide publication, finding one column and repeating the tonne-to-kilogram arithmetic, you select one commodity and get its monthly table, chart, percent change and export together. The site is free to use and requires no registration. If you need to audit an export later, return to the source links associated with the series and check them against the relevant World Bank release."
+    }
+  ],
+  "faq": [
+    {
+      "question": "When does the newest month's Pink Sheet average appear?",
+      "answer": "Monthly averages describe a completed month, so they cannot be finalized until that month ends. The World Bank then publishes them early in the following month. The newest observation is therefore naturally behind the calendar, and this site's data-lag labels make that gap explicit rather than presenting a monthly average as a current quote."
+    },
+    {
+      "question": "Why can the latest World Bank month be missing here?",
+      "answer": "This site serves a numbered version of its dataset and updates when that dataset is rebuilt. If the World Bank has released a newer month since the current version was built, the versioned table and dashboard can legitimately stop at an earlier month. A source link lets you check the publisher's current file; a missing month is never silently filled with an estimated or interpolated value."
+    },
+    {
+      "question": "Can I reuse and export these values in my own work?",
+      "answer": "World Bank commodity price data is published under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/), which permits reuse, including commercial reuse, subject to the license terms. Credit the World Bank as the source, keep a link to the source release and indicate if you converted units or made other changes. The dataset's license is also stated in the World Bank's applicable dataset terms."
+    },
+    {
+      "question": "How do these monthly averages differ from live or intraday prices?",
+      "answer": "A Pink Sheet value summarizes a benchmark's price over a calendar month. A live or intraday price describes a moment or short interval and can move while the month is still in progress. Use monthly averages for historical costing, contract-period checks and like-for-like reporting; do not use them to price a position that requires a current executable market quote."
+    }
+  ]
+}

@@ -234,6 +234,17 @@
       "copyContractRef": "copy:71ee2ea887eb6f8c6c588a5fd4c1da141a455d68686b2b325539bbcc641b35d8",
       "verdict": "not_applicable",
       "lastModified": "2026-12-21"
+    },
+    {
+      "path": "/world-bank-pink-sheet-commodity-prices/",
+      "contentKey": "world-bank-pink-sheet-commodity-prices",
+      "role": "guide",
+      "title": "World Bank Pink Sheet Commodity Prices: Latest & History",
+      "description": "What the World Bank Pink Sheet contains, its latest monthly prices with units, and how to look up month-by-month history, plus per-kg conversion and CSV.",
+      "index": true,
+      "navLabel": "Pink Sheet guide",
+      "lastModified": "2026-12-23",
+      "canonical": "/world-bank-pink-sheet-commodity-prices/"
     }
   ],
   "nav": [
@@ -248,6 +259,10 @@
     {
       "label": "Updates",
       "href": "/updates/"
+    },
+    {
+      "label": "Pink Sheet guide",
+      "href": "/world-bank-pink-sheet-commodity-prices/"
     }
   ],
   "navGroups": [],
@@ -902,6 +917,10 @@
         {
           "label": "Updates",
           "href": "/updates/"
+        },
+        {
+          "label": "Pink Sheet guide",
+          "href": "/world-bank-pink-sheet-commodity-prices/"
         },
         {
           "label": "Pricing",

@@ -12,6 +12,7 @@ import { PrivacyPage } from "./InnerPages";
 import { RefundPage } from "./InnerPages";
 import { TermsPage } from "./InnerPages";
 import { UpdatesPage } from "./InnerPages";
+import PinkSheetGuidePage from "./PinkSheetGuidePage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -32,5 +33,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/refund/": RefundPage,
   "/terms/": TermsPage,
   "/updates/": UpdatesPage,
+  "/world-bank-pink-sheet-commodity-prices/": PinkSheetGuidePage,
 };
 

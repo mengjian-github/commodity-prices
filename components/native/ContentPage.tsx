@@ -87,7 +87,9 @@ export function ContentPage({ content, showForm }: NativeRouteProps & { showForm
           {content.sections.map((section) => (
             <section key={section.id} id={section.id} className="page-section">
               <h2>{section.title}</h2>
-              <p>{renderInline(section.body)}</p>
+              {section.body.split("\n\n").map((paragraph, i) => (
+                <p key={i}>{renderInline(paragraph)}</p>
+              ))}
               {section.items && section.items.length > 0 && (
                 <ul className="points">
                   {section.items.map((item) => (
@@ -114,7 +116,7 @@ export function ContentPage({ content, showForm }: NativeRouteProps & { showForm
                       {section.table.rows.map((row, i) => (
                         <tr key={i}>
                           {row.cells.map((cell, j) => (
-                            <td key={j}>{cell}</td>
+                            <td key={j}>{renderInline(cell)}</td>
                           ))}
                         </tr>
                       ))}
@@ -148,14 +150,17 @@ export function ContentPage({ content, showForm }: NativeRouteProps & { showForm
 export default ContentPage;
 
 /** Body copy carries occasional markdown links; render them as anchors. */
-function renderInline(body: string): ReactNode {
+function renderInline(body: string): ReactNode[] {
   const parts: ReactNode[] = [];
-  const re = /\[([^\]]+)\]\(([^)]+)\)/g;
+  const re = /\*\*([^*]+)\*\*|\*([^*\n]+)\*|\[([^\]]+)\]\(([^)]+)\)/g;
   let last = 0;
   let m: RegExpExecArray | null;
+  let i = 0;
   while ((m = re.exec(body)) !== null) {
     if (m.index > last) parts.push(body.slice(last, m.index));
-    parts.push(<a key={m.index} href={m[2]}>{m[1]}</a>);
+    if (m[1] !== undefined) parts.push(<strong key={`b${i++}`}>{renderInline(m[1])}</strong>);
+    else if (m[2] !== undefined) parts.push(<em key={`i${i++}`}>{renderInline(m[2])}</em>);
+    else parts.push(<a key={`a${i++}`} href={m[4]}>{m[3]}</a>);
     last = m.index + m[0].length;
   }
   if (last < body.length) parts.push(body.slice(last));

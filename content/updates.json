@@ -14,7 +14,7 @@
     {
       "id": "how-updates-work",
       "title": "How updates work",
-      "body": "The underlying World Bank Pink Sheet monthly commodity tables are re-read each time this site's dataset is rebuilt, and each rebuild gets a version number. The newest version is what the dashboard serves until the next rebuild.",
+      "body": "The underlying World Bank Pink Sheet monthly commodity tables are re-read each time this site's dataset is rebuilt, and each rebuild gets a version number. The newest version is what the dashboard serves until the next rebuild. For what the Pink Sheet itself contains and how to pull its month-by-month history, see [the Pink Sheet guide](/world-bank-pink-sheet-commodity-prices/).",
       "items": [
         {
           "title": "Release notes, not a schedule",
