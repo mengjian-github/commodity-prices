@@ -1,4 +1,7 @@
 {
+  "path": "/",
+  "index": true,
+  "primary_keyword": "Commodity Prices",
   "title": "Commodity Prices — Monthly Historical Averages, Conversions & CSV",
   "description": "Look up official monthly average commodity prices from the World Bank Pink Sheet, convert US$ per tonne to per kilogram, and export CSV. Free, no sign-up.",
   "h1": "Commodity Prices: monthly historical averages",
@@ -7,12 +10,14 @@
     {
       "label": "See what Pro adds",
       "href": "/pricing/",
-      "primary": true
+      "primary": true,
+      "action": "link"
     },
     {
       "label": "Read the update notes",
       "href": "/updates/",
-      "primary": false
+      "primary": false,
+      "action": "link"
     }
   ],
   "sections": [
@@ -20,20 +25,6 @@
       "id": "dashboard",
       "title": "The monthly average price dashboard",
       "body": "The dashboard is built around one job: checking what an official monthly average price says for the month you are buying in. The series below ship in the first dataset; each keeps the unit the Pink Sheet publishes and states its benchmark definition, so you always know exactly what the number stands for.",
-      "items": [
-        {
-          "title": "Units stay original",
-          "body": "Copper and aluminum are US$ per metric tonne; coffee is US$ per kilogram. The dashboard converts on request instead of editing the source."
-        },
-        {
-          "title": "Every value links out",
-          "body": "The source document and release behind each monthly average price is one click away, so a number can be checked before it goes into a cost sheet."
-        },
-        {
-          "title": "Gaps are shown",
-          "body": "A missing month stays visible as a labelled gap with the reason, never filled with a guess."
-        }
-      ],
       "table": {
         "caption": "Series in the first dataset release",
         "columns": [
@@ -108,32 +99,62 @@
           }
         ],
         "lastCheckedAt": "2026-12-21"
-      }
+      },
+      "items": [
+        {
+          "title": "Units stay original",
+          "body": "Copper and aluminum are US$ per metric tonne; coffee is US$ per kilogram. The dashboard converts on request instead of editing the source."
+        },
+        {
+          "title": "Every value links out",
+          "body": "The source document and release behind each monthly average price is one click away, so a number can be checked before it goes into a cost sheet."
+        },
+        {
+          "title": "Lag is labelled",
+          "body": "The Pink Sheet reports month-end data published early the following month, and the dashboard shows which months are not yet available."
+        },
+        {
+          "title": "Gaps are shown",
+          "body": "Missing periods stay visible as gaps with the reason, never filled with a guess."
+        },
+        {
+          "title": "History and updates",
+          "body": "The full monthly table for each commodity opens from the dashboard, and the [update notes](/updates/) record what each dataset release adds or revises."
+        }
+      ]
     },
     {
       "id": "about-data",
       "title": "Where the data comes from",
-      "body": "Every figure here is a monthly average from the World Bank's Pink Sheet, free to reuse under Creative Commons Attribution 4.0 with attribution to the World Bank's Commodity Markets group. Each commodity's source link opens the release it came from.",
+      "body": "Every figure on this site is a monthly average price from the World Bank's Pink Sheet, its long-running commodity price data report, which has published benchmark prices for metals, agricultural goods and energy since 1960.",
       "items": [
         {
-          "title": "Not a quote or an opinion",
-      "body": "No live or intraday quotes, no forecasts and no investment advice. This site adds only conversions, history views and exports to the monthly averages."
+          "title": "License and reuse",
+          "body": "The Pink Sheet is published under Creative Commons Attribution 4.0, so the values can be reused commercially with attribution to the World Bank's Commodity Markets group."
+        },
+        {
+          "title": "How the site is built",
+          "body": "The dataset ships as versioned files with the site, loads into your browser and is processed locally; nothing you look up is uploaded, stored or tracked, and the tools work after the page has loaded even offline."
+        },
+        {
+          "title": "What this site is not",
+          "body": "No live or intraday quotes, no forecasts and no investment advice: the Pink Sheet reports month-end averages, and this site adds only conversions, history views and exports to them."
+        },
+        {
+          "title": "An optional paid plan",
+          "body": "Pro saves views, emails update summaries and batches CSV export of up to 4 commodities per export; the dashboards, conversions and per-commodity CSV stay free and anonymous."
+        },
+        {
+          "title": "Questions and corrections",
+          "body": "Questions about a value or a missing month go through the [contact form](/contact/); include the commodity, the month and the result you expected."
+        }
+      ]
     }
-  ]
-  }
-],
-"closing": {
-  "heading": "Check a commodity price now",
-  "note": "Pick a commodity and a month and this dashboard shows the official monthly average price as the World Bank's Pink Sheet publishes it, free and with no account.",
-  "action": {
-    "label": "Check the dashboard",
-    "href": "#tool"
-  }
-},
+  ],
   "faq": [
     {
       "question": "Is this a live commodity price feed?",
-      "answer": "No. There are no live quotes, no forecasts and no investment advice anywhere on the site. The site publishes monthly average prices from the World Bank Pink Sheet."
+      "answer": "No. The site publishes monthly average prices from the World Bank Pink Sheet, which reports month-end data early the following month. There are no live quotes, no forecasts and no investment advice anywhere on the site."
     },
     {
       "question": "Where do the numbers come from?",
@@ -141,12 +162,12 @@
     },
     {
       "question": "Why is the latest month missing?",
-      "answer": "Because of the data lag described in the dashboard section above: the newest complete month is usually the previous calendar month, and the dashboard labels which periods are not yet published."
+      "answer": "Because of the data lag. The Pink Sheet publishes a month's average early in the following month, so the newest complete month is usually the previous calendar month. The dashboard labels the lag and lists which periods are not yet published."
     },
     {
       "question": "Do I need an account to use the tools?",
-      "answer": "No. Every dashboard, conversion and CSV export runs anonymously in your browser. An optional Pro plan adds saved views, update emails and batch export, but the [free tools](/) are not limited versions of it. Questions about the site itself go through the [contact form](/contact/)."
-  },
+      "answer": "No. Every dashboard, conversion and CSV export runs anonymously in your browser. An optional Pro plan adds saved views, update emails and batch export, but the free tools are not limited versions of it."
+    },
     {
       "question": "Can I convert US$ per tonne to US$ per kilogram?",
       "answer": "Yes. The converter divides a tonne price by 1,000, so 8,500 US$ per tonne is 8.50 US$ per kilogram. Coffee is published in US$ per kilogram already, so no conversion is needed."
@@ -172,7 +193,7 @@
       },
       {
         "@type": "SoftwareApplication",
-        "name": "Commodity Prices",
+        "name": "Commodity Prices dashboard",
         "applicationCategory": "BusinessApplication",
         "operatingSystem": "Web",
         "offers": {

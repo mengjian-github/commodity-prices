@@ -69,5 +69,5 @@ database_name = "ss-32472f483216ee4f-shipsite-production"
 database_id = "e239f433-a507-40ee-90df-e05dafd29da1"
 
 [env.production.vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-8dfdf1f5-ca4-commodity-price.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://commodityprices.org"
 SHIPSITE_ENVIRONMENT = "production"
