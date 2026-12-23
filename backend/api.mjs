@@ -127,6 +127,49 @@ async function validateGoogleIdToken(idToken, accessToken, env, expectedNonce) {
 
 const stripeSecret = (env) => env.PAYMENT_TEST_SECRET_KEY || env.PAYMENT_SECRET_KEY || null;
 
+// The catalog checkout charges with, read from the Worker's own env (the ids
+// are not secret; the keys stay on the Worker and are never echoed). A tier
+// with no price id of its own is missing from the catalog and ready stays
+// false: "ready" means the catalog, the sale gate and the provider are all
+// ready (owner-accounts.md, Payments status).
+const STATUS_CATALOG = [
+  ["pro", "PAYMENT_PRICE_PRO"],
+  ["pro-annual", "PAYMENT_PRICE_PRO_ANNUAL"],
+];
+
+// Read-only payment status: project, live/test mode, bindings and the
+// matching approved products. Never a credential, never a price lookup.
+async function handleStatus(request, env) {
+  const secret = stripeSecret(env);
+  const keysBound = Boolean(secret);
+  const mode = !keysBound
+    ? "setup"
+    : (secret.startsWith("sk_live_") || secret.startsWith("rk_live_") ? "live" : "test");
+  const dbBound = Boolean(env.DB);
+  const project = env.SHIPSITE_PROJECT_ID || "";
+  const products = {};
+  for (const [tierId, envName] of STATUS_CATALOG) {
+    const priceId = env[envName];
+    if (typeof priceId === "string" && priceId) products[tierId] = priceId;
+  }
+  const catalogReady =
+    Object.keys(products).length === STATUS_CATALOG.length;
+  const saleGateReady = env.PUBLIC_SALES_ALLOWED === true || env.PUBLIC_SALES_ALLOWED === "true";
+  // Sales are still closed for this launch (free first): ready reports the
+  // payment setup only, and checkout stays closed while it is false.
+  const ready = Boolean(keysBound && dbBound && catalogReady && saleGateReady);
+  return json({
+    project,
+    mode,
+    keysBound,
+    dbBound,
+    products,
+    ready,
+    checkoutReady: ready,
+    checkoutUnavailable: ready ? null : !saleGateReady ? "sales_closed" : !catalogReady ? "catalog_incomplete" : !dbBound ? "database_unavailable" : "payment_not_configured",
+  });
+}
+
 const PLAN_LIMITS = {
   free: { tier: "free", saved_views_limit: 0, batch_export: false },
   pro: { tier: "pro", saved_views_limit: 50, batch_export: true },
@@ -357,6 +400,9 @@ export async function handleApi(request, env, ctx) {
 
   // --- payments: the durable order is the source of truth; no path grants
   // from a redirect, and fulfilment runs once across direct and relay. ---
+  if (path === "/api/pay/status" && request.method === "GET") {
+    return handleStatus(request, env);
+  }
   if (path === "/api/pay/checkout" && request.method === "POST") {
     return handleCheckout(request, env);
   }
