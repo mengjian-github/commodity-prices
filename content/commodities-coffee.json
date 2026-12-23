@@ -1,0 +1,111 @@
+{
+  "title": "Coffee Price History: Pink Sheet Averages, Sources & CSV",
+  "description": "Verified World Bank Pink Sheet green coffee monthly averages in US$ per kilogram, with month-over-month change, converter, CSV download and source links.",
+  "h1": "Coffee price history: monthly averages from the World Bank Pink Sheet",
+  "heroText": "The latest green coffee monthly average in this site's dataset is **7.05 US$/kg** for **November 2026**, down 4.7% month over month. Every value on this page is read from the [World Bank Pink Sheet release](https://www.worldbank.org/en/research/commodity-markets) this dataset was built from — nothing is typed in by hand.",
+  "ctas": [
+    {
+      "label": "How the Pink Sheet data works",
+      "href": "/world-bank-pink-sheet-commodity-prices/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "monthly-history",
+      "title": "Monthly green coffee price history",
+      "body": "Scope: monthly averages only — no live quotes, no forecasts, no investment advice. Last updated 2026-12-21.",
+      "items": [
+        {
+          "title": "Newest month first",
+          "body": "Rows run from the most recent published month back through the history held in the dataset. Each row gives the date, the average in US$/kg, the month-over-month percent change and a link to the source value. On a phone the table scrolls sideways with the column headers kept in place."
+        },
+        {
+          "title": "CSV download",
+          "body": "The download mirrors the values shown in the table and adds unit, source and attribution columns, so a spreadsheet carries its own provenance."
+        }
+      ]
+    },
+    {
+      "id": "data-status",
+      "title": "Data status",
+      "body": "This page shows the state of the data as it stands in the current dataset version, including where the series is incomplete.",
+      "items": [
+        {
+          "title": "Publication lag",
+          "body": "The Pink Sheet publishes month-end averages early the following month, so the newest row here is the latest month the source has released, not the current one."
+        },
+        {
+          "title": "Missing months",
+          "body": "A month the source has not published is shown as a labelled gap. Gaps are never filled with an estimate, an interpolation or a carried-forward value."
+        },
+        {
+          "title": "Benchmark and original unit",
+          "body": "Series: Other Mild Arabicas, New York spot. Original unit as published: US$ per kilogram. Values on this page are shown in US$ per kilogram."
+        }
+      ]
+    },
+    {
+      "id": "source-and-license",
+      "title": "Source and license",
+      "body": "Source: World Bank, Commodity Markets (Pink Sheet), [current release](https://www.worldbank.org/en/research/commodity-markets). For what the Pink Sheet contains and how to read its history yourself, see [the Pink Sheet guide](/world-bank-pink-sheet-commodity-prices/).",
+      "items": [
+        {
+          "title": "Attribution",
+          "body": "This page uses World Bank Pink Sheet data licensed under CC BY 4.0. You may reuse the figures, including commercially, provided you credit the World Bank and note that this site has reformatted them."
+        },
+        {
+          "title": "Where the numbers come from",
+          "body": "Each rebuild re-reads the source file and stores a numbered version, so any figure here can be reproduced later. Release notes for each version are on the [updates page](/updates/)."
+        }
+      ]
+    },
+    {
+      "id": "compare-and-convert",
+      "title": "Compare periods and convert units",
+      "body": "Both tools run in your browser on this page's data. Nothing you enter is uploaded or tracked.",
+      "items": [
+        {
+          "title": "Compare two periods",
+          "body": "Pick an earlier and a later period; the tool averages each and shows the change between them. Formula: change = (later average − earlier average) ÷ earlier average × 100. Worked example from this dataset: October 2026 at 7.40 US$/kg against November 2026 at 7.05 US$/kg gives -4.7%."
+        },
+        {
+          "title": "Convert US$/kg and US$/tonne",
+          "body": "Multiply US$/kg by 1,000 to get US$/tonne; divide US$/tonne by 1,000 to go back. Check by hand: 1 US$/kg = 1,000 US$/tonne."
+        }
+      ]
+    },
+    {
+      "id": "release-checks",
+      "title": "What is checked before this page updates",
+      "body": "A new dataset version goes live only if these checks pass.",
+      "items": [
+        {
+          "title": "Source match",
+          "body": "The latest coffee month is spot-checked against the current Pink Sheet release. Any deviation rolls the release back rather than publishing it."
+        },
+        {
+          "title": "Tools and export",
+          "body": "The converter's worked example is redone by hand, the CSV is opened and compared with the table, and the period comparison control is exercised."
+        },
+        {
+          "title": "Reading the table",
+          "body": "The table is checked on a phone-width screen to confirm it scrolls and stays readable."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Where does each number on this page come from?",
+      "answer": "Each row's source link opens the World Bank release that value was read from, so a single month can be checked against the publisher's own file without downloading anything."
+    },
+    {
+      "question": "Why is the most recent month not the current month?",
+      "answer": "The World Bank can only average a month once it has closed, and this page changes only when the dataset is rebuilt and checked. Until that happens, the newest row stays the newest month the source has published."
+    },
+    {
+      "question": "How is the month-over-month percent change worked out?",
+      "answer": "It applies the percent-change formula shown above to each month and the month before it. The oldest row in the table has no earlier month in the dataset, so its change is left blank rather than filled in."
+    }
+  ]
+}

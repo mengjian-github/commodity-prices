@@ -65,7 +65,7 @@ export function ContactForm({ language }: { language?: string }) {
   );
 }
 
-export function ContentPage({ content, showForm }: NativeRouteProps & { showForm?: boolean }) {
+export function ContentPage({ content, showForm, extra }: NativeRouteProps & { showForm?: boolean; extra?: ReactNode }) {
   return (
     <>
       <SiteHeader config={config} />
@@ -124,6 +124,7 @@ export function ContentPage({ content, showForm }: NativeRouteProps & { showForm
                   </table>
                 </div>
               )}
+              {extra && section.table ? extra : null}
             </section>
           ))}
           {showForm ? <ContactForm language={config.language} /> : null}

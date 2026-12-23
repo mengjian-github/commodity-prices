@@ -245,6 +245,17 @@
       "navLabel": "Pink Sheet guide",
       "lastModified": "2026-12-23",
       "canonical": "/world-bank-pink-sheet-commodity-prices/"
+    },
+    {
+      "path": "/commodities/coffee/",
+      "contentKey": "commodities-coffee",
+      "role": "detail",
+      "title": "Coffee Price History: Pink Sheet Averages, Sources & CSV",
+      "description": "Verified World Bank Pink Sheet green coffee monthly averages in US$ per kilogram, with month-over-month change, converter, CSV download and source links.",
+      "index": true,
+      "navLabel": "Coffee price history",
+      "lastModified": "2026-12-23",
+      "canonical": "/commodities/coffee/"
     }
   ],
   "nav": [
@@ -263,6 +274,10 @@
     {
       "label": "Pink Sheet guide",
       "href": "/world-bank-pink-sheet-commodity-prices/"
+    },
+    {
+      "label": "Coffee price history",
+      "href": "/commodities/coffee/"
     }
   ],
   "navGroups": [],
@@ -921,6 +936,10 @@
         {
           "label": "Pink Sheet guide",
           "href": "/world-bank-pink-sheet-commodity-prices/"
+        },
+        {
+          "label": "Coffee price history",
+          "href": "/commodities/coffee/"
         },
         {
           "label": "Pricing",

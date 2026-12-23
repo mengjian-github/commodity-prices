@@ -12,6 +12,7 @@ import { PrivacyPage } from "./InnerPages";
 import { RefundPage } from "./InnerPages";
 import { TermsPage } from "./InnerPages";
 import { UpdatesPage } from "./InnerPages";
+import CoffeePage from "./CoffeePage";
 import PinkSheetGuidePage from "./PinkSheetGuidePage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
@@ -34,5 +35,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/terms/": TermsPage,
   "/updates/": UpdatesPage,
   "/world-bank-pink-sheet-commodity-prices/": PinkSheetGuidePage,
+  "/commodities/coffee/": CoffeePage,
 };
 
