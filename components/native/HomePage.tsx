@@ -143,7 +143,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                       {s["tool.lastChecked"]} {data.observedAt.slice(0, 10)}
                     </time>
                   </p>
-                  <button type="button" className="ss-secondary" onClick={downloadCsv} aria-label={s["tool.download.aria"]}>
+                  <button type="button" className="ss-secondary" onClick={downloadCsv} aria-label={s["tool.download.aria"]} data-shipsite-export="csv">
                     {s["tool.download"]}
                   </button>
                 </div>

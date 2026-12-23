@@ -74,6 +74,26 @@ const b64url = (bytes) => {
 };
 const randomToken = () => b64url(crypto.getRandomValues(new Uint8Array(32)));
 
+// 16 lowercase hex for an event id ("evt_" prefix for rows kept from a page's
+// POST; "evs_" is the Worker's own purchase-family id space, never a page's).
+const randomHex = (bytes) =>
+  [...crypto.getRandomValues(new Uint8Array(bytes))].map((b) => b.toString(16).padStart(2, "0")).join("");
+
+// Purchase-family events the Worker's own code writes to shipsite_events.
+// A browser is never trusted to report them (owner-accounts.md, "Events"):
+// a client could otherwise fake a purchase. Kept as one set beside the
+// "server_" prefix check below.
+const SERVER_ONLY_EVENT_NAMES = new Set([
+  "checkout_started",
+  "checkout_completed",
+  "checkout_expired",
+  "checkout_error",
+  "payment_failed",
+  "purchase",
+  "refund",
+  "paid_task",
+]);
+
 // Minimal JWT decode for Google id_token validation (signature is trusted
 // only over the TLS token exchange, so the checks are claims-level).
 function decodeJwt(token) {
@@ -260,35 +280,79 @@ export async function handleApi(request, env, ctx) {
     return json({ ok: true });
   }
 
-  // --- site events: acknowledged, and each event row is stored so the
-  // conversion funnel (visit → tool use → result → …) has its own record.
-  // Aggregate mode holds: no identity beyond the random per-session sid. ---
+  // --- site events: each validated event is persisted to the site's own
+  // shipsite_events record BEFORE the route acknowledges, so a 2xx means the
+  // row exists for the owner's analytics to read. The plan's measurement
+  // contract (owner-accounts.md "Events"): one helper, the server-only names
+  // refused with a 400 and nothing stored, the client's probe and entrance
+  // flags and the build's site_version_id kept, and an acknowledgement the
+  // page never has to wait on. Aggregate mode holds: the kit sends no sid at
+  // all, never an IP, and consent is the visitor's own (in "session" mode the
+  // kit sends nothing without it).
+
   if (path === "/api/_site/events" && request.method === "POST") {
     let payload;
     try {
       payload = await request.json();
     } catch {
+      // sendBeacon's blob can arrive as text on some paths: acknowledge and
+      // store nothing rather than 500 on a body the page cannot help.
       return new Response(null, { status: 204 });
     }
-    const name = typeof payload?.name === "string" ? payload.name.slice(0, 64) : "";
-    if (name && env.DB) {
+    const raw = Array.isArray(payload?.events) ? payload.events : [payload];
+    const stored = [];
+    for (const event of raw) {
+      const name = typeof event?.name === "string" ? event.name.trim().slice(0, 64) : "";
+      // A body the Worker cannot read as an event is refused with 400, never
+      // dropped in silence: a 2xx means the row exists (owner-accounts.md).
+      if (!/^[a-z][a-z0-9_]{1,39}$/.test(name)) return json({ error: "bad_name" }, 400);
+      // Server-only names: only the Worker's own code writes these, straight
+      // into shipsite_events; a browser may never post one.
+      if (SERVER_ONLY_EVENT_NAMES.has(name) || name.startsWith("server_")) {
+        return json({ error: "server_only_event" }, 400);
+      }
+      const props = event?.props && typeof event.props === "object" && !Array.isArray(event.props) ? event.props : {};
+      // An explicit measurement mode of "none" means the site measures
+      // nothing: acknowledge and store nothing, whatever else the body claims.
+      if (props?.mode === "none" || event?.mode === "none") continue;
+      const marked = (value) => value === 1 || value === true || (typeof value === "string" && /^(1|true)$/i.test(String(value).trim()));
+      const probe = marked(props.probe) || marked(props.synthetic) || marked(props.is_test) || marked(props.qa_probe) ? 1 : 0;
+      const entrance = marked(props.entrance) ? 1 : 0;
+      const siteVersion = typeof props.site_version_id === "string" && /^ver_[a-zA-Z0-9_.-]{1,124}$/.test(props.site_version_id)
+        ? props.site_version_id.slice(0, 128) : null;
+      const kept = { ...props };
+      delete kept.probe; delete kept.entrance; delete kept.site_version_id;
+      stored.push({
+        // "evt_" is the id space of rows the Worker keeps from a page's POST;
+        // "evs_" is the Worker's own purchase-family space (owner-accounts.md).
+        id: "evt_" + randomHex(16),
+        name,
+        page_path: typeof event?.path === "string" ? (event.path.split(/[?#]/)[0] || "/").slice(0, 300) : null,
+        sid: typeof event?.sid === "string" && /^[0-9a-f]{16}$/.test(event.sid) ? event.sid : null,
+        props_json: JSON.stringify(kept).slice(0, 2000),
+        site_version_id: siteVersion,
+        probe,
+        entrance,
+        created_at: nowISO()
+      });
+    }
+    // Every row is written before the acknowledgement: the count below is
+    // rows actually stored, never rows built, so a 2xx with stored: n claims
+    // n rows exist for the owner's analytics to read.
+    let saved = 0;
+    for (const row of stored) {
       try {
         await env.DB.prepare(
-          "INSERT INTO site_event (id, name, page_path, sid, props_json, probe, created_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)"
-        ).bind(
-          crypto.randomUUID(),
-          name,
-          typeof payload?.path === "string" ? payload.path.slice(0, 300) : null,
-          typeof payload?.sid === "string" ? payload.sid.slice(0, 64) : null,
-          payload?.props ? JSON.stringify(payload.props).slice(0, 2000) : null,
-          payload?.props?.probe ? 1 : 0,
-          nowISO()
-        ).run();
-      } catch {
-        // Storage is best effort; the acknowledgement never depends on it.
+          "INSERT INTO shipsite_events (id, name, page_path, sid, props_json, site_version_id, probe, entrance, created_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)"
+        ).bind(row.id, row.name, row.page_path, row.sid, row.props_json, row.site_version_id, row.probe, row.entrance, row.created_at).run();
+        saved += 1;
+      } catch (error) {
+        // A refused row lowers the acknowledgement's count; the route still
+        // answers so the page never waits on storage.
+        console.error("shipsite_events insert refused", error?.message ?? error);
       }
     }
-    return new Response(null, { status: 204 });
+    return json({ ok: saved === stored.length, stored: saved });
   }
 
   // --- payments: the durable order is the source of truth; no path grants
