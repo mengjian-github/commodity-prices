@@ -4,7 +4,7 @@
   "show_last_updated": true,
   "lastUpdated": "2026-12-23",
   "h1": "World Bank Pink Sheet commodity prices: what's inside, latest month, full history",
-  "heroText": "The World Bank Pink Sheet is a monthly publication of benchmark commodity prices. Below, the latest release is shown with its real release month, original units, per-kilogram equivalents, source links and data-lag labels, using values rendered directly from this site's versioned dataset rather than retyped into the guide. If you already know which commodity you need, open the [monthly average price dashboard](/) to go straight to its history, conversions and CSV download.",
+  "heroText": "Below, the latest release is shown with its real release month, original units, per-kilogram equivalents, source links and data-lag labels, using values rendered directly from this site's versioned dataset rather than retyped into the guide. If you already know which commodity you need, open the [monthly average price dashboard](/) to go straight to its history, conversions and CSV download.",
   "ctas": [
     {
       "label": "Open the monthly average table",
