@@ -208,7 +208,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                 <ul className="points">
                   {section.items.map((item) => (
                     <li key={item.title}>
-                      <strong>{item.title}</strong> — {item.body}
+                      <strong>{item.title}</strong> — {renderCopy(item.body)}
                     </li>
                   ))}
                 </ul>
