@@ -36,8 +36,21 @@
     {
       "id": "pro-in-practice",
       "title": "What Pro adds, in a reproducible example",
-      "body": "Take the December 2025 row for copper. On the free site you open the dashboard, pick Copper, pick December 2025, read the monthly average the World Bank Pink Sheet publishes and download its CSV — one commodity at a time.\n\nPro changes exactly that loop: the same pick with four commodities (say copper, aluminum, lead, zinc) produces one batch CSV with all four rows, the pick can be saved as a named view you reopen next month, and the update email tells you when a new monthly release lands.\n\nThe prices are the same either way — Pro is only about doing the weekly loop in fewer steps. If you try it and it does not fit how you work, tell us through the [contact page](/contact/): what worked, what did not, and what you would need.",
-      "items": []
+      "body": "",
+      "items": [
+        {
+          "title": "Take the December 2025 row for copper",
+          "body": "On the free site you open the dashboard, pick Copper, pick December 2025, read the monthly average the World Bank Pink Sheet publishes and download its CSV — one commodity at a time."
+        },
+        {
+          "title": "Pro changes exactly that loop",
+          "body": "the same pick with four commodities (say copper, aluminum, lead, zinc) produces one batch CSV with all four rows, the pick can be saved as a named view you reopen next month, and the update email tells you when a new monthly release lands."
+        },
+        {
+          "title": "The prices are the same either way",
+          "body": "Pro is only about doing the weekly loop in fewer steps. If you try it and it does not fit how you work, tell us through the [contact page](/contact/): what worked, what did not, and what you would need."
+        }
+      ]
     },
     {
       "id": "checkout",

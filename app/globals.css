@@ -753,7 +753,7 @@ input[type="file"] {
 .container.narrow {
   inline-size: min(1200px, 100%);
 }
-.container.narrow > * { max-inline-size: 780px; }
+.container.narrow > * { max-inline-size: 620px; }
 
 /* Home: headline, then the tool as one bounded panel */
 .tool-hero {
