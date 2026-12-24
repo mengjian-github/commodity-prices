@@ -15,6 +15,7 @@ import { UpdatesPage } from "./InnerPages";
 import CoffeePage from "./CoffeePage";
 import CopperPage from "./CopperPage";
 import PinkSheetGuidePage from "./PinkSheetGuidePage";
+import WheatPage from "./WheatPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -38,5 +39,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/world-bank-pink-sheet-commodity-prices/": PinkSheetGuidePage,
   "/commodities/coffee/": CoffeePage,
   "/commodities/copper/": CopperPage,
+  "/commodities/wheat/": WheatPage,
 };
 

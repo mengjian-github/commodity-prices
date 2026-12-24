@@ -1,0 +1,90 @@
+{
+  "title": "Wheat Price History: Pink Sheet Monthly Averages & CSV",
+  "description": "See verifiable monthly average wheat prices from the World Bank Pink Sheet in USD per tonne, with month-over-month change, kg conversion, and CSV export.",
+  "h1": "Wheat Price History: Monthly Averages in USD per Tonne",
+  "heroText": "The answer block is the first rows of the wheat table below: the latest World Bank Pink Sheet monthly average for wheat in US$ per metric tonne, its month-over-month and year-on-year percent change, and the release it comes from, each value linked back to the source table. Every figure on this page is rendered from the site's versioned dataset, never retyped, and the release month shown may not be the month in which you are reading. For the other series in this release, see [copper](/commodities/copper/) and [coffee](/commodities/coffee/), or the full [Pink Sheet guide](/world-bank-pink-sheet-commodity-prices/).",
+  "ctas": [
+    {
+      "label": "Jump to the wheat monthly table",
+      "href": "/commodities/wheat/#history-table",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "answer-block",
+      "title": "The latest wheat monthly average",
+      "body": "The first row of the table below answers the direct question: the latest published Pink Sheet monthly average for wheat, expressed in US$ per metric tonne, together with the percent change against the previous month and against the same month one year earlier, and the release identification. The same row is what the converter and the CSV export use, so the answer, the conversion and the download never come from different figures."
+    },
+    {
+      "id": "history-table",
+      "title": "Monthly wheat price history, value by value",
+      "body": "The interactive table shows wheat's monthly averages in the original published unit, US$ per metric tonne, with month-over-month (MoM) and year-on-year (YoY) percent change columns. Each value is linked to the source table it came from, and the page labels the data lag — the gap between the month a figure describes and the release that publishes it. Where the source has no observation for a month, the cell is left empty and labelled as a gap; it is never filled by carrying a value forward. A YoY change appears only once a full year of observations exists for that month."
+    },
+    {
+      "id": "method",
+      "title": "Which series, and how the numbers are computed",
+      "body": "The series used here is the World Bank Pink Sheet wheat benchmark, published monthly in US$ per metric tonne, and every value keeps that benchmark definition attached. The monthly average is the figure as published — this page does not re-average it. Percent changes are computed from the original-unit values: MoM for month *m* is **(P_m ÷ P_m−1 − 1) × 100**, and YoY is **(P_m ÷ P_m−12 − 1) × 100**. **Worked example:** if a month's average is *P* and the same month a year earlier was *0.9 × P*, then YoY = (P ÷ 0.9P − 1) × 100 ≈ +11.1%, and the table's YoY cell for that month shows that same result, so you can check one against the other. Source attribution: World Bank Pink Sheet (Commodity Price Data), read on the date shown with each release; the data is published under CC BY 4.0, which permits free use with attribution."
+    },
+    {
+      "id": "converter",
+      "title": "Convert US$ per tonne ↔ US$ per kilogram",
+      "body": "One metric tonne equals 1,000 kilograms, so the conversion runs entirely in your browser: **US$/kg = US$/tonne ÷ 1,000** and back by multiplying by 1,000. The converter below is preset with the wheat series, so entering a tonne value — or taking the latest one straight from the table — gives the per-kilogram equivalent instantly, with no upload and no sign-up. Because the formula is shown beside it, any result can be checked by hand; per-kilogram results should always be a thousand times smaller than their per-tonne inputs."
+    },
+    {
+      "id": "csv-export",
+      "title": "Export the wheat series as CSV",
+      "body": "The export button on the table downloads the wheat monthly series as CSV, free and without sign-up, generated locally in your browser. The file includes the value columns plus source attribution columns — series name, unit, source publication and reading date — so a figure can be traced back to its release long after it leaves this page. Gaps export as empty cells, keeping the record honest in your spreadsheet."
+    },
+    {
+      "id": "build-qa",
+      "title": "Reproducible checks on this page",
+      "body": "Each release of this page is verified with checks you can repeat yourself:",
+      "items": [
+        {
+          "title": "Latest value checked against the release",
+          "body": "The newest table row is compared directly against the corresponding wheat column in the Pink Sheet release it cites, using the value's own source link."
+        },
+        {
+          "title": "Converter direction check",
+          "body": "The converter is run on a value of 1 tonne-equivalent and must return 1,000 kg, confirming the divide-by-1,000 direction is applied once, not twice."
+        },
+        {
+          "title": "YoY spot check",
+          "body": "One YoY cell is recomputed from the two table rows it spans and must match the displayed figure, subject only to displayed rounding."
+        },
+        {
+          "title": "CSV completeness check",
+          "body": "A test download is opened and must contain the unit column and the source attribution columns — series, publication and reading date."
+        },
+        {
+          "title": "Lag and gap labels render",
+          "body": "The lag label on the latest row and the gap styling on any missing month must be visible in the rendered table, not only in the data."
+        }
+      ]
+    },
+    {
+      "id": "next-step",
+      "title": "Check a month, convert it, take it with you",
+      "body": "Everything above is one working tool, already set to wheat: scroll to the table, read the latest monthly average with its MoM and YoY change, convert it to per-kilogram if your quote needs that unit, and download the CSV with its source columns. The same [monthly average dashboard](/) carries all four series side by side if you want to compare wheat against copper, coffee or aluminum in one view."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Why is the latest month on this page not the current month?",
+      "answer": "Monthly averages are published with a lag: a month's figure appears in a release issued after that month closes, so the newest row describes an earlier calendar month. The lag label on the table and the release identification in the answer block tell you exactly which month each figure describes and which release it came from."
+    },
+    {
+      "question": "What unit is wheat published in, and can I cite the converted figure?",
+      "answer": "The Pink Sheet publishes the wheat benchmark in US$ per metric tonne, and this page keeps that original unit on every value. You can convert to US$ per kilogram with the on-page converter (divide by 1,000), but when citing the source, quote the original tonne figure so your citation matches the published release."
+    },
+    {
+      "question": "Where does the wheat data come from, and is it free to use?",
+      "answer": "Every value comes from the World Bank's monthly Pink Sheet (Commodity Price Data), and each one links back to the source table with a reading date. The data is published under CC BY 4.0, so it is free to use, including commercially, provided the World Bank is attributed — the CSV export carries those attribution columns for you."
+    },
+    {
+      "question": "Why are some months empty in the table?",
+      "answer": "If the source release has no observation for a month, the cell is left empty and labelled as a gap rather than filled with the previous month's value. Carrying values forward would create a number that was never published, so gaps stay visible in the table and export as empty cells in the CSV."
+    }
+  ]
+}

@@ -267,6 +267,17 @@
       "navLabel": "Copper",
       "lastModified": "2026-12-24",
       "canonical": "/commodities/copper/"
+    },
+    {
+      "path": "/commodities/wheat/",
+      "contentKey": "commodities-wheat",
+      "role": "tool_variant",
+      "title": "Wheat Price History: Pink Sheet Monthly Averages & CSV",
+      "description": "See verifiable monthly average wheat prices from the World Bank Pink Sheet in USD per tonne, with month-over-month change, kg conversion, and CSV export.",
+      "index": true,
+      "navLabel": "Wheat",
+      "lastModified": "2026-12-24",
+      "canonical": "/commodities/wheat/"
     }
   ],
   "nav": [
@@ -293,6 +304,10 @@
     {
       "label": "Copper price history",
       "href": "/commodities/copper/"
+    },
+    {
+      "label": "Wheat price history",
+      "href": "/commodities/wheat/"
     }
   ],
   "navGroups": [],
