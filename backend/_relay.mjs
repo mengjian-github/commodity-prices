@@ -2,7 +2,17 @@ const nowISO = () => new Date().toISOString();
 
 // The relay path serves this host (the owner's domain). A host mismatch on a
 // probe answers 403 before anything else runs.
-const RELAY_HOST = "commodityprices.org";
+// The relay answers only this site's own host. It is derived from the one
+// declared production origin (NEXT_PUBLIC_SITE_URL), verified to be this
+// site's exact HTTPS origin — never from a request header or the probe.
+function relayHost(env) {
+  try {
+    const url = new URL(env && env.NEXT_PUBLIC_SITE_URL ? env.NEXT_PUBLIC_SITE_URL : "");
+    return url.protocol === "https:" ? url.hostname : "";
+  } catch {
+    return "";
+  }
+}
 
 // One shared JSON response, defined here as in api.mjs and _auth.mjs, so a
 // path built here never fails on a missing helper.
@@ -190,10 +200,12 @@ async function verifyProbeSignature(signature, secret, raw, tolerance = 300) {
 // The signed probe: verified first, then matched against this project and
 // this host — never against values inferred from the probe — and answered
 // with the hostname. A mismatch on either field answers 403.
-async function handleRelayProbe(request, env, secret) {
-  const raw = typeof request.__shipsiteRawBody === "string"
-    ? request.__shipsiteRawBody
-    : await rawBody(request);
+async function handleRelayProbe(request, env, secret, rawIn) {
+  let raw = typeof rawIn === "string"
+    ? rawIn
+    : typeof request.__shipsiteRawBody === "string"
+      ? request.__shipsiteRawBody
+      : await rawBody(request);
   const signature = request.headers.get("stripe-signature") || request.headers.get("Stripe-Signature");
   let valid = false;
   try {
@@ -207,12 +219,13 @@ async function handleRelayProbe(request, env, secret) {
   try { event = JSON.parse(raw); } catch { event = null; }
   const project = event && typeof event.project === "string" ? event.project : "";
   const host = event && typeof event.host === "string" ? event.host : "";
-  if (project !== (env.SHIPSITE_PROJECT_ID || "") || host !== RELAY_HOST) {
+  const configured = relayHost(env);
+  if (project !== (env.SHIPSITE_PROJECT_ID || "") || !configured || !host || host !== configured) {
     return json({ error: "probe_mismatch" }, 403);
   }
   return new Response(null, {
     status: 204,
-    headers: { "X-Shipsite-Relay-Host": RELAY_HOST },
+    headers: { "X-Shipsite-Relay-Host": configured },
   });
 }
 
@@ -258,6 +271,52 @@ export async function fulfilOrder(env, orderId, order, eventId, eventType) {
   return changed;
 }
 
+// POST /api/pay/relay — the owner's relay endpoint, alongside the direct
+// /api/pay/webhook callback. Fails closed without OWNER_RELAY_SECRET: no
+// secret, no acceptance, ever. The signed probe (shipsite.relay.probe) is
+// recognised before any transaction validation and never touches business
+// data; every other relayed body goes through the same live-mode event
+// pipeline as the webhook, so fulfilment happens once across both paths.
+export async function handleRelay(request, env) {
+  const secret = env.OWNER_RELAY_SECRET;
+  if (!secret) return json({ error: "relay_secret_missing" }, 403);
+
+  // Read the raw bytes exactly once, before anything can consume the stream.
+  const raw = typeof request.__shipsiteRawBody === "string"
+    ? request.__shipsiteRawBody
+    : await rawBody(request);
+  if (!raw) return json({ error: "empty_body" }, 400);
+
+  let event = null;
+  try {
+    event = JSON.parse(raw);
+  } catch {
+    return json({ error: "invalid_json" }, 400);
+  }
+
+  // The probe uses type, project and host only — no transaction id, no data.
+  // Handle it before transaction validation, verified and matched against the
+  // configured project and hostname.
+  if (event && event.type === "shipsite.relay.probe") {
+    return handleRelayProbe(request, env, secret, raw);
+  }
+
+  // A real relayed payment event: verify with OWNER_RELAY_SECRET (constant
+  // time, freshness-checked), then run the shared pipeline. Events without an
+  // id are refused, so a probe-shaped or id-less event can never grant.
+  const verified = await verifySignedEvent(
+    { headers: request.headers, text: async () => raw },
+    secret
+  );
+  if (!verified.ok) {
+    return json({ error: verified.reason || "invalid_signature" }, 401);
+  }
+  if (!verified.event || !verified.event.id) {
+    return json({ error: "missing_event_id" }, 400);
+  }
+  return handlePayEvent(env, verified.event);
+}
+
 // Verified signature + raw body, whatever secret the path names. Fails closed:
 // no secret, no signature, stale timestamp or a mismatching MAC all refuse.
 export async function verifySignedEvent(request, secret, opts = {}) {
@@ -265,7 +324,7 @@ export async function verifySignedEvent(request, secret, opts = {}) {
   const sigHeader = request.headers.get("stripe-signature") || "";
   if (!secret) return { ok: false, reason: "secret_missing", body };
   const t = sigHeader.match(/(?:^|,)t=([^,]+)/)?.[1];
-  const v1 = (sigHeader.match(/(?:^|,)v1=([^,]+)/g) || []).map((m) => m.slice(3));
+  const v1 = [...sigHeader.matchAll(/v1=([0-9a-f]+)/gi)].map((m) => m[1]);
   if (!t || v1.length === 0) return { ok: false, reason: "bad_signature", body };
   const tolerance = opts.toleranceSeconds ?? 300;
   if (!Number.isFinite(Number(t)) || Math.abs(Date.now() / 1000 - Number(t)) > tolerance) {
@@ -492,30 +551,6 @@ export async function handlePayEvent(env, event) {
   }
 
   return json({ received: true, ignored: true });
-}
-
-// The Shipsite relay: signed with OWNER_RELAY_SECRET, verified in constant
-// time, and failing closed when the secret is absent.
-export async function handleRelay(request, env) {
-  const secret = env.OWNER_RELAY_SECRET || null;
-  if (!secret) return json({ error: "relay_secret_missing" }, 403);
-
-  // The probe answers before any sale gate, transaction or business check:
-  // a signed, correctly addressed probe is answered with the hostname and
-  // nothing else runs (no DB, no order, no entitlement, no mutation).
-  if (probeOf(request)) return handleRelayProbe(request, env, secret);
-
-  // Freshness and signature are verified over the raw UTF-8 body before the
-  // event is parsed or anything is read.
-  const verified = await verifySignedEvent(request, secret);
-  if (!verified.ok) return json({ error: "invalid_signature" }, 401);
-
-  const event = verified.event || {};
-
-  // A probe that does not match this exact payload is a real event: it must
-  // carry an id, and it is handled with every other live event below.
-  // Real events: the same fulfilment as the direct webhook, once per event.
-  return handlePayEvent(env, event);
 }
 
 // Stamp the project's own order on the checkout session and on the
