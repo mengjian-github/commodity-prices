@@ -118,13 +118,15 @@ export const providerTransport = {
 // harness: it injects its own fetch over this seam.
 async function stripeFetch(secret, path, method, params) {
   const form = new URLSearchParams();
-  for (const [key, value] of Object.entries(params || {})) {
-    if (value === undefined || value === null) continue;
-    if (Array.isArray(value)) value.forEach((v, i) => form.set(`${key}[${i}]`, String(v)));
-    else if (typeof value === "object") {
-      for (const [k, v] of Object.entries(value)) if (v !== undefined && v !== null) form.set(`${key}[${k}]`, String(v));
-    } else form.set(key, String(value));
-  }
+  // Stripe wants bracket-flattened form fields (line_items[0][price]=… and so
+  // on, at any nesting depth); String(object) would send "[object Object]".
+  const flattenParams = (key, value) => {
+    if (value === undefined || value === null) return;
+    if (Array.isArray(value)) value.forEach((v, i) => flattenParams(`${key}[${i}]`, v));
+    else if (typeof value === "object") for (const [k, v] of Object.entries(value)) flattenParams(`${key}[${k}]`, v);
+    else form.set(key, String(value));
+  };
+  for (const [key, value] of Object.entries(params || {})) flattenParams(key, value);
   try {
     const res = await fetch(`https://api.stripe.com${path}`, {
       method,
@@ -571,10 +573,15 @@ export async function handleCheckout(request, env) {
   if (!env.DB) return json({ error: "database_unavailable" }, 503);
   const secret = stripeSecret(env);
   if (!secret) return json({ error: "payment_not_configured" }, 503);
+  // The site's environment decides the mode, never which key happens to be
+  // bound: production charges with a live key, the preview with the test
+  // key. A live key on the preview (or a test key on production) is a
+  // misconfiguration, refused.
   const modeFromKey = secret.startsWith("sk_live_") || secret.startsWith("rk_live_") ? "live" : "test";
-  if (modeFromKey !== "live") return json({ error: "payment_not_configured" }, 503);
+  const siteMode = env.SHIPSITE_ENVIRONMENT === "production" ? "live" : "test";
+  if (modeFromKey !== siteMode) return json({ error: "payment_not_configured" }, 503);
   const body = await request.json().catch(() => ({}));
-  const plan = body.plan;
+  const plan = body.plan || new URL(request.url).searchParams.get("plan");
   const tier = TIERS[plan];
   if (!tier) return json({ error: "invalid_plan" }, 400);
   const priceId = plan === "pro-annual"
@@ -582,10 +589,14 @@ export async function handleCheckout(request, env) {
     : env.PAYMENT_PRICE_PRO;
   if (!priceId) return json({ error: "price_not_configured" }, 503);
 
+  // Return to the site's own verified origin (NEXT_PUBLIC_SITE_URL), never a
+  // bare request host a preview placeholder could spoof; the request origin
+  // is the fallback when the var is absent.
+  const siteOrigin = (env.NEXT_PUBLIC_SITE_URL || "").replace(/\/+$/, "") || originFrom(request);
   const session = await providerTransport.request(secret, "/v1/checkout/sessions", "POST", {
     mode: tier.mode,
-    success_url: `${originFrom(request)}/pricing/?checkout=success`,
-    cancel_url: `${originFrom(request)}/pricing/?checkout=cancelled`,
+    success_url: `${siteOrigin}/pricing/?checkout=success`,
+    cancel_url: `${siteOrigin}/pricing/?checkout=cancelled`,
     line_items: [{ price: priceId, quantity: 1 }],
     allow_promotion_codes: true,
     metadata: {

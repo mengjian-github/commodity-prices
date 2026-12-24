@@ -21,6 +21,7 @@ binding = "CF_VERSION_METADATA"
 [vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-8dfdf1f5-ca4-commodity-price.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_8dfdf1f5-ca4"
 
 [env.preview]
 name = "commodityprices-org-preview"
@@ -46,6 +47,13 @@ database_id = "48465628-0a61-4735-ba81-aa00786fac9e"
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-8dfdf1f5-ca4-commodity-price.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
+SHIPSITE_PROJECT_ID = "prj_8dfdf1f5-ca4"
+# Test-mode checkout on the preview only (explicit sandbox credentials exist).
+# Production stays without this var: no live sales until the owner approves go-live.
+PUBLIC_SALES_ALLOWED = "true"
+# Test-mode catalog (preview charges with test prices only).
+PAYMENT_PRICE_PRO = "price_1Uq71tGILeKe9UoalStkoS5s"
+PAYMENT_PRICE_PRO_ANNUAL = "price_1Uq71vGILeKe9UoaOk0AGLtH"
 
 [env.production]
 name = "commodityprices-org"
