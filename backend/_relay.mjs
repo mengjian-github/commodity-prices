@@ -372,28 +372,29 @@ async function revokePlan(env, email, plan) {
 
 // One shared fulfilment body for the direct webhook and the relay path, so a
 // buyer is granted once no matter which path delivers the same event first.
-export async function handlePayEvent(env, event) {
+async function processStripeEvent(env, event) {
+  const reply = (body, status = 200) => ({ body, status });
   const type = event && event.type;
   const projectId = env.SHIPSITE_PROJECT_ID || "";
   const data = event && event.data && event.data.object ? event.data.object : null;
 
   // Probes never carry an event and never reach business data.
-  if (!type || !data) return json({ received: true, ignored: true });
+  if (!type || !data) return reply({ received: true, ignored: true });
 
-  if (!PAY_EVENT_TYPES.has(type)) return json({ received: true, ignored: true });
+  if (!PAY_EVENT_TYPES.has(type)) return reply({ received: true, ignored: true });
 
   // Replay protection: one row per event id, claimed before any side effect.
   if (env.DB) {
     const dup = await env.DB.prepare(
-      "SELECT id FROM ship_event WHERE event_id = ?1"
+      "SELECT event_id FROM ship_event WHERE event_id = ?1"
     ).bind(String(event.id || "")).first();
-    if (dup) return json({ received: true, duplicate: true });
+    if (dup) return reply({ received: true, duplicate: true });
   }
 
   // Live mode only: test-mode traffic never fulfils on this project's live
   // orders (owner-accounts.md: test keys never touch the live database).
-  if (event.live_mode !== true) {
-    return json({ received: true, ignored: true, reason: "not_live_mode" });
+  if (event.livemode !== true && event.live_mode !== true) {
+    return reply({ received: true, ignored: true, reason: "not_live_mode" });
   }
 
   // --- Checkout sessions: the durable order is the source of truth ---
@@ -403,86 +404,89 @@ export async function handlePayEvent(env, event) {
     type === "checkout.session.async_payment_failed"
   ) {
     if (type === "checkout.session.async_payment_failed") {
-      return json({ received: true, ignored: true, reason: "payment_failed" });
+      return reply({ received: true, ignored: true, reason: "payment_failed" });
     }
     if (data.payment_status !== "paid") {
-      return json({ received: true, ignored: true, reason: "not_paid" });
+      return reply({ received: true, ignored: true, reason: "not_paid" });
     }
     const order = await loadOrderBySession(env, data.id);
-    if (!order) return json({ received: true, ignored: true, reason: "unknown_order" });
+    if (!order) return reply({ received: true, ignored: true, reason: "unknown_order" });
     if (!objectMatchesProject(data, projectId)) {
-      return json({ error: "project_mismatch" }, 400);
+      return reply({ error: "project_mismatch" }, 400);
     }
     const meta = data.metadata || {};
-    if (meta.plan && PLAN_LIMIT_KEYS[meta.plan] !== order.plan) {
-      return json({ error: "plan_mismatch" }, 400);
+    // Both sides compare the plan the order grants (PLAN_LIMIT_KEYS), not the
+    // tier id: a "pro-annual" order and a "pro-annual" metadata plan both
+    // grant "pro", so they match; "pro" vs "pro-annual" tiers never cross.
+    if (meta.plan && PLAN_LIMIT_KEYS[meta.plan] !== PLAN_LIMIT_KEYS[order.plan]) {
+      return reply({ error: "plan_mismatch" }, 400);
     }
     const customerEmail = data.customer_details && data.customer_details.email;
     if (customerEmail && order.buyer_email && customerEmail.toLowerCase() !== order.buyer_email.toLowerCase()) {
-      return json({ error: "purchaser_mismatch" }, 400);
+      return reply({ error: "purchaser_mismatch" }, 400);
     }
     if (data.amount_total != null) {
       const tier = TIERS[order.plan];
       if (tier && Number(data.amount_total) !== tier.amount_usd) {
-        return json({ error: "amount_mismatch" }, 400);
+        return reply({ error: "amount_mismatch" }, 400);
       }
       const currency = (data.currency || "").toLowerCase();
       if (tier && currency && currency !== tier.currency) {
-        return json({ error: "currency_mismatch" }, 400);
+        return reply({ error: "currency_mismatch" }, 400);
       }
     }
     const fulfilled = await fulfilOrder(env, order.id, order, String(event.id), type);
-    return json({ received: true, fulfilled });
+    return reply({ received: true, fulfilled });
   }
 
   // --- Paid invoice renewals and first subscription payments ---
   if (type === "invoice.paid" || type === "invoice.payment_succeeded") {
     if (data.paid !== true && data.status !== "paid") {
-      return json({ received: true, ignored: true, reason: "invoice_not_paid" });
+      return reply({ received: true, ignored: true, reason: "invoice_not_paid" });
     }
     const pi = data.payment_intent;
     const piId = typeof pi === "string" ? pi : pi && pi.id;
     const order = await loadOrderByPaymentIntent(env, piId);
-    if (!order) return json({ received: true, ignored: true, reason: "unknown_order" });
+    if (!order) return reply({ received: true, ignored: true, reason: "unknown_order" });
     const invMeta = data.metadata || {};
     const piMeta = pi && typeof pi === "object" && pi.metadata ? pi.metadata : {};
     if (!objectMatchesProject(invMeta, projectId) && !objectMatchesProject(piMeta, projectId)) {
-      return json({ error: "project_mismatch" }, 400);
+      return reply({ error: "project_mismatch" }, 400);
     }
     const tier = TIERS[order.plan];
     if (tier) {
       const amount = data.amount_paid != null ? Number(data.amount_paid) : null;
       if (amount != null && amount !== tier.amount_usd) {
-        return json({ error: "amount_mismatch" }, 400);
+        return reply({ error: "amount_mismatch" }, 400);
       }
       const currency = (data.currency || "").toLowerCase();
       if (currency && currency !== tier.currency) {
-        return json({ error: "currency_mismatch" }, 400);
+        return reply({ error: "currency_mismatch" }, 400);
       }
     }
     const customerEmail = data.customer_email || (data.customer_details && data.customer_details.email);
     if (customerEmail && order.buyer_email && customerEmail.toLowerCase() !== order.buyer_email.toLowerCase()) {
-      return json({ error: "purchaser_mismatch" }, 400);
+      return reply({ error: "purchaser_mismatch" }, 400);
     }
     const fulfilled = await fulfilOrder(env, order.id, order, String(event.id), type);
-    return json({ received: true, fulfilled });
+    return reply({ received: true, fulfilled });
   }
 
   // --- A direct PaymentIntent payment (one-time pack) ---
   if (type === "payment_intent.succeeded") {
     const order = await loadOrderByPaymentIntent(env, data.id);
-    if (!order) return json({ received: true, ignored: true, reason: "unknown_order" });
+    if (!order) return reply({ received: true, ignored: true, reason: "unknown_order" });
     if (!objectMatchesProject(data, projectId)) {
-      return json({ error: "project_mismatch" }, 400);
+      return reply({ error: "project_mismatch" }, 400);
     }
     const tier = TIERS[order.plan];
     if (tier) {
-      if (Number(data.amount) !== tier.amount_usd) return json({ error: "amount_mismatch" }, 400);
+      if (Number(data.amount) !== tier.amount_usd) return reply({ error: "amount_mismatch" }, 400);
       const currency = (data.currency || "").toLowerCase();
-      if (currency && currency !== tier.currency) return json({ error: "currency_mismatch" }, 400);
+      if (currency && currency !== tier.currency) return reply({ error: "currency_mismatch" }, 400);
     }
     const fulfilled = await fulfilOrder(env, order.id, order, String(event.id), type);
-    return json({ received: true, fulfilled });
+    return reply({ received: true, fulfilled });
   }
 
   // --- Refunds: revoke the plan the refund belongs to, once per refund id ---
@@ -491,18 +495,18 @@ export async function handlePayEvent(env, event) {
       ? data.refunds.data[0]
       : null;
     const refundId = refund && refund.id ? refund.id : data.latest_refund;
-    if (!refundId) return json({ received: true, ignored: true, reason: "no_refund_id" });
+    if (!refundId) return reply({ received: true, ignored: true, reason: "no_refund_id" });
     if (env.DB) {
       const seen = await env.DB.prepare(
-        "SELECT id FROM ship_event WHERE refund_id = ?1"
+        "SELECT event_id FROM ship_event WHERE refund_id = ?1"
       ).bind(String(refundId)).first();
-      if (seen) return json({ received: true, duplicate: true });
+      if (seen) return reply({ received: true, duplicate: true });
     }
     const piId = typeof data.payment_intent === "string"
       ? data.payment_intent
       : data.payment_intent && data.payment_intent.id;
     const order = await loadOrderByPaymentIntent(env, piId);
-    if (!order) return json({ received: true, ignored: true, reason: "unknown_order" });
+    if (!order) return reply({ received: true, ignored: true, reason: "unknown_order" });
     if (env.DB) {
       await env.DB.prepare(
         "INSERT INTO ship_event (event_id, event_type, provider_order_id, refund_id, created_at) " +
@@ -513,21 +517,21 @@ export async function handlePayEvent(env, event) {
       ).bind(order.id, nowISO()).run();
     }
     await revokePlan(env, order.buyer_email, order.plan);
-    return json({ received: true, refunded: true });
+    return reply({ received: true, refunded: true });
   }
 
   // --- Cancellation: the plan stays until the paid period runs out ---
   if (type === "customer.subscription.updated" || type === "customer.subscription.deleted") {
     const subId = typeof data.id === "string" ? data.id : "";
-    if (!subId) return json({ received: true, ignored: true, reason: "no_subscription" });
+    if (!subId) return reply({ received: true, ignored: true, reason: "no_subscription" });
     const status = data.status;
     const canceled = status === "canceled" || type === "customer.subscription.deleted";
     const pastDue = status === "unpaid" || status === "incomplete_expired";
     if (!canceled && !pastDue) {
-      return json({ received: true, ignored: true, reason: "subscription_active" });
+      return reply({ received: true, ignored: true, reason: "subscription_active" });
     }
     if (!objectMatchesProject(data, projectId)) {
-      return json({ error: "project_mismatch" }, 400);
+      return reply({ error: "project_mismatch" }, 400);
     }
     if (env.DB) {
       const row = await env.DB.prepare(
@@ -545,14 +549,33 @@ export async function handlePayEvent(env, event) {
         if (email) await revokePlan(env, email, "pro");
       }
     }
-    return json({ received: true, canceled: true });
+    return reply({ received: true, canceled: true });
   }
 
   if (type === "charge.dispute.created") {
-    return json({ received: true, ignored: true, reason: "dispute_logged" });
+    return reply({ received: true, ignored: true, reason: "dispute_logged" });
   }
 
-  return json({ received: true, ignored: true });
+  return reply({ received: true, ignored: true });
+}
+
+export async function fulfillStripeEvent(event, env) {
+  if (!event || typeof event !== "object" || !event.type) throw new Error("invalid_stripe_event");
+  const result = await processStripeEvent(env, event);
+  if (!result || result.status >= 400) {
+    throw new Error((result && result.body && result.body.error) || "stripe_fulfillment_failed");
+  }
+  return { received: true };
+}
+
+export async function handlePayEvent(env, event) {
+  try {
+    const out = await fulfillStripeEvent(event, env);
+    return json(out, 200);
+  } catch (error) {
+    console.error("stripe fulfillment failed", error?.message || error);
+    return json({ error: "fulfillment_failed" }, 500);
+  }
 }
 
 // Stamp the project's own order on the checkout session and on the
@@ -593,27 +616,31 @@ export async function handleCheckout(request, env) {
   // bare request host a preview placeholder could spoof; the request origin
   // is the fallback when the var is absent.
   const siteOrigin = (env.NEXT_PUBLIC_SITE_URL || "").replace(/\/+$/, "") || originFrom(request);
+  const orderId = "ord_" + crypto.randomUUID().replace(/-/g, "").slice(0, 24);
+  const metadata = {
+    shipsite_project_id: env.SHIPSITE_PROJECT_ID || "",
+    shipsite_tier_id: plan,
+    plan,
+    order_id: orderId,
+    amount_usd: String(tier.amount_usd),
+    currency: tier.currency,
+  };
   const session = await providerTransport.request(secret, "/v1/checkout/sessions", "POST", {
     mode: tier.mode,
+    client_reference_id: orderId,
     success_url: `${siteOrigin}/pricing/?checkout=success`,
     cancel_url: `${siteOrigin}/pricing/?checkout=cancelled`,
     line_items: [{ price: priceId, quantity: 1 }],
     allow_promotion_codes: true,
-    metadata: {
-      shipsite_project_id: env.SHIPSITE_PROJECT_ID || "",
-      plan,
-      amount_usd: String(tier.amount_usd),
-      currency: tier.currency,
-    },
+    metadata,
     ...(tier.mode === "subscription"
-      ? { subscription_data: { metadata: { shipsite_project_id: env.SHIPSITE_PROJECT_ID || "", plan } } }
-      : { payment_intent_data: { metadata: { shipsite_project_id: env.SHIPSITE_PROJECT_ID || "", plan } } }),
+      ? { subscription_data: { metadata } }
+      : { payment_intent_data: { metadata } }),
   });
   if (!session || !session.id) return json({ error: "checkout_failed" }, 502);
 
   // The durable order is written before the redirect (never granted from it).
   const email = body.email || "guest@" + session.id.slice(4) + ".invalid";
-  const orderId = "ord_" + session.id.slice(4);
   await env.DB.prepare(
     "INSERT INTO orders (id, buyer_email, plan, amount_usd, currency, status, stripe_session_id, payment_intent_id, subscription_id, created_at, updated_at) " +
     "VALUES (?1, ?2, ?3, ?4, ?5, 'pending', ?6, NULL, NULL, ?7, ?7) " +

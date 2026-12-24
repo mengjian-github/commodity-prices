@@ -2,7 +2,7 @@
 // Auth: Google only, sessions in D1. Payments: Stripe only. Contact: D1.
 // No metered use, no analytics table — page analytics use the site's own id.
 
-import { handleCheckout, handleRelay, handlePayEvent, verifySignedEvent, webhookSecret } from "./_relay.mjs";
+import { handleCheckout, handleRelay, fulfillStripeEvent, verifySignedEvent, webhookSecret } from "./_relay.mjs";
 
 const json = (body, status = 200, headers = {}) =>
   new Response(JSON.stringify(body), {
@@ -10,69 +10,49 @@ const json = (body, status = 200, headers = {}) =>
     headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...headers },
   });
 
-const SESSION_COOKIE = "cp_session";
+const SESSION_COOKIE = "shipsite_session";
+const LEGACY_SESSION_COOKIE = "cp_session";
 
 function getCookie(request, name) {
   const header = request.headers.get("cookie") || "";
   for (const part of header.split(";")) {
-    const [k, ...rest] = part.trim().split("=");
-    if (k === name) return rest.join("=");
+    const eq = part.indexOf("=");
+    if (eq < 0) continue;
+    if (part.slice(0, eq).trim() === name) return part.slice(eq + 1).trim();
   }
   return null;
+}
+
+async function sha256Hex(value) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(value)));
+  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
 const nowISO = () => new Date().toISOString();
 
 async function getSession(request, env) {
   if (!env.DB) return null;
-  const sid = getCookie(request, SESSION_COOKIE);
-  if (!sid) return null;
+  const token = getCookie(request, SESSION_COOKIE);
+  if (!token) return null;
+  const tokenHash = await sha256Hex(token);
   const row = await env.DB.prepare(
-    "SELECT id, user_email, expires_at FROM auth_sessions WHERE id = ?1"
-  ).bind(sid).first();
+    "SELECT id, user_sub, user_email, expires_at FROM shipsite_sessions WHERE token_hash = ?1"
+  ).bind(tokenHash).first();
   if (!row) return null;
   if (row.expires_at <= nowISO()) {
-    await env.DB.prepare("DELETE FROM auth_sessions WHERE id = ?1").bind(sid).run();
+    await env.DB.prepare("DELETE FROM shipsite_sessions WHERE id = ?1").bind(row.id).run();
     return null;
   }
   return row;
 }
 
-function sessionCookie(sid, maxAgeSeconds) {
-  const secure = " Secure;";
-  const parts = [
-    `${SESSION_COOKIE}=${sid}`,
-    "Path=/",
-    "HttpOnly;",
-    secure,
-    `Max-Age=${maxAgeSeconds}`,
-    "SameSite=Lax",
-  ];
-  return parts.join("");
+function cookieAttrs(maxAgeSeconds, httpOnly = true) {
+  return ["Path=/", httpOnly ? "HttpOnly" : "", "Secure", "SameSite=Lax", "Max-Age=" + maxAgeSeconds].filter(Boolean).join("; ");
 }
 
 const wantsRedirect = (request) =>
   (request.headers.get("accept") || "").includes("text/html");
 
-// The browser-facing origin for OAuth redirects: the site's own public
-// address, never a workers.dev or shipsite-preview.dev host (the Google Web
-// client registers only the site's own callback).
-function publicOrigin(request, env) {
-  for (const candidate of [env.NEXT_PUBLIC_SITE_URL, env.GOOGLE_REDIRECT_ORIGIN]) {
-    if (typeof candidate !== "string") continue;
-    try {
-      const u = new URL(candidate);
-      if (u.protocol === "https:" && !u.hostname.endsWith(".workers.dev") && !u.hostname.endsWith(".shipsite-preview.dev")) return u.origin;
-    } catch { /* not a URL */ }
-  }
-  return new URL(request.url).origin;
-}
-
-const b64url = (bytes) => {
-  let s = btoa(String.fromCharCode(...bytes));
-  return s.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-};
-const randomToken = () => b64url(crypto.getRandomValues(new Uint8Array(32)));
 
 // 16 lowercase hex for an event id ("evt_" prefix for rows kept from a page's
 // POST; "evs_" is the Worker's own purchase-family id space, never a page's).
@@ -93,37 +73,6 @@ const SERVER_ONLY_EVENT_NAMES = new Set([
   "refund",
   "paid_task",
 ]);
-
-// Minimal JWT decode for Google id_token validation (signature is trusted
-// only over the TLS token exchange, so the checks are claims-level).
-function decodeJwt(token) {
-  const parts = String(token).split(".");
-  if (parts.length !== 3) return null;
-  try {
-    const fromB64 = (s) => {
-      const pad = s.replace(/-/g, "+").replace(/_/g, "/");
-      return JSON.parse(atob(pad + "=".repeat((4 - (pad.length % 4)) % 4)));
-    };
-    return { payload: fromB64(parts[1]) };
-  } catch { return null; }
-}
-
-async function validateGoogleIdToken(idToken, accessToken, env, expectedNonce) {
-  const decoded = decodeJwt(idToken);
-  if (!decoded || typeof decoded.payload !== "object") return { ok: false, why: "id_token_malformed" };
-  const c = decoded.payload;
-  const nowSec = Math.floor(Date.now() / 1000);
-  if (!(c.iss === "https://accounts.google.com" || c.iss === "accounts.google.com")) return { ok: false, why: "id_token_issuer" };
-  if (c.aud !== env.GOOGLE_CLIENT_ID) return { ok: false, why: "id_token_audience" };
-  if (typeof c.exp !== "number" || c.exp < nowSec - 60) return { ok: false, why: "id_token_expired" };
-  if (expectedNonce && c.nonce !== expectedNonce) return { ok: false, why: "id_token_nonce" };
-  if (c.at_hash) {
-    const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(accessToken)));
-    if (b64url(digest.slice(0, 16)) !== c.at_hash) return { ok: false, why: "id_token_at_hash" };
-  }
-  if (typeof c.email !== "string" || !c.email || c.email_verified !== true) return { ok: false, why: "id_token_email" };
-  return { ok: true, email: c.email };
-}
 
 const stripeSecret = (env) => env.PAYMENT_TEST_SECRET_KEY || env.PAYMENT_SECRET_KEY || null;
 
@@ -181,94 +130,62 @@ export async function handleApi(request, env, ctx) {
   if (!path.startsWith("/api/")) return null;
 
   // --- auth ---
-  if (path === "/api/auth/config" && request.method === "GET") {
-    return json({ sign_in_ready: Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET) });
-  }
-
-  if (path === "/api/auth/google/start" && request.method === "GET") {
-    if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) {
-      if (wantsRedirect(request)) {
-        return Response.redirect(url.origin + "/?sign_in=google_auth_not_configured", 302);
-      }
-      return json({ error: "google_auth_not_configured" }, 409);
-    }
-    const state = crypto.randomUUID();
-    const nonce = crypto.randomUUID();
-    const redirectTo = url.searchParams.get("redirect_to") || "/";
-    const safeTo = redirectTo.startsWith("/") && !redirectTo.startsWith("//") ? redirectTo : "/";
-    if (env.DB) {
-      try {
-        await env.DB.prepare(
-          "INSERT INTO oauth_states (state, nonce, redirect_to, created_at, expires_at) VALUES (?1, ?2, ?3, ?4, ?5)"
-        ).bind(state, nonce, safeTo, nowISO(), new Date(Date.now() + 10 * 60 * 1000).toISOString()).run();
-        await env.DB.prepare("DELETE FROM oauth_states WHERE expires_at < ?1").bind(nowISO()).run();
-      } catch {}
-    }
-    const origin = publicOrigin(request, env);
-    const auth = new URL("https://accounts.google.com/o/oauth2/v2/auth");
-    auth.searchParams.set("client_id", env.GOOGLE_CLIENT_ID);
-    auth.searchParams.set("redirect_uri", origin + "/api/auth/google/callback");
-    auth.searchParams.set("response_type", "code");
-    auth.searchParams.set("scope", "openid email profile");
-    auth.searchParams.set("state", state);
-    auth.searchParams.set("nonce", nonce);
-    return Response.redirect(auth.toString(), 302);
-  }
-
-  if (path === "/api/auth/google/callback" && request.method === "GET") {
-    const code = url.searchParams.get("code");
-    const state = url.searchParams.get("state");
-    const origin = publicOrigin(request, env);
-    if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET || !env.DB || !code || !state) {
-      return Response.redirect(origin + "/?sign_in=failed", 302);
-    }
-    const row = await env.DB.prepare(
-      "SELECT nonce, redirect_to FROM oauth_states WHERE state = ?1 AND expires_at > ?2"
-    ).bind(state, nowISO()).first();
-    await env.DB.prepare("DELETE FROM oauth_states WHERE state = ?1").bind(state).run();
-    if (!row) return Response.redirect(origin + "/?sign_in=state_expired", 302);
-    let tokens = null;
+  if (path === "/api/auth/me" && request.method === "GET") {
+    const session = await getSession(request, env);
+    if (!session) return json({ signedIn: false }, 401);
+    let identity = null;
     try {
-      const tokenRes = await fetch("https://oauth2.googleapis.com/token", {
-        method: "POST",
-        headers: { "content-type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams({
-          code,
-          client_id: env.GOOGLE_CLIENT_ID,
-          client_secret: env.GOOGLE_CLIENT_SECRET,
-          redirect_uri: origin + "/api/auth/google/callback",
-          grant_type: "authorization_code",
-        }),
-      });
-      if (!tokenRes.ok) return Response.redirect(origin + "/?sign_in=token_exchange_failed", 302);
-      tokens = await tokenRes.json();
-    } catch {
-      return Response.redirect(origin + "/?sign_in=token_exchange_failed", 302);
-    }
-    const check = validateGoogleIdToken(tokens.id_token, tokens.access_token, env, row.nonce);
-    if (!check.ok) return Response.redirect(origin + "/?sign_in=failed", 302);
-    const sid = crypto.randomUUID();
-    const expires = new Date(Date.now() + 30 * 24 * 3600 * 1000).toISOString();
-    await env.DB.prepare(
-      "INSERT INTO auth_sessions (id, user_email, created_at, expires_at) VALUES (?1, ?2, ?3, ?4)"
-    ).bind(sid, check.email, nowISO(), expires).run();
-    return new Response(null, {
-      status: 302,
-      headers: { location: origin + row.redirect_to + "?sign_in=ok", "set-cookie": sessionCookie(sid, 30 * 24 * 3600) },
+      identity = await env.DB.prepare(
+        "SELECT name, picture FROM shipsite_auth_identities WHERE (user_sub = ?1 OR LOWER(email) = LOWER(?2)) ORDER BY updated_at_ms DESC LIMIT 1"
+      ).bind(session.user_sub, session.user_email).first();
+    } catch { identity = null; }
+    let plan = "free";
+    let subscription = false;
+    try {
+      const active = await env.DB.prepare(
+        "SELECT plan, status FROM plans WHERE buyer_email = ?1 AND status = 'active' ORDER BY updated_at DESC LIMIT 1"
+      ).bind(session.user_email).first();
+      if (active && active.plan && active.plan !== "free") {
+        plan = active.plan;
+        subscription = true;
+      }
+    } catch { /* plans table absent in a minimal offline test */ }
+    return json({
+      signedIn: true,
+      user: {
+        email: session.user_email,
+        name: (identity && identity.name) || session.user_email.split("@")[0],
+        picture: (identity && identity.picture) || null,
+      },
+      plan,
+      subscription,
     });
   }
 
-  if (path === "/api/auth/me" && request.method === "GET") {
-    const session = await getSession(request, env);
-    return json({ signed_in: Boolean(session), email: session ? session.user_email : null });
-  }
-
-  if (path === "/api/auth/logout" && request.method === "POST") {
-    const sid = getCookie(request, SESSION_COOKIE);
-    if (sid && env.DB) {
-      await env.DB.prepare("DELETE FROM auth_sessions WHERE id = ?1").bind(sid).run();
+  if (path === "/api/auth/logout" && (request.method === "POST" || request.method === "GET")) {
+    if (env.DB) {
+      const token = getCookie(request, SESSION_COOKIE);
+      if (token) {
+        const tokenHash = await sha256Hex(token);
+        await env.DB.prepare("DELETE FROM shipsite_sessions WHERE token_hash = ?1").bind(tokenHash).run();
+      }
+      const legacySid = getCookie(request, LEGACY_SESSION_COOKIE);
+      if (legacySid) {
+        try { await env.DB.prepare("DELETE FROM auth_sessions WHERE id = ?1").bind(legacySid).run(); } catch {}
+      }
     }
-    return json({ ok: true }, 200, { "set-cookie": sessionCookie("", 0) });
+    const headers = new Headers({ "cache-control": "no-store" });
+    headers.append("set-cookie", "shipsite_session=; " + cookieAttrs(0, true));
+    headers.append("set-cookie", "shipsite_session_hint=; " + cookieAttrs(0, false));
+    headers.append("set-cookie", "cp_session=; " + cookieAttrs(0, true));
+    const accept = request.headers.get("accept") || "";
+    const isFetch = request.headers.get("x-requested-with") === "fetch" || (accept.includes("application/json") && !accept.includes("text/html"));
+    if (!isFetch && (request.mode === "navigate" || accept.includes("text/html"))) {
+      headers.set("location", new URL("/", request.url).toString());
+      return new Response(null, { status: 303, headers });
+    }
+    headers.set("content-type", "application/json; charset=utf-8");
+    return new Response(JSON.stringify({ ok: true }), { status: 200, headers });
   }
 
   if (path === "/api/pay/plan" && request.method === "GET") {
@@ -285,7 +202,7 @@ export async function handleApi(request, env, ctx) {
     const secret = stripeSecret(env);
     if (!secret) return json({ error: "stripe_not_connected" }, 503);
     const session = await getSession(request, env);
-    if (!session) return Response.redirect(url.origin + "/api/auth/google/start", 302);
+    if (!session) return json({ error: "sign_in_required" }, 401);
     const res = await fetch("https://api.stripe.com/v1/billing_portal/sessions", {
       method: "POST",
       headers: { authorization: `Bearer ${secret}`, "content-type": "application/x-www-form-urlencoded" },
@@ -414,7 +331,13 @@ export async function handleApi(request, env, ctx) {
     // checkout is unavailable (backend-contract.md).
     const verified = await verifySignedEvent(request, webhookSecret(env));
     if (!verified.ok) return json({ error: "invalid_signature" }, 400);
-    return handlePayEvent(env, verified.event);
+    try {
+      const out = await fulfillStripeEvent(verified.event, env);
+      return json(out || { received: true }, 200);
+    } catch (error) {
+      console.error("webhook fulfillment failed", error?.message || error);
+      return json({ error: "fulfillment_failed" }, 500);
+    }
   }
 
   return json({ error: "not_found" }, 404);
