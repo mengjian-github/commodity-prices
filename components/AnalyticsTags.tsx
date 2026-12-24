@@ -93,7 +93,12 @@ export function AnalyticsTags() {
             (window.clarity!.q = window.clarity!.q || []).push(arguments);
           };
         }
-        window.clarity("init", tags.clarity);
+        // No clarity("init", ...) call: clarity.js (0.8.82-beta) has no
+        // "init" method in its api map — replaying a queued "init" throws
+        // "Cannot read properties of undefined (reading 'apply')" inside
+        // the cross-origin script ("Script error." on every load). The
+        // /tag/<project> script reads the project id from its own URL and
+        // starts itself; only "event"/"set" calls belong in the queue.
         appendScript(`https://www.clarity.ms/tag/${encodeURIComponent(tags.clarity)}`);
       } catch {
         // Clarity failing never blocks the other tags.

@@ -245,7 +245,7 @@ export async function handleApi(request, env, ctx) {
     } catch {
       return Response.redirect(origin + "/?sign_in=token_exchange_failed", 302);
     }
-    const check = validateGoogleIdToken(tokens.id_token, tokens.access_token, env.GOOGLE_CLIENT_ID, row.nonce);
+    const check = validateGoogleIdToken(tokens.id_token, tokens.access_token, env, row.nonce);
     if (!check.ok) return Response.redirect(origin + "/?sign_in=failed", 302);
     const sid = crypto.randomUUID();
     const expires = new Date(Date.now() + 30 * 24 * 3600 * 1000).toISOString();
