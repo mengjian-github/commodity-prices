@@ -256,6 +256,17 @@
       "navLabel": "Coffee price history",
       "lastModified": "2026-12-23",
       "canonical": "/commodities/coffee/"
+    },
+    {
+      "path": "/commodities/copper/",
+      "contentKey": "commodities-copper",
+      "role": "detail",
+      "title": "Copper Price History: Pink Sheet Monthly Averages & CSV",
+      "description": "Official copper monthly average prices from the World Bank Pink Sheet in US$ per tonne, with month-over-month change, per kg converter and CSV download.",
+      "index": true,
+      "navLabel": "Copper",
+      "lastModified": "2026-12-24",
+      "canonical": "/commodities/copper/"
     }
   ],
   "nav": [
@@ -278,6 +289,10 @@
     {
       "label": "Coffee price history",
       "href": "/commodities/coffee/"
+    },
+    {
+      "label": "Copper price history",
+      "href": "/commodities/copper/"
     }
   ],
   "navGroups": [],

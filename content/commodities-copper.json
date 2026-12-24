@@ -1,0 +1,98 @@
+{
+  "title": "Copper Price History: Pink Sheet Monthly Averages & CSV",
+  "description": "Official copper monthly average prices from the World Bank Pink Sheet in US$ per tonne, with month-over-month change, per kg converter and CSV download.",
+  "h1": "Copper Price History: World Bank Pink Sheet Monthly Averages",
+  "heroText": "Every copper figure on this page is a World Bank Pink Sheet monthly average, traceable to the publisher's own file with one source link per value. The answer block below gives the latest published month, its change from the previous month and the benchmark it measures; the table and chart give the full history; the converter and CSV export put the numbers straight into your cost sheet. For how the whole dashboard works, start at [the price history dashboard](/).",
+  "ctas": [
+    {
+      "label": "Open the price history dashboard",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Read the Pink Sheet guide",
+      "href": "/world-bank-pink-sheet-commodity-prices/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "latest",
+      "title": "The latest published copper monthly average",
+      "body": "The figures below come straight from this site's shipped Pink Sheet dataset. Nothing on this page is estimated, interpolated or forecast; the value is the monthly average as the World Bank published it, the change is computed from the two published months, and every figure links back to the source file so you can check it yourself.",
+      "items": [
+        {
+          "title": "Latest monthly average",
+          "body": "The newest month in the dataset, in US$ per metric tonne, is shown first, with its benchmark definition — the average of the month's daily quotes for standard grade copper, as published in the Pink Sheet — printed beside it so you always know what the number measures."
+        },
+        {
+          "title": "Month-over-month change, with the formula",
+          "body": "The change shown is the difference between the latest month and the month before it, divided by that previous month and expressed as a percent: (latest − previous) ÷ previous × 100. The two input values sit in the table below, so the arithmetic can be checked line by line."
+        },
+        {
+          "title": "Data lag and last updated",
+          "body": "The Pink Sheet publishes month-end averages early the following month, so the newest month appears here weeks after it ends; the page carries a fixed data-lag label and the date this dataset was last updated, so you know exactly how fresh the figure is."
+        }
+      ]
+    },
+    {
+      "id": "history",
+      "title": "Full monthly history",
+      "body": "The table lists every copper monthly average in this site's dataset, in US$ per metric tonne as published, newest first. Each row carries a link to the source it came from; missing months are shown as gaps with the site's fixed gap label rather than filled in silently, and the newest months carry the lag label where the monthly average has not yet been published. The chart plots the same series alongside the table, drawn from the same values with no separate calculation.",
+      "items": [
+        {
+          "title": "One source link per row",
+          "body": "Every value links to the World Bank file it was read from, so a figure used in a contract or report can be verified against the publisher's own data at the moment you cite it."
+        },
+        {
+          "title": "Accessible table and chart",
+          "body": "The table is a real data table readable by screen readers and scrapers alike, and the chart is a visual companion to it, never a replacement — the numbers always live in the table."
+        }
+      ]
+    },
+    {
+      "id": "converter",
+      "title": "US$ per tonne to US$ per kilogram",
+      "body": "Quotes and cost sheets often work in US$ per kilogram, while the Pink Sheet publishes copper in US$ per metric tonne. The conversion is a single division: US$ per kilogram = US$ per tonne ÷ 1,000. Take any month from the table above as a worked example: divide that month's per-tonne value by 1,000 and the result is the per-kilogram figure for the same month, exactly. The converter on this page applies the same rule to any row, so a procurement quote can be turned from the published unit into the unit your suppliers use without leaving the screen.",
+      "items": [
+        {
+          "title": "CSV download, mirroring the table",
+          "body": "The export downloads every row of the table, in the same order, including the source-attribution columns — the source URL, the benchmark definition and the data-status labels — so a CSV pasted into a report carries its own provenance. Nothing in the file is rounded differently from what the table shows."
+        }
+      ]
+    },
+    {
+      "id": "method",
+      "title": "Source, licence and update cadence",
+      "body": "All copper figures here come from the World Bank Pink Sheet monthly commodity tables, which publish month-end averages early the following month; this site re-reads them at each dataset rebuild, and the cadence and mechanics are described on [the updates page](/updates/). The Pink Sheet data is released under the CC BY 4.0 licence: you may reuse, republish and build on these figures free of charge, including commercially, provided the World Bank is credited as the source. Every table and CSV on this page carries that attribution, so a report built on this data already satisfies the terms. For what the Pink Sheet contains and how to read it directly, see [the Pink Sheet guide](/world-bank-pink-sheet-commodity-prices/).",
+      "items": [
+        {
+          "title": "Revisions handled openly",
+          "body": "If the World Bank revises a past month, the corrected value is adopted at the next dataset rebuild and recorded in the release notes — never changed silently."
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "title": "What these numbers are — and are not",
+      "body": "This page publishes monthly averages only: each figure is the average of a month's quotes, not a price at any moment within it. There are no live or intraday quotes here, no forecasts of where copper is heading, and no investment advice. If your task is pricing, costing or reporting against an official monthly benchmark, these figures are built for it; if your task is timing a trade, they are not."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Where do the copper numbers on this page come from?",
+      "answer": "From the World Bank Pink Sheet monthly commodity tables, read at each rebuild of this site's dataset. Every row of the table links to the source it came from, the series is published in its original unit (US$ per metric tonne) with its benchmark definition, and revisions from the publisher are adopted at the next release and logged on [the updates page](/updates/)."
+    },
+    {
+      "question": "How do I convert US$ per tonne to US$ per kilogram?",
+      "answer": "Divide by 1,000 — the tonne is a thousand kilograms, so the conversion is exact and loses nothing. The converter on this page applies it to any month in the table, and the worked example in the conversion section shows the same arithmetic on a real published value."
+    },
+    {
+      "question": "Why is the latest calendar month not shown yet?",
+      "answer": "Because of the publication lag: the Pink Sheet publishes month-end averages early the following month, so the newest month appears here weeks after it ends. The page labels the lag explicitly and shows the dataset's last-updated date, so you can see what the newest available month is and how recently it was refreshed."
+    },
+    {
+      "question": "Can I compare copper with other commodities on the same basis?",
+      "answer": "Yes. Sibling pages hold the same Pink Sheet monthly averages for other commodities — see [the coffee price history page](/commodities/coffee/) for the same table, converter and export format — and the [dashboard](/) compares the series side by side, all in their published units."
+    }
+  ]
+}

@@ -47,7 +47,7 @@
     {
       "id": "source-and-license",
       "title": "Source and license",
-      "body": "Source: World Bank, Commodity Markets (Pink Sheet), [current release](https://www.worldbank.org/en/research/commodity-markets). For what the Pink Sheet contains and how to read its history yourself, see [the Pink Sheet guide](/world-bank-pink-sheet-commodity-prices/).",
+      "body": "Source: World Bank, Commodity Markets (Pink Sheet), [current release](https://www.worldbank.org/en/research/commodity-markets). For what the Pink Sheet contains and how to read its history yourself, see [the Pink Sheet guide](/world-bank-pink-sheet-commodity-prices/). The same monthly-average treatment, with its own converter and CSV export, is on the [copper price history page](/commodities/copper/).",
       "items": [
         {
           "title": "Attribution",
