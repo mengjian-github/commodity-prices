@@ -71,3 +71,4 @@ database_id = "e239f433-a507-40ee-90df-e05dafd29da1"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://commodityprices.org"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_8dfdf1f5-ca4"

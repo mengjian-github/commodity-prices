@@ -165,8 +165,8 @@ async function handleStatus(request, env) {
     dbBound,
     products,
     ready,
-    checkoutReady: ready,
-    checkoutUnavailable: ready ? null : !saleGateReady ? "sales_closed" : !catalogReady ? "catalog_incomplete" : !dbBound ? "database_unavailable" : "payment_not_configured",
+    checkoutReady: saleGateReady,
+    checkoutUnavailable: saleGateReady ? null : !catalogReady ? "catalog_incomplete" : !dbBound ? "database_unavailable" : "payment_not_configured",
   });
 }
 

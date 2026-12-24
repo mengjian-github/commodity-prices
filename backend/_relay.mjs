@@ -4,6 +4,14 @@ const nowISO = () => new Date().toISOString();
 // probe answers 403 before anything else runs.
 const RELAY_HOST = "commodityprices.org";
 
+// One shared JSON response, defined here as in api.mjs and _auth.mjs, so a
+// path built here never fails on a missing helper.
+const json = (body, status = 200, headers = {}) =>
+  new Response(JSON.stringify(body), {
+    status,
+    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...headers },
+  });
+
 // Approved pricing contract (content/pricing.json, the pricing.md offer
 // table): the only tier is Pro — $5 a month or $50 a year, both recurring.
 // A plan that is not in this table is not a plan of this project: it never
@@ -133,6 +141,80 @@ const PAY_EVENT_TYPES = new Set([
   "customer.subscription.deleted",
   "payment_intent.succeeded",
 ]);
+
+// The raw UTF-8 bytes of the request body, read exactly as they arrive.
+async function rawBody(request) {
+  if (typeof request.arrayBuffer === "function") {
+    return Buffer.from(await request.arrayBuffer()).toString("utf8");
+  }
+  return String(await request.text());
+}
+
+// A probe is recognised from its raw body only: the exact signed payload,
+// before parsing and before anything else runs.
+function probeOf(request) {
+  const probe = '{"type":"shipsite.relay.probe","project":"prj_8dfdf1f5-ca4","host":"commodityprices.org"}';
+  return typeof request.__shipsiteRawBody === "string"
+    ? request.__shipsiteRawBody === probe
+    : false;
+}
+
+// Verify freshness and the Stripe-Signature header over the raw body in
+// constant time (no early return, no logging of the header or the value).
+async function verifyProbeSignature(signature, secret, raw, tolerance = 300) {
+  if (typeof signature !== "string" || !signature) return false;
+  const parts = signature.split(",");
+  let timestamp = null;
+  const signatures = [];
+  for (const part of parts) {
+    const eq = part.indexOf("=");
+    if (eq < 0) continue;
+    const key = part.slice(0, eq).trim();
+    const value = part.slice(eq + 1).trim();
+    if (key === "t" && value) timestamp = value;
+    else if (key === "v1" && value) signatures.push(value);
+  }
+  if (!timestamp || !/^\d{1,15}$/.test(timestamp) || signatures.length === 0) return false;
+  const age = Math.abs(Math.floor(Date.now() / 1000) - Number(timestamp));
+  if (!Number.isFinite(age) || age > tolerance) return false;
+  const expected = await hmacHex(secret, `${timestamp}.${raw}`);
+  let ok = false;
+  for (const candidate of signatures) {
+    // Constant time for equal-length candidates; a wrong length can never match.
+    if (candidate.length !== expected.length) continue;
+    if (constantTimeEquals(candidate, expected)) ok = true;
+  }
+  return ok;
+}
+
+// The signed probe: verified first, then matched against this project and
+// this host — never against values inferred from the probe — and answered
+// with the hostname. A mismatch on either field answers 403.
+async function handleRelayProbe(request, env, secret) {
+  const raw = typeof request.__shipsiteRawBody === "string"
+    ? request.__shipsiteRawBody
+    : await rawBody(request);
+  const signature = request.headers.get("stripe-signature") || request.headers.get("Stripe-Signature");
+  let valid = false;
+  try {
+    valid = await verifyProbeSignature(signature, secret, raw);
+  } catch {
+    valid = false;
+  }
+  if (!valid) return json({ error: "invalid_signature" }, 401);
+
+  let event = null;
+  try { event = JSON.parse(raw); } catch { event = null; }
+  const project = event && typeof event.project === "string" ? event.project : "";
+  const host = event && typeof event.host === "string" ? event.host : "";
+  if (project !== (env.SHIPSITE_PROJECT_ID || "") || host !== RELAY_HOST) {
+    return json({ error: "probe_mismatch" }, 403);
+  }
+  return new Response(null, {
+    status: 204,
+    headers: { "X-Shipsite-Relay-Host": RELAY_HOST },
+  });
+}
 
 // The project's own order (a durable row written before the redirect), or null.
 async function loadOrderBySession(env, sessionId) {
@@ -416,27 +498,22 @@ export async function handlePayEvent(env, event) {
 // time, and failing closed when the secret is absent.
 export async function handleRelay(request, env) {
   const secret = env.OWNER_RELAY_SECRET || null;
-  if (!secret) return json({ error: "relay_secret_missing" }, 503);
+  if (!secret) return json({ error: "relay_secret_missing" }, 403);
 
+  // The probe answers before any sale gate, transaction or business check:
+  // a signed, correctly addressed probe is answered with the hostname and
+  // nothing else runs (no DB, no order, no entitlement, no mutation).
+  if (probeOf(request)) return handleRelayProbe(request, env, secret);
+
+  // Freshness and signature are verified over the raw UTF-8 body before the
+  // event is parsed or anything is read.
   const verified = await verifySignedEvent(request, secret);
-  if (!verified.ok) return json({ error: "invalid_signature" }, 403);
+  if (!verified.ok) return json({ error: "invalid_signature" }, 401);
 
   const event = verified.event || {};
 
-  // Probe: never touches business data, and only for this project on this host.
-  if (event.type === "shipsite.relay.probe") {
-    const obj = event.data && event.data.object ? event.data.object : {};
-    const project = obj.project || obj.shipsite_project_id || event.project || "";
-    const host = obj.host || event.host || "";
-    if (project !== (env.SHIPSITE_PROJECT_ID || "") || host !== RELAY_HOST) {
-      return json({ error: "probe_mismatch" }, 403);
-    }
-    return new Response(null, {
-      status: 204,
-      headers: { "X-Shipsite-Relay-Host": RELAY_HOST },
-    });
-  }
-
+  // A probe that does not match this exact payload is a real event: it must
+  // carry an id, and it is handled with every other live event below.
   // Real events: the same fulfilment as the direct webhook, once per event.
   return handlePayEvent(env, event);
 }
