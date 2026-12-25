@@ -3,17 +3,33 @@ import { readFile, writeFile, mkdir, readdir, lstat, realpath, rename, unlink } 
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
-import ts from 'typescript';
+import { createRequire } from 'node:module';
 import manifest from './media-runtime/manifest.json' with { type: 'json' };
 
+const require = createRequire(import.meta.url);
+let ts = null;
+try { ts = require('typescript'); } catch { ts = null; }
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const here = dirname(fileURLToPath(import.meta.url));
+function importsRuntimeRegex(source, path, root) {
+  const matches = specifier => {
+    const target = specifier.startsWith('@/') ? resolve(root, specifier.slice(2)) : specifier.startsWith('.') ? resolve(dirname(path), specifier) : '';
+    return target.replace(/\.[cm]?[jt]sx?$/, '') === join(root, 'lib', 'media-transcription');
+  };
+  const stripComments = text => text.replace(/\/\*[\s\S]*?\*\//g, ' ').replace(/(^|[^:])\/\/[^\n]*/g, '$1 ');
+  for (const m of stripComments(source).matchAll(/(?:^|[^\w.$])(?:import|export)\s+(?!type\s)[\s\S]*?\sfrom\s*['"]([^'"]+)['"]|(?:^|[^\w.$])(?:import|export)\s*['"]([^'"]+)['"]|(?:^|[^\w.$])import\s*\(\s*['"]([^'"]+)['"]\s*\)/g)) {
+    const specifier = m[1] ?? m[2] ?? m[3];
+    if (specifier && matches(specifier)) return true;
+  }
+  return false;
+}
 function importsRuntime(source, path, root) {
+  if (!ts) return importsRuntimeRegex(source, path, root);
   const tree = ts.createSourceFile(path, source, ts.ScriptTarget.Latest, true);
   let selected = false;
   const matches = specifier => {
     const target = specifier.startsWith('@/') ? resolve(root, specifier.slice(2)) : specifier.startsWith('.') ? resolve(dirname(path), specifier) : '';
-    return target.replace(/\.[cm]?[jt]s$/, '') === join(root, 'lib', 'media-transcription');
+    return target.replace(/\.[cm]?[jt]sx?$/, '') === join(root, 'lib', 'media-transcription');
   };
   function visit(node) {
     if ((ts.isImportDeclaration(node) && !node.importClause?.isTypeOnly || ts.isExportDeclaration(node) && !node.isTypeOnly) && node.moduleSpecifier && ts.isStringLiteral(node.moduleSpecifier) && matches(node.moduleSpecifier.text)) selected = true;
