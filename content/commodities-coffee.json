@@ -26,36 +26,101 @@
       ]
     },
     {
-      "id": "data-status",
-      "title": "Data status",
-      "body": "This page shows the state of the data as it stands in the current dataset version, including where the series is incomplete.",
+      "id": "worked-example",
+      "title": "Worked example: Nov 2026 vs Nov 2025",
+      "body": "Both prices below come straight from the monthly green coffee price history table above: **November 2025 at 9.05 US$/kg** and **November 2026 at 7.05 US$/kg**. Edit either coffee price per kg and the difference, the percent change and the tonne value recalculate where you are, in your browser.\n\nFormula: change = (later − earlier) ÷ earlier × 100. With the published values that is (7.05 − 9.05) ÷ 9.05 = **−22.10%**, a difference of **−2.00 US$/kg**, and one metric tonne at November 2026's average is **US$7,050**. To run the same arithmetic on any other pair of months, use the [period comparison tool](#compare-and-convert).",
       "items": [
         {
-          "title": "Publication lag",
-          "body": "The Pink Sheet publishes month-end averages early the following month, so the newest row here is the latest month the source has released, not the current one."
+          "title": "Checked output",
+          "body": "Before each release this panel is re-run against the published figures: with both prices untouched it must read a difference of -2.00 US$/kg and a change of -22.10%. If you edit a price, the panel re-derives every line from your values instead of the defaults."
         },
         {
-          "title": "Missing months",
-          "body": "A month the source has not published is shown as a labelled gap. Gaps are never filled with an estimate, an interpolation or a carried-forward value."
+          "title": "Limitations",
+          "body": "This compares two single monthly averages one year apart. It is not a year-on-year index, not a season-average comparison and not a forecast; a percent change on monthly averages can differ from one computed on daily settlement data. See [Limits](#limits) below."
         },
         {
-          "title": "Benchmark and original unit",
-          "body": "Series: Other Mild Arabicas, New York spot. Original unit as published: US$ per kilogram. Values on this page are shown in US$ per kilogram."
+          "title": "Troubleshooting",
+          "body": "A result that reads 0% or shows an empty line means a field was cleared or holds text: type the price back as a plain number such as 7.05. The coffee price by month for every other pair of months is in the table above, and the [converter](#compare-and-convert) handles the unit switch."
         }
       ]
     },
     {
-      "id": "source-and-license",
-      "title": "Source and license",
-      "body": "Source: World Bank, Commodity Markets (Pink Sheet), [current release](https://www.worldbank.org/en/research/commodity-markets). For what the Pink Sheet contains and how to read its history yourself, see [the Pink Sheet guide](/world-bank-pink-sheet-commodity-prices/). The same monthly-average treatment, with its own converter and CSV export, is on the [copper price history page](/commodities/copper/).",
+      "id": "arabica-benchmark",
+      "title": "What the Arabica benchmark covers",
+      "body": "The coffee series on this page tracks **Other Mild Arabicas, New York spot** — the Pink Sheet's benchmark price for washed arabica green coffee traded on the New York market — in its original published unit of **US$ per kilogram**. That single benchmark is what every figure on this page, the converter and the CSV export refer to.",
+      "items": [
+        {
+          "title": "One benchmark, one series",
+          "body": "Robusta, naturals and other coffee grades are separate Pink Sheet series and do not appear here. A figure copied from this page describes Other Mild Arabicas only; never blend it with a different grade's price."
+        },
+        {
+          "title": "Green coffee, not retail",
+          "body": "These are wholesale green (unroasted) bean prices at the terminal-market level. Roasted, packaged supermarket coffee carries roasting loss, packaging, duties and retail margin on top, so its price per kg is always higher than the benchmark here."
+        },
+        {
+          "title": "Unit as published",
+          "body": "The series stays in US$ per kilogram, exactly as the source publishes it. The [converter](#compare-and-convert) switches to US$ per metric tonne and back without altering the underlying values."
+        }
+      ]
+    },
+    {
+      "id": "verify-source",
+      "title": "How to verify a coffee row at the source",
+      "body": "Every row's Source link opens the World Bank file the value was read from, so you can check a single month of coffee price history against the publisher's own data. To verify the November 2026 row by hand: open [the current Pink Sheet release](https://www.worldbank.org/en/research/commodity-markets), find the Coffee — Arabica line (**Other Mild Arabicas**) in the monthly price table, read that month's column in US$/kg, and compare it with the table above. The full CMO monthly file this dataset was built from is linked on every row as well.",
       "items": [
         {
           "title": "Attribution",
-          "body": "This page uses World Bank Pink Sheet data licensed under CC BY 4.0. You may reuse the figures, including commercially, provided you credit the World Bank and note that this site has reformatted them."
+          "body": "This page uses World Bank Pink Sheet data licensed under CC BY 4.0. You may reuse the coffee figures, including commercially, provided you credit the World Bank and note that this site has reformatted them."
         },
         {
-          "title": "Where the numbers come from",
-          "body": "Each rebuild re-reads the source file and stores a numbered version, so any figure here can be reproduced later. Release notes for each version are on the [updates page](/updates/)."
+          "title": "Versioned rebuilds",
+          "body": "Each rebuild re-reads the coffee series from the source file and stores a numbered dataset version, so any figure here can be reproduced later. Release notes for each version are on the [updates page](/updates/), and the [Pink Sheet guide](/world-bank-pink-sheet-commodity-prices/) explains how to read the source tables yourself."
+        },
+        {
+          "title": "If a month is missing at the source",
+          "body": "Coffee months appear in the CMO table once the World Bank averages them. If the source has not published a month yet, this page shows a labelled gap rather than an estimate — the same rule the [homepage monthly average dashboard](/) applies to copper, aluminum and wheat."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "Limits: monthly averages only, no live quotes",
+      "body": "Coffee prices here are monthly averages of the benchmark series — nothing on this page updates intraday, quotes the current minute, or forecasts where arabica goes next.",
+      "items": [
+        {
+          "title": "Averages, not ticks",
+          "body": "Each figure is the month's average of the source's daily quotes. A single trading day inside that month can sit well above or below it, so the average is not a price anyone traded at."
+        },
+        {
+          "title": "Publication lag",
+          "body": "The Pink Sheet publishes month-end averages early the following month, so the newest row is the latest month the source has released, not the current one."
+        },
+        {
+          "title": "No forecasts, no advice",
+          "body": "There are no live quotes, no forecasts and no investment advice on this page or anywhere else on the site. Gaps are labelled and never filled with an estimate, an interpolation or a carried-forward value."
+        }
+      ]
+    },
+    {
+      "id": "converter-csv-troubleshooting",
+      "title": "Converter & CSV troubleshooting",
+      "body": "The [monthly history table](#monthly-history), the CSV download beneath it and the [period comparison and converter](#compare-and-convert) all run in your browser on this page's data, and nothing you enter is uploaded. If one of them does not behave, work through these checks before reporting it.",
+      "items": [
+        {
+          "title": "Converter gives an unexpected number",
+          "body": "Check which way you converted: US$/kg × 1,000 = US$/tonne, US$/tonne ÷ 1,000 = US$/kg. A result a factor of 1,000 off almost always means the inputs were swapped between the two fields."
+        },
+        {
+          "title": "CSV opens as one column",
+          "body": "The file is comma-separated with headers on row 1. If your spreadsheet shows everything in one column, re-import it and choose comma as the delimiter."
+        },
+        {
+          "title": "CSV rows differ from the table",
+          "body": "Every table month is exported in source order, with a month the source has not published left as an empty value cell rather than dropped — so the row count can legitimately exceed the rows with prices."
+        },
+        {
+          "title": "Comparing coffee with other commodities",
+          "body": "The [homepage monthly panel](/) holds copper, aluminum, wheat and this coffee series side by side, and the [copper price history page](/commodities/copper/) carries the same converter and CSV format for copper."
         }
       ]
     },

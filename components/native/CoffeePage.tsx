@@ -27,6 +27,54 @@ function fmt(value: number, digits: number): string {
   return value.toLocaleString("en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits });
 }
 
+/** Editable copy of the worked example: Nov 2025 vs Nov 2026, recalculated as the visitor types. */
+function WorkedExample() {
+  const [earlier, setEarlier] = useState("9.05");
+  const [later, setLater] = useState("7.05");
+  const earlierNum = Number(earlier);
+  const laterNum = Number(later);
+  const valid =
+    earlier.trim() !== "" &&
+    later.trim() !== "" &&
+    Number.isFinite(earlierNum) &&
+    Number.isFinite(laterNum) &&
+    earlierNum !== 0;
+  const diff = valid ? laterNum - earlierNum : null;
+  const pct = valid ? ((laterNum - earlierNum) / earlierNum) * 100 : null;
+  const tonne = valid ? laterNum * 1000 : null;
+  const signed = (value: number, digits: number) => (value > 0 ? "+" : value < 0 ? "-" : "") + fmt(Math.abs(value), digits);
+  return (
+    <div className="convert-panel" data-worked-example="true">
+      <div className="convert-row">
+        <label htmlFor="we-earlier">November 2025 average (US$/kg)</label>
+        <input id="we-earlier" type="number" step="0.01" min="0" value={earlier} onChange={(e) => setEarlier(e.target.value)} />
+      </div>
+      <div className="convert-row">
+        <label htmlFor="we-later">November 2026 average (US$/kg)</label>
+        <input id="we-later" type="number" step="0.01" min="0" value={later} onChange={(e) => setLater(e.target.value)} />
+      </div>
+      <div className="convert-result" data-coffee-example="true" role="status" aria-live="polite">
+        {valid ? (
+          <>
+            <p>
+              Difference: <strong>{signed(diff!, 2)} US$/kg</strong>
+            </p>
+            <p>
+              Change: <strong>{signed(pct!, 2)}%</strong>
+            </p>
+            <p>
+              1 metric tonne at the November 2026 average: <strong>US${fmt(tonne!, 0)}</strong>
+            </p>
+          </>
+        ) : (
+          <p>Type both monthly averages as plain numbers (for example 9.05) to recalculate.</p>
+        )}
+      </div>
+    </div>
+  );
+}
+
+
 /** Newest month first, each row with its month-over-month change and source link. */
 function coffeeHistoryTable(): PageTable {
   const months = [...data.months].reverse();
@@ -118,6 +166,46 @@ function CsvDownloadButton() {
   );
 }
 
+/** Editable re-check of the two published November prices: difference, percent change and tonne value. */
+function WorkedExample() {
+  const [earlier, setEarlier] = useState("9.05");
+  const [later, setLater] = useState("7.05");
+  const e = Number(earlier);
+  const l = Number(later);
+  const ok =
+    earlier.trim() !== "" &&
+    later.trim() !== "" &&
+    Number.isFinite(e) &&
+    Number.isFinite(l) &&
+    e !== 0;
+  const signed = (value: number, digits = 2) => `${value > 0 ? "+" : value < 0 ? "-" : ""}${fmt(Math.abs(value), digits)}`;
+  return (
+    <div className="worked-example" data-coffee-example>
+      <div className="we-inputs">
+        <label className="field">
+          <span className="field-label">November 2025 average (US$/kg)</span>
+          <input type="number" step="0.01" inputMode="decimal" value={earlier} onChange={(ev) => setEarlier(ev.target.value)} />
+        </label>
+        <label className="field">
+          <span className="field-label">November 2026 average (US$/kg)</span>
+          <input type="number" step="0.01" inputMode="decimal" value={later} onChange={(ev) => setLater(ev.target.value)} />
+        </label>
+      </div>
+      <div role="status" aria-live="polite" className="we-result">
+        {ok ? (
+          <dl className="we-lines">
+            <div><dt>Difference</dt><dd>{signed(l - e)} US$/kg</dd></div>
+            <div><dt>Change</dt><dd>{signed(((l - e) / e) * 100)}%</dd></div>
+            <div><dt>1 metric tonne at the later price</dt><dd>US${fmt(l * 1000, 2)}</dd></div>
+          </dl>
+        ) : (
+          <p>Type both prices as plain numbers, e.g. 7.05 — the first must not be zero.</p>
+        )}
+      </div>
+    </div>
+  );
+}
+
 export default function CoffeePage(props: NativeRouteProps) {
   const { content } = props;
   const withTable: PageContent = {
@@ -126,5 +214,12 @@ export default function CoffeePage(props: NativeRouteProps) {
       section.id === "monthly-history" ? { ...section, table: coffeeHistoryTable() } : section,
     ),
   };
-  return <ContentPage {...props} content={withTable} extra={<CsvDownloadButton />} />;
+  return (
+    <ContentPage
+      {...props}
+      content={withTable}
+      extra={<CsvDownloadButton />}
+      extraBySection={{ "worked-example": <WorkedExample /> }}
+    />
+  );
 }
