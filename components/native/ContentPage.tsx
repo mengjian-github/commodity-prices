@@ -75,7 +75,7 @@ export function ContentPage({
     <>
       <a className="ss-skip-link" href="#main">Skip to main content</a>
       <SiteHeader config={config} />
-      <main id="main" className="page">
+      <main id="main" tabIndex={-1} className="page">
         <div className="container narrow">
           <section className="page-hero">
             <h1>{content.h1}</h1>

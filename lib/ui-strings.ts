@@ -29,6 +29,11 @@ const en: Strings = {
   "tool.source": "Source",
   "tool.lastChecked": "Last checked",
   "tool.scrollHint": "Scroll the table sideways on a narrow screen.",
+  "tool.more": "More options",
+  "tool.range.label": "Months shown",
+  "tool.range.12": "Last 12 months",
+  "tool.range.24": "Last 24 months",
+  "tool.range.all": "All months",
   "tool.working": "Reading monthly averages…",
 
   // Converter (unit-converter capability on the same panel)

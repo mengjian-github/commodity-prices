@@ -94,7 +94,7 @@ export default function NotFound() {
           menuLabel={copy.menu}
           links={links.map((item) => <a key={item.href} href={item.href}>{item.label}</a>)}
         />
-        <main id="main">
+        <main id="main" tabIndex={-1}>
           <Section id="not-found" title={copy.heading} level={1} lead={copy.body}>
             <p><a className="ss-primary" href="/">{copy.home}</a></p>
           </Section>

@@ -105,6 +105,7 @@ function WorkedExample({ ex }: { ex: NonNullable<PageSection["workedExample"]> }
 export default function HomePage({ content, config }: NativeRouteProps) {
   const s = uiStringsFor((config.language as "en") ?? "en");
   const [commodityId, setCommodityId] = useState<string>(data.commodities[0]?.id ?? "copper");
+  const [range, setRange] = useState<"12" | "24" | "all">("12");
   const commodity = data.commodities.find((c) => c.id === commodityId) ?? data.commodities[0];
   const newestMonth = data.months[data.months.length - 1]?.month ?? "";
 
@@ -154,7 +155,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
     <>
       <a className="ss-skip-link" href="#main">Skip to main content</a>
       <SiteHeader config={config} />
-      <main id="main" className="page">
+      <main id="main" tabIndex={-1} className="page">
         <div className="container">
           <section className="tool-hero" id="tool">
             <h1>{content.h1}</h1>
@@ -182,6 +183,23 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                   </select>
                   <span className="field-hint">{s["tool.commodity.hint"]}</span>
                 </label>
+                <details className="tool-more">
+                  <summary>{s["tool.more"]}</summary>
+                  <label className="field">
+                    <span className="field-label">{s["tool.range.label"]}</span>
+                    <select
+                      data-tool-input="range"
+                      aria-label={s["tool.range.label"]}
+                      value={range}
+                      onChange={(e) => setRange(e.target.value as "12" | "24" | "all")}
+                    >
+                      <option value="12">{s["tool.range.12"]}</option>
+                      <option value="24">{s["tool.range.24"]}</option>
+                      <option value="all">{s["tool.range.all"]}</option>
+                    </select>
+                    <span className="field-hint">{s["tool.scrollHint"]}</span>
+                  </label>
+                </details>
               </div>
 
               <h2 className="tool-output-heading">{s["tool.output.heading"]}</h2>
@@ -212,7 +230,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                     </tr>
                   </thead>
                   <tbody>
-                    {[...rows].reverse().map((r) => (
+                    {(range === "all" ? [...rows].reverse() : [...rows.slice(-Number(range))].reverse()).map((r) => (
                       <tr key={r.month} data-gap={r.gap ? "lag" : undefined}>
                         <td>{monthLabel(r.month)}</td>
                         {r.gap ? (
