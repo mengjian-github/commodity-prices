@@ -73,6 +73,7 @@ export function ContentPage({
 }: NativeRouteProps & { showForm?: boolean; extra?: ReactNode; extraBySection?: Record<string, ReactNode> }) {
   return (
     <>
+      <a className="ss-skip-link" href="#main">Skip to main content</a>
       <SiteHeader config={config} />
       <main id="main" className="page">
         <div className="container narrow">

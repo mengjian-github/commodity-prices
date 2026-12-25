@@ -102,6 +102,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
 
   return (
     <>
+      <a className="ss-skip-link" href="#main">Skip to main content</a>
       <SiteHeader config={config} />
       <main id="main" className="page">
         <div className="container">

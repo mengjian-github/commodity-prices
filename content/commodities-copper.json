@@ -1,6 +1,8 @@
 {
   "title": "Copper Price History: Pink Sheet Monthly Averages & CSV",
   "description": "Official copper monthly average prices from the World Bank Pink Sheet in US$ per tonne, with month-over-month change, per kg converter and CSV download.",
+  "show_last_updated": true,
+  "lastUpdated": "2026-12-21",
   "h1": "Copper Price History: World Bank Pink Sheet Monthly Averages",
   "heroText": "Every copper figure on this page is a World Bank Pink Sheet monthly average, traceable to the publisher's own file with one source link per value. The answer block below gives the latest published month, its change from the previous month and the benchmark it measures; the table and chart give the full history; the converter and CSV export put the numbers straight into your cost sheet. For how the whole dashboard works, start at [the price history dashboard](/).",
   "ctas": [
@@ -30,7 +32,7 @@
         },
         {
           "title": "Data lag and last updated",
-          "body": "The Pink Sheet publishes month-end averages early the following month, so the newest month appears here weeks after it ends; the page carries a fixed data-lag label and the date this dataset was last updated, so you know exactly how fresh the figure is."
+          "body": "The newest row the dataset has not yet confirmed carries the site's fixed data-lag label, and the date this dataset was last refreshed is printed at the top of the page, so you can check both at a glance before quoting a figure."
         }
       ]
     },

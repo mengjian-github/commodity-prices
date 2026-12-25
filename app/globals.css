@@ -8,7 +8,8 @@
   --band-2: #e4e9e5;
   --ink: #10231c;
   --ink-soft: #44554e;
-  --rule: #cbd6d0;
+  --rule: #6d7f78;
+  --ss-section-gap: clamp(34px, 5vw, 64px);
   --primary: #0b6b4f;
   --primary-dark: #08543e;
   --primary-pale: #e2efe9;
@@ -771,7 +772,8 @@ input[type="file"] {
 .tool-panel {
   inline-size: min(1120px, 100%);
   margin-inline: auto;
-  background: var(--band);
+  background: var(--ground);
+  border: 1px solid var(--rule);
   border-radius: 14px;
   padding: 24px clamp(20px, 3vw, 32px) 28px;
 }
@@ -803,20 +805,23 @@ input[type="file"] {
 
 /* Result table */
 .price-table { background: var(--ground); border-radius: var(--radius); }
+.plain-table th, .price-table th { white-space: nowrap; }
 .price-table th { font-size: 13.5px; color: var(--ink-soft); }
 .price-table td.num { font-variant-numeric: tabular-nums; }
 .price-table .unit { font-size: 12.5px; font-weight: 400; color: var(--ink-soft); }
 .price-table .gap-cell { color: var(--ink-soft); font-style: italic; text-align: left; }
 
 /* Inner pages */
-.page-hero { padding-block: 24px 8px; }
+.page-hero { padding-block: 24px 0; }
 .page-hero h1 { margin: 0 0 6px; }
 .page-section {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding-block: 28px 8px;
+  padding-block: 0;
 }
+/* One spacing token between every pair of same-level sections. */
+.page > .container > section + section { margin-top: var(--ss-section-gap); }
 .page-section h2 { margin: 0; }
 .page-section p { margin: 0; }
 .page-section p { max-inline-size: 68ch; }
@@ -848,6 +853,21 @@ input[type="file"] {
   .tool-controls .field { min-inline-size: 100%; }
   .tool-panel { padding: 18px 16px 22px; }
 }
+
+/* Skip link: first Tab focus, visible only on focus */
+.ss-skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: var(--ground);
+  color: var(--primary-dark);
+  border: 2px solid var(--primary-dark);
+  border-radius: 0 0 var(--radius-sm) 0;
+  padding: 10px 18px;
+  font-weight: 600;
+}
+.ss-skip-link:focus { left: 0; }
 
 .page-lede {
   max-width: 62ch;
