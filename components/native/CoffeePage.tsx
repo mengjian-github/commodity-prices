@@ -27,54 +27,6 @@ function fmt(value: number, digits: number): string {
   return value.toLocaleString("en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits });
 }
 
-/** Editable copy of the worked example: Nov 2025 vs Nov 2026, recalculated as the visitor types. */
-function WorkedExample() {
-  const [earlier, setEarlier] = useState("9.05");
-  const [later, setLater] = useState("7.05");
-  const earlierNum = Number(earlier);
-  const laterNum = Number(later);
-  const valid =
-    earlier.trim() !== "" &&
-    later.trim() !== "" &&
-    Number.isFinite(earlierNum) &&
-    Number.isFinite(laterNum) &&
-    earlierNum !== 0;
-  const diff = valid ? laterNum - earlierNum : null;
-  const pct = valid ? ((laterNum - earlierNum) / earlierNum) * 100 : null;
-  const tonne = valid ? laterNum * 1000 : null;
-  const signed = (value: number, digits: number) => (value > 0 ? "+" : value < 0 ? "-" : "") + fmt(Math.abs(value), digits);
-  return (
-    <div className="convert-panel" data-worked-example="true">
-      <div className="convert-row">
-        <label htmlFor="we-earlier">November 2025 average (US$/kg)</label>
-        <input id="we-earlier" type="number" step="0.01" min="0" value={earlier} onChange={(e) => setEarlier(e.target.value)} />
-      </div>
-      <div className="convert-row">
-        <label htmlFor="we-later">November 2026 average (US$/kg)</label>
-        <input id="we-later" type="number" step="0.01" min="0" value={later} onChange={(e) => setLater(e.target.value)} />
-      </div>
-      <div className="convert-result" data-coffee-example="true" role="status" aria-live="polite">
-        {valid ? (
-          <>
-            <p>
-              Difference: <strong>{signed(diff!, 2)} US$/kg</strong>
-            </p>
-            <p>
-              Change: <strong>{signed(pct!, 2)}%</strong>
-            </p>
-            <p>
-              1 metric tonne at the November 2026 average: <strong>US${fmt(tonne!, 0)}</strong>
-            </p>
-          </>
-        ) : (
-          <p>Type both monthly averages as plain numbers (for example 9.05) to recalculate.</p>
-        )}
-      </div>
-    </div>
-  );
-}
-
-
 /** Newest month first, each row with its month-over-month change and source link. */
 function coffeeHistoryTable(): PageTable {
   const months = [...data.months].reverse();
