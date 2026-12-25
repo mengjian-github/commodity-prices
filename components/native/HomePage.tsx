@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
+import type { PageSection } from "../../lib/content";
 import dataset from "../../lib/datasets/commodities.json";
 
 type Dataset = {
@@ -51,6 +52,55 @@ type Row = {
   change: number | null;
   gap: boolean;
 };
+
+function WorkedExample({ ex }: { ex: NonNullable<PageSection["workedExample"]> }) {
+  const [latestText, setLatestText] = useState<string>(String(ex.latest));
+  const [priorText, setPriorText] = useState<string>(String(ex.prior));
+  const latest = Number(latestText.replace(/,/g, ""));
+  const prior = Number(priorText.replace(/,/g, ""));
+  const valid = Number.isFinite(latest) && Number.isFinite(prior) && prior !== 0;
+  const change = valid ? ((latest - prior) / prior) * 100 : null;
+  const fmt = (n: number) => n.toLocaleString("en-US", { maximumFractionDigits: 4 });
+  return (
+    <div className="worked-example">
+      <div className="worked-fields">
+        <label className="field">
+          <span className="field-label">{ex.latestLabel}</span>
+          <input
+            type="number"
+            inputMode="decimal"
+            value={latestText}
+            onChange={(e) => setLatestText(e.target.value)}
+            aria-label={ex.latestLabel}
+          />
+        </label>
+        <label className="field">
+          <span className="field-label">{ex.priorLabel}</span>
+          <input
+            type="number"
+            inputMode="decimal"
+            value={priorText}
+            onChange={(e) => setPriorText(e.target.value)}
+            aria-label={ex.priorLabel}
+          />
+        </label>
+      </div>
+      <p className="worked-sum" aria-live="polite">
+        {valid ? (
+          <>
+            (({fmt(latest)} − {fmt(prior)}) ÷ {fmt(prior)}) × 100 ={" "}
+            <strong>
+              {change !== null && change >= 0 ? "+" : ""}
+              {change !== null ? fmt(Math.round(change * 10) / 10) : ""}%
+            </strong>
+          </>
+        ) : (
+          <>Enter two numbers with a non-zero earlier month to see the change.</>
+        )}
+      </p>
+    </div>
+  );
+}
 
 export default function HomePage({ content, config }: NativeRouteProps) {
   const s = uiStringsFor((config.language as "en") ?? "en");
@@ -238,6 +288,16 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                     </tbody>
                   </table>
                 </div>
+              )}
+              {section.workedExample && <WorkedExample ex={section.workedExample} />}
+              {section.steps && (
+                <ol className="steps">
+                  {section.steps.map((step) => (
+                    <li key={step.title}>
+                      <strong>{step.title}</strong> — {renderCopy(step.body)}
+                    </li>
+                  ))}
+                </ol>
               )}
             </section>
           ))}

@@ -120,6 +120,50 @@
         {
           "title": "History and updates",
           "body": "The full monthly table for each commodity opens from the dashboard, and the [update notes](/updates/) record what each dataset release adds or revises."
+        },
+        {
+          "title": "Reading the monthly table",
+          "body": "Each row of the dashboard's monthly table is one month, and each column is one commodity. The figure is the month's average price in the unit the source publishes: metric tonnes for industrial metals and most agriculture, kilograms for coffee. The month column sorts newest first, so the top row is the latest published month and scrolling down walks you back through history."
+        },
+        {
+          "title": "Compare any two months by hand",
+          "body": "Pick a month, note its figure, then find the month twelve rows below it — the same month a year earlier — and compute the percentage change exactly as the worked example below does. Nothing in the table is locked: the CSV export gives you the same numbers in a file, and a spreadsheet reproduces the comparison in one formula."
+        },
+        {
+          "title": "Where each series is quoted",
+          "body": "Not every commodity trades on one exchange, and the dashboard keeps the market behind each row visible. Base metals such as copper and aluminum price on the London Metal Exchange, precious metals such as gold and silver price on the London bullion market, crude oil quotes come from the Brent and WTI benchmarks, and soft commodities such as coffee, cocoa and cotton price on the New York and London futures exchanges. When a headline elsewhere quotes a number that disagrees with the row you are looking at, check first whether the two figures come from the same market, the same contract month and the same currency; a discrepancy between two legitimate markets is not an error in either one."
+        },
+        {
+          "title": "Reading a monthly average against a daily chart",
+          "body": "A daily candlestick chart and a monthly average answer different questions, and visitors regularly mix them up. The monthly average spreads the whole month's trading across every business day and reports one representative figure, so a single dramatic spike or crash inside the month barely moves it. If you need the intraday story, go to the exchange itself; if you need a stable figure for a report, an invoice, a contract escalation clause or a budget, the monthly average is the honest choice, and citing the month rather than a date is what makes the citation reproducible a year later."
+        },
+        {
+          "title": "Why the same commodity can have several rows",
+          "body": "Copper appears once in the dashboard, but several commodities carry more than one series because the underlying market publishes more than one benchmark: two crude oils, two coffee varieties, more than one fertilizer grade. Pick the row whose benchmark definition matches the question you are answering rather than whichever row comes first, and say which benchmark you used when you cite the number, because two people citing 'the price of coffee' can legitimately mean two different series."
+        },
+        {
+          "title": "Energy rows work the same way",
+          "body": "Coal, crude oil (Brent), and natural gas each sit in their own row with their own unit — US$ per metric tonne for coal, US$ per barrel for Brent — and the Source link still opens the exact Pink Sheet release the average was read from. Never compare a barrel figure with a tonne figure directly; the unit column exists precisely so the two never get mixed."
+        },
+        {
+          "title": "Agriculture has its own unit habits",
+          "body": "Maize, soybeans, rice and sorghum publish in US$ per metric tonne, coffee and cocoa in US$ per kilogram, cotton in US cents per kilogram in some releases and US dollars in others. The converter only changes what it says it changes; it never silently assumes a unit. If a row looks like it is out by three orders of magnitude, look at the unit column before trusting the number."
+        },
+        {
+          "title": "Fertilizer series are the quiet ones",
+          "body": "DAP, urea and potash rarely make headlines, yet their monthly averages move sharply around planting seasons and shipping disruptions in the Gulf or Northeast Asia. Exporting their columns alongside copper or aluminum is often more interesting than reading either metal alone, and the CSV export supports exactly that kind of sideways comparison."
+        },
+        {
+          "title": "Series this site covers",
+          "body": "The dashboard draws on the Pink Sheet's full monthly list: energy (coal, crude oil, natural gas), base metals (aluminum, copper, lead, nickel, tin, zinc, iron ore), precious metals (gold, silver, platinum, palladium), fertilizers (DAP, TSP, urea, potassium chloride, phosphate rock), agriculture (soybeans, soybean oil, soybean meal, maize, rice, wheat, sorghum, sugar, cotton, rubber, palm oil), beverages (Arabica coffee, Robusta coffee, cocoa, tea) and other food and materials (coconut oil, groundnut oil, fishmeal, bananas, oranges, beef, chicken meat, shrimp, lamb, logs, sawnwood, plywood, tobacco)."
+        },
+        {
+          "title": "Not every series starts in the same year",
+          "body": "Wheat and cotton stretch back to 1960; several fertilizer and beverage series begin later, and a few energy series were added after reforms in their markets. The converter and the export never invent a value for a month a series does not have: the month simply does not appear in that row."
+        },
+        {
+          "title": "Commodity groups move together, but not always",
+          "body": "The Pink Sheet groups series so you can compare, for example, a metals average against an agricultural one. Group moves usually share a cause — a broad dollar move, a freight shift, a harvest — but single months regularly break the pattern, which is why the site reports each series on its own and never publishes a group guess for a month."
         }
       ]
     },
@@ -147,6 +191,469 @@
         {
           "title": "Questions and corrections",
           "body": "Questions about a value or a missing month go through the [contact form](/contact/); include the commodity, the month and the result you expected."
+        },
+        {
+          "title": "Update cadence and revisions",
+          "body": "The World Bank publishes a new release early every month, and occasionally revises a figure after publication — a late trade report arrives, a holiday calendar is corrected, a unit conversion is fixed upstream. This site re-reads the release when it lands, so the dashboard is never more than one release behind the source, but a figure you exported last month can legitimately differ from today's figure by a revision. For anything published externally, note the release month you read the data from, and if a colleague's copy disagrees with yours, compare release months before comparing numbers."
+        },
+        {
+          "title": "What the data is not",
+          "body": "The dataset is a historical record, and it is worth being precise about what that excludes. It is not a live feed: nothing on this site ticks, refreshes or streams. It is not a forecast: no row extends past the latest published month. It is not a settlement price: exchanges settle contracts against their own official prices, which are related to but not identical with a monthly average. And it is not investment research: there is no view here on whether any commodity is cheap, expensive, overdue for a correction or about to rally."
+        },
+        {
+          "title": "What \"monthly average\" smooths over",
+          "body": "An average folds a whole month of daily London Metal Exchange closes, Chicago Board of Trade settlements or Rotterdam spot quotes into one number. That removes spikes and panics by design. If your analysis needs the day crude oil jumped, the Pink Sheet will not hand it to you — and neither, honestly, will this site, because it publishes exactly what the source publishes."
+        },
+        {
+          "title": "Nominal dollars, and what that means",
+          "body": "The series are nominal: a 2005 price is stated in the dollars of 2005, not restated in today's money. Comparing 2005 cotton with 2026 cotton without a deflator understates the real move. Some analysts deflate with the manufacture unit value index or a consumer price index; that adjustment is yours to make, and this page does not make it for you."
+        },
+        {
+          "title": "Definitions are the Bank's, spelled out",
+          "body": "Each series carries a benchmark definition — copper is standard grade cathodes on the LME, Arabica is the ICO composite, maize is US number 2 yellow at the Gulf — and those definitions stay fixed across the whole history, so a 1994 maize figure and a 2026 maize figure describe the same thing before any price comparison begins."
+        },
+        {
+          "title": "Revisions are rare but real",
+          "body": "The Bank occasionally revises a recently published month when a late trade report arrives. The site re-reads the file on every release, so a revised figure replaces the old one here automatically; a CSV you exported before a revision will not update itself, which is the one case where re-exporting matters."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "Worked example: copper November 2026 vs November 2025 year-over-year (13,109 vs 10,812 US$/t, +21.3%)",
+      "body": "Year-over-year change is the comparison most cost sheets start from, and it is nothing more than subtraction and division on two monthly averages you can already see in [the dashboard's monthly table](#tool). The example below uses copper, the series most contracts quote per tonne: November 2026 averaged 13,109 US$ per metric tonne and November 2025 averaged 10,812 US$ per metric tonne in the same benchmark (standard grade cathodes, LME spot), so the two figures are like-for-like and the difference between them measures price movement alone. Both numbers are editable in the fields — change either month and the answer recomputes as you type, so you can run the same arithmetic on any pair of months the table holds.",
+      "workedExample": {
+        "latestLabel": "November 2026 average (US$/t)",
+        "priorLabel": "November 2025 average (US$/t)",
+        "latest": 13109,
+        "prior": 10812
+      },
+      "items": [
+        {
+          "title": "The arithmetic, written out",
+          "body": "((13109 − 10812) ÷ 10812) × 100 = 2297 ÷ 10812 × 100 = +21.3%. The dashboard rounds percentages to one decimal, and this worked example keeps the same convention, so the answer here matches what the table's change column would show for the same pair."
+        },
+        {
+          "title": "Why the same benchmark matters",
+          "body": "Both months come from one series — standard grade copper cathodes, LME spot — with the unit the Pink Sheet publishes it in. Comparing two values from the same series and unit is what makes the percentage a price answer rather than a mix of definitions."
+        },
+        {
+          "title": "Reading the sign",
+          "body": "A positive percentage is a rise against the earlier month, a negative one a fall, and 0.0% means the later month's average matched the earlier one to the rounding digit. The dashboard marks direction with an up or down arrow next to the figure."
+        },
+        {
+          "title": "Year-over-year versus month-over-month",
+          "body": "The same recipe with adjacent months gives a month-over-month change, which is far jumpier: a single settlement week can swing it by several percent. Comparing the same calendar month a year apart cancels the seasonal rhythm that grains and beverages follow, which is why procurement teams quote the yearly figure first."
+        },
+        {
+          "title": "What the average hides",
+          "body": "A monthly average folds every trading day into one number, so a spike and a crash inside November 2026 can both sit behind the single 13,109 figure. Use it for budgets, invoices and trend lines; for a specific day's fixing, the exchange itself publishes that tick by tick."
+        },
+        {
+          "title": "Decimals behind the rounded answer",
+          "body": "The raw arithmetic gives 2297 ÷ 10812 = 0.212452…, so +21.3% is the one-decimal rounding of +21.2452%. If your own spreadsheet shows 21.2% while this page shows 21.3%, the difference is a rounding mode, not a data problem: both are the same quotient at different precision."
+        },
+        {
+          "title": "Running it on other pairs",
+          "body": "The editable fields accept any two values from the same series, in any direction: swap the months and the answer flips sign, which is a quick sanity test that the subtraction is wired the right way round. Coffee's pair works identically in US$ per kilogram because a percentage is unit-free."
+        },
+        {
+          "title": "Where the two numbers sit on this page",
+          "body": "Scroll to the dashboard at the top of the page, pick Copper, and the monthly table lists November 2026 at 13,109 US$ per tonne with November 2025 at 10,812 US$ per tonne two rows... one year of rows below it. The worked example uses exactly those two published cells, so you can point at the row you took each figure from when someone asks where the +21.3% came from."
+        },
+        {
+          "title": "Checking the subtraction first",
+          "body": "Before dividing, subtract: 13,109 − 10,812 = 2,297. If your subtraction gives a different difference, retype both figures — a transposed digit here is the most common reason a percentage comes out wrong. The difference of 2,297 US$ per tonne is the whole annual move; the division only expresses it against the starting level."
+        },
+        {
+          "title": "What +21.3% means in money terms",
+          "body": "The base is 10,812 US$ per tonne, so one percent of the base is about 108 US$ per tonne. A buyer who purchased 40 tonnes in November 2025 and the same volume a year later paid roughly 2,297 × 40 = 91,880 US$ more in total, before freight, duties and terms. The percentage is compact; multiplying back out shows the invoice-sized consequence."
+        },
+        {
+          "title": "Running the arithmetic in reverse",
+          "body": "The formula also runs backwards. If you know the earlier level and the percentage, the later level is base × (1 + change ÷ 100): 10,812 × 1.213 ≈ 13,125, close to the published 13,109 because the published percentage is rounded to one decimal. Reverse calculations inherit that rounding, so treat a back-computed level as a check, not as the published figure."
+        },
+        {
+          "title": "Why not annualize it",
+          "body": "A +21.3% move over twelve months is not +1.7% per month plus interest; monthly commodity moves do not compound evenly. If a report needs a monthly pace, divide the log ratio by twelve and say so. This site publishes the single year-over-year percentage, which is the figure contracts and reviews actually cite."
+        },
+        {
+          "title": "Reading the arithmetic line by line",
+          "body": "Write the example as three lines and check each one on its own. Line one subtracts the older level from the newer one: 13,109 − 10,812 = 2,297. Line two divides that difference by the older level, the base you are measuring away from: 2,297 ÷ 10,812 = 0.21245. Line three multiplies by 100 to turn the ratio into a percentage: 0.21245 × 100 = 21.245, which rounds to +21.3%. If a result ever looks wrong, redo the three lines separately rather than re-entering one long formula, because the step where the error hides is easier to see in isolation."
+        },
+        {
+          "title": "Doing the reverse: back out the level",
+          "body": "The percentage can also be run backwards. If November 2025 stands at 10,812 US$/t and you are told the year-over-year change is +21.3%, the expected newer level is 10,812 × (1 + 0.213) = 13,114 — close to the published 13,109, with the few dollars of difference coming from the rounding shown above. This reverse check is a quick way to sanity-test any percentage a supplier quote or a report hands you: multiply it against the stated base and see whether the level that comes out matches the number you were given."
+        },
+        {
+          "title": "Why this pair of months",
+          "body": "November 2026 against November 2025 is a clean year-over-year pair: same month, same seasonal position, one year apart. Year-over-year is the comparison analysts reach for first because it removes the seasonal patterns that make month-over-month changes noisy — copper demand, harvests and shipping all move with the calendar."
+        },
+        {
+          "title": "The arithmetic, step by step",
+          "body": "Take the later month's figure and subtract the earlier month's figure: 13,109 − 10,812 = 2,297 US$ per tonne. Divide that difference by the earlier month, the base you are measuring change against: 2,297 ÷ 10,812 ≈ 0.2125. Multiply by 100 to state it as a percentage: 0.2125 × 100 ≈ 21.3%, and round to one decimal, the precision the source data supports."
+        },
+        {
+          "title": "Reading the sign",
+          "body": "A positive percentage is a rise against the earlier year; a negative one is a fall. The dashboard marks direction with an arrow beside each figure so the sign is visible before you compute it. If the earlier month is missing, the pair cannot be formed and no percentage should be invented — check the neighboring months the dashboard marks unavailable."
+        },
+        {
+          "title": "Try your own pair",
+          "body": "The example above is editable: change either month's figure in the form and the answer updates immediately, so you can repeat the same arithmetic on any pair you take from the dashboard table above. The formula never changes — only the two numbers you feed it."
+        }
+      ]
+    },
+    {
+      "id": "unit-check",
+      "title": "Unit check: US$ per tonne ÷ 1000 = US$ per kilogram (13,109 → 13.109)",
+      "body": "One metric tonne is exactly 1,000 kilograms, so converting a tonne price to a kilogram price is a single division by 1,000 — nothing is estimated and no rate is applied. For the copper month used in the worked example above: 13,109 US$ per metric tonne ÷ 1,000 = 13.109 US$ per kilogram. The dashboard's per-kilogram column shows exactly this conversion, computed in your browser from the published value, with four decimal places kept so small per-kilogram differences stay visible.",
+      "items": [
+        {
+          "title": "When a conversion is needed",
+          "body": "Copper and aluminum publish in US$ per metric tonne, so the per-kilogram column divides by 1,000. The original tonne figure always stays shown beside the conversion; the source value is never replaced by it."
+        },
+        {
+          "title": "When it is not",
+          "body": "Coffee, Arabica publishes in US$ per kilogram already, so its per-kilogram column repeats the published value unchanged and no conversion is applied. Wheat is back to US$ per metric tonne and converts like the metals."
+        },
+        {
+          "title": "Tonne, not short ton",
+          "body": "The Pink Sheet uses the metric tonne (1,000 kg). If your own figures are in short tons (907.18 kg) or long tons, convert your figure to tonnes before comparing, or the per-kilogram numbers will not line up."
+        },
+        {
+          "title": "Pounds and troy ounces, for reference",
+          "body": "Some suppliers quote metals in pounds: one metric tonne is 2,204.6 pounds, so 13,109 US$/t is about 5.945 US$ per pound. Precious metals use troy ounces (31.1035 grams each), a unit the Pink Sheet never uses, so no troy conversion appears anywhere on this site."
+        },
+        {
+          "title": "A sanity test for any converter",
+          "body": "Feed a converter 1,000 US$ per tonne and it must answer 1.00 US$ per kilogram; feed it 1 US$ per tonne and it must answer 0.001. If a tool returns anything else, it is applying a rate or a second conversion, and its output should not go near a cost sheet."
+        },
+        {
+          "title": "Extending the conversion to your invoice",
+          "body": "Per-kilogram figures make small-quantity arithmetic direct: 250 kilograms at 13.109 US$/kg costs 3,277.25 US$, the same as 0.25 tonnes at the original tonne price. Both roads give one answer because the conversion is exact, not an approximation."
+        },
+        {
+          "title": "Why four decimals are kept",
+          "body": "Rounding 13.109 to 13.11 is harmless on one row, but a thousand-row sheet accumulates rounding drift. The dashboard and the CSV both keep the full converted precision and leave the choice of presentation to your spreadsheet's formatting, not to the export."
+        },
+        {
+          "title": "Converting back the other way",
+          "body": "Multiply by 1,000 to go from per-kilogram back to per-tonne: 13.109 × 1,000 = 13,109 US$ per tonne. The conversion is exact in both directions because the factor is a definition, not a measured quantity. If a rounding step loses a digit on the way back, you kept too few decimals in the export — re-export and keep the four decimals."
+        },
+        {
+          "title": "Series that are already per kilogram",
+          "body": "Not every row needs dividing. Coffee, Arabica, is published in US$ per kilogram, and so are several agricultural series; metals and most energy rows are per tonne; natural gas is US$ per million metric British thermal units. The dashboard states each series unit beside the figure, and the CSV carries the unit on every row, so check the label before reaching for the ÷1000 rule."
+        },
+        {
+          "title": "A physical sanity test",
+          "body": "A tonne is 1,000 kilograms, so a per-tonne price divided by 1,000 should land near a per-kilogram price you can picture: copper at 13,109 US$ per tonne is 13.109 US$ per kilogram, a little more than a copper plumbing fitting weighs in dollars. If your conversion produces a number a thousand times too big or too small, the decimal moved the wrong way — retype rather than adjusting by eye."
+        },
+        {
+          "title": "Freight and contract quotes",
+          "body": "Shipping quotes are often given per tonne while a supplier invoice is per kilogram, and mixing the two is a classic costing error. Convert one side to the other before comparing: a 45 US$ per tonne freight rate is 0.045 US$ per kilogram, negligible next to a 13.109 US$ per kilogram metal price but decisive for a cheap bulk commodity. The unit column in the export tells you which side each figure is on."
+        },
+        {
+          "title": "Rounding for display only",
+          "body": "Keep the full precision in your working data and round only what you show. 13.109 US$ per kilogram displayed as 13.11 is a presentation choice; 13.11 stored as the value shifts a large purchase total by real money. The CSV exports the unrounded values precisely so spreadsheets can do the rounding at the last step."
+        },
+        {
+          "title": "Checking against a package weight",
+          "body": "A practical cross-check uses a weight you already know. One metric tonne is 1,000 kilograms, so a 25-kilogram bag of a commodity holds 0.025 tonnes; at 13.109 US$ per kilogram that bag's contents price at about 327.73 US$. If your invoice for the same bag shows a very different number, one of the two sides is using a different unit — most often the short ton of 2,000 pounds or a per-pound quote — and the converter above will expose which one."
+        },
+        {
+          "title": "Where per-kilogram figures already appear",
+          "body": "Some commodities in the Pink Sheet are published in US$ per kilogram directly, coffee among them, so for those series the tool divides by nothing and the per-kilogram column equals the published price. That is why the converter names the units of the input before it acts: converting a series that is already per kilogram would shrink it a thousandfold. Read the unit label on the row, then decide whether the ÷1000 step applies."
+        },
+        {
+          "title": "Freight and contract quotes per tonne",
+          "body": "Shipping and supply contracts usually quote in US$ per metric tonne, which is why the raw series stays there. When a freight line or a duty schedule is per tonne but your purchase ledger is per kilogram, one division of 1,000 lines the two up. Keep the direction in mind — tonne to kilogram divides, kilogram to tonne multiplies — and the converter's visible arithmetic will confirm you went the right way before the numbers reach a report."
+        },
+        {
+          "title": "The full conversion chain",
+          "body": "The Pink Sheet publishes industrial metals in US$ per metric tonne. A metric tonne is 1,000 kilograms, so dividing by 1,000 moves the decimal point three places: 13,109 US$ per tonne becomes 13.109 US$ per kilogram. Small checks travel with you: 8,500 becomes 8.5, and 500 becomes 0.5. Coffee needs no conversion, because it is published per kilogram already."
+        },
+        {
+          "title": "Keep the unit beside every number you quote",
+          "body": "A price without its unit and benchmark is unverifiable. When you copy a figure from this site or from the source file, carry \"US$ per metric tonne, monthly average\" with it. If a chart or report shows a copper price near 13 and calls it per pound, it is quoting something else entirely — one tonne is about 2,204.6 pounds, a conversion this site deliberately does not perform, so figures stay as published."
+        }
+      ]
+    },
+    {
+      "id": "source-check",
+      "title": "Source check: steps to trace one month back to the CMO monthly file",
+      "body": "Every value in the dashboard links to the World Bank file it was read from, but you can also verify a month yourself, from scratch, in the Bank's own publication. The walk below takes about two minutes and needs nothing but a browser; it uses the copper November 2026 figure from the worked example as its specimen.",
+      "steps": [
+        {
+          "title": "Fix the month and the series",
+          "body": "Write down what you are checking: copper, monthly average, November 2026 (2026M11 in the dataset's month notation), expected value 13,109 US$ per metric tonne. Naming the series first stops you from comparing against a different copper quote later."
+        },
+        {
+          "title": "Open the Commodity Markets release page",
+          "body": "Go to the World Bank's Commodity Markets page — the same page every Source link in the table points to. It hosts the Pink Sheet monthly release and the data files behind it, published under Creative Commons Attribution 4.0."
+        },
+        {
+          "title": "Download the monthly prices file",
+          "body": "From the release page take the monthly price data file (the CMO monthly workbook). The annual and daily files hold different cuts; the monthly average figures this site publishes come from the monthly one."
+        },
+        {
+          "title": "Find the row and the column",
+          "body": "In the workbook, find the Copper row (standard grade cathodes, LME spot) and the 2026M11 column, and read the cell: 13,109, in US$ per metric tonne. Units are stated in the file's sheet header, and they are the units this site keeps original."
+        },
+        {
+          "title": "Compare, then convert if you need to",
+          "body": "The cell matches the dashboard's November 2026 copper price. If you need it per kilogram, divide by 1,000 as the unit check above shows: 13.109 US$ per kilogram. If it ever does not match, the [contact form](/contact/) takes the commodity, month and what you saw."
+        },
+        {
+          "title": "Troubleshooting: the file will not open",
+          "body": "The monthly workbook is an .xlsx file. If your spreadsheet tool cannot open it, save it first rather than opening it in the browser tab, and open it from your downloads folder. Older viewers may need a current Excel, LibreOffice or Google Sheets import."
+        },
+        {
+          "title": "Troubleshooting: the cell shows a dash or n.a.",
+          "body": "A dash or n.a. in the source file means the month was not published for that series. The dashboard shows the same months as unavailable gaps; there is no hidden value to find, and no estimate should be filled in."
+        },
+        {
+          "title": "Troubleshooting: you need an older month",
+          "body": "The current release page carries recent history; for months further back, use the same page's full-history monthly files. The dashboard's earliest month is the dataset's earliest month, so anything before it is beyond this site's data, not a missing row."
+        },
+        {
+          "title": "Verify the units and the benchmark",
+          "body": "Before copying the cell anywhere, read the sheet header above the column and the series description on the left: the file states the unit (US$ per metric tonne for copper) and the benchmark (standard grade cathodes, LME spot). A figure quoted without its unit and benchmark cannot be checked later, so carry both into your notes."
+        },
+        {
+          "title": "Cross-check against the annual file",
+          "body": "The Commodity Markets page also hosts an annual prices file. The annual figure for a year is not the average of the twelve monthly rows in every series, so do not expect an exact match; use it to confirm the magnitude and the unit, and cite the monthly file when your question is month-shaped."
+        },
+        {
+          "title": "Record the release date",
+          "body": "Each Pink Sheet release carries a date on its cover page. Note the release you read the figure from, not only the month the figure describes: if the World Bank revises the series later, your citation points to the exact snapshot you used, which is what an auditor or a counterparty needs to reproduce your number."
+        },
+        {
+          "title": "Keep an archived copy of the file",
+          "body": "The data is published under Creative Commons Attribution 4.0, so storing your own copy of the monthly workbook is permitted and wise. Saved copies are what let a review reconcile a report written last quarter against the numbers that were published then, rather than against whichever revision is current today."
+        },
+        {
+          "title": "Flag revisions when you meet one",
+          "body": "If a month you exported earlier now shows a different value in a newer release, that is an upstream revision, not an error in your work. Note both values with their release dates, adopt the newer one in current documents, and leave historical reports as they were written — each was correct for its own snapshot."
+        }
+      ],
+      "items": [
+        {
+          "title": "Verify the units column",
+          "body": "Before writing any figure down, confirm the unit label in the workbook's header row for that series: US$ per metric tonne for most base metals, US$ per kilogram for coffee and similar softs. The label travels with every row of the dashboard and into the CSV export, so the unit you see here is the unit the site keeps everywhere else. A figure copied without its unit is the single most common source of the thousandfold errors the unit check section describes."
+        },
+        {
+          "title": "Note the release date and version",
+          "body": "The release page carries a publication date, and the site's update notes record which release each dataset build was read from. Write both down when you take a figure for something that will be quoted later: if the World Bank revises the month in a later release, the notes tell you when the change arrived and the dashboard shows the corrected value. A citation with the access date and release version can always be reconciled against the exact file it came from."
+        },
+        {
+          "title": "Keep an archived copy of the file",
+          "body": "The Pink Sheet is published under Creative Commons Attribution 4.0, which permits storing a copy. Saving the workbook beside your analysis means the exact numbers you used stay reproducible even after a revision replaces them upstream. Name the file with its release date, and note beside it which months you read and at what time, so an audit months later can retrace the whole chain — release, file, row, column, cell — without guessing."
+        }
+      ]
+    },
+    {
+      "id": "next-steps",
+      "title": "Next steps after getting the numbers: export CSV and cite by month",
+      "body": "Once the month you need is confirmed on the dashboard, the work usually continues in a spreadsheet or a report. The Download CSV button in the tool panel above writes the whole monthly table for the selected commodity — month, published price, per-kilogram conversion, month-over-month change and the source link on every priced row — as a plain UTF-8 file that opens directly in Excel, Numbers, Google Sheets or any script.",
+      "items": [
+        {
+          "title": "What the export contains",
+          "body": "One row per month in the dataset, in the same order and units as the on-screen table, with missing periods left as empty cells rather than zeros, so a spreadsheet's averages and charts are not skewed by filled-in values."
+        },
+        {
+          "title": "How to cite a figure",
+          "body": "Cite the series, the month, the value with its unit and the benchmark: for example, \"Copper (standard grade cathodes, LME spot), monthly average November 2026: 13,109 US$/t. Source: World Bank Pink Sheet, Commodity Markets, accessed [date].\" The Creative Commons Attribution 4.0 license asks exactly for that attribution."
+        },
+        {
+          "title": "Keep the source column",
+          "body": "The CSV's source column carries the release URL, so the citation survives the export. Keep it when you trim columns; a number that cannot be traced back later is hard to defend in a review."
+        },
+        {
+          "title": "Re-export after updates",
+          "body": "Revisions and newly published months arrive with dataset releases recorded in the [update notes](/updates/). If a report leans on this data, re-export when a release lands rather than patching single cells by hand."
+        },
+        {
+          "title": "Importing into a spreadsheet",
+          "body": "Open the CSV directly, or use your spreadsheet's import with UTF-8 chosen. Months sort as text, so sort on the date column or rebuild it from the year and month columns the export carries; one row per month keeps pivot tables and charts simple."
+        },
+        {
+          "title": "Indexing a contract",
+          "body": "For a price clause that tracks a monthly average, export the commodity's series once, keep the source column, and reference the exact months your clause names. Because the values are monthly averages, both sides of the contract read the same figure from the same source."
+        },
+        {
+          "title": "Charting the history",
+          "body": "Plot the published column as a line and leave the gap months empty rather than joining across them; the chart then shows the data lag honestly. To compare two commodities at once, export each and bring the two series into one sheet on the month column."
+        },
+        {
+          "title": "Scripting with the CSV",
+          "body": "The file is plain UTF-8 with one header row, so a few lines of Python or a spreadsheet formula are enough to filter months, compute per-kilogram values already in the export, or feed the series into a model. Keep the source URL column so the provenance travels with the data."
+        },
+        {
+          "title": "Building a monthly watchlist",
+          "body": "Export the commodities you actually track — copper, aluminum, wheat, coffee — into one spreadsheet tab, and refresh it after each monthly release rather than re-collecting by hand. A watchlist turns the site from a lookup tool into a routine: one download per month keeps every series current with its source link intact."
+        },
+        {
+          "title": "Comparing across commodities",
+          "body": "Because every series keeps its published unit, comparisons across commodities need the unit check first: convert metals to per-kilogram only where it helps, and compare percentage moves rather than raw levels when units differ. The month-over-month column already on the dashboard is unit-free, so it is the fairest quick comparison between, say, copper and coffee."
+        },
+        {
+          "title": "Feeding a procurement budget",
+          "body": "For a budget, take the last twelve monthly averages for the commodity you buy, multiply each by your volume, and let the spreadsheet produce the range and the average. Budgeting on twelve published monthly averages is defensible in a review because each input is traceable to a World Bank release through the CSV source column."
+        },
+        {
+          "title": "Sharing the file with a colleague",
+          "body": "The CSV is a plain file that opens in any spreadsheet program, so handing it over needs no account, no link and no explanation beyond \"each row is one month\". Colleagues on Excel, Numbers, Google Sheets or a Python script all read the same columns, and the embedded source URL lets each of them verify independently."
+        },
+        {
+          "title": "Versioning your analysis",
+          "body": "Name your exports with the release date — copper-2026-12-release.csv — and keep them alongside your analysis. When a later release revises a month, the older file proves what your December report was built on. Re-export after each release and record which export fed which document, rather than overwriting a single working file forever."
+        },
+        {
+          "title": "Building a monthly watchlist",
+          "body": "Export the commodities that matter to your work into one workbook, one column per series, and refresh it after each monthly release using a fresh CSV export. Because the export keeps missing months as empty cells rather than zeros, the watchlist's own averages and charts stay honest, and a new month slots in without cleaning. Note the dataset version in a cell so you always know which release the sheet reflects."
+        },
+        {
+          "title": "Comparing across commodities",
+          "body": "Percentages are unit-free, so the worked example's arithmetic applies equally to a metal priced per tonne and a soft priced per kilogram: convert each series to the change you care about — year-over-year, month-over-month, or against a chosen base month — and compare the percentages, not the raw levels. The converter exists so that a per-tonne series and a per-kilogram series can be brought to a common footing before the percentages are taken."
+        },
+        {
+          "title": "Feeding a procurement budget",
+          "body": "A buyer planning a quarter's spend can take the latest published month as a baseline, apply a stated tolerance, and record both in the budget with the citation described above. When the next release moves the series past the tolerance, the source column in the fresh export shows whether the move is a market change or a revision, and the update notes distinguish the two. Decisions then rest on a dated, traceable number rather than a remembered one."
+        },
+        {
+          "title": "Export first, then analyse",
+          "body": "Use Download CSV before you start work: the file carries every month and commodity the dashboard shows, one header row, plain numbers, UTF-8. Open it in a spreadsheet, freeze the header row, and the year-over-year arithmetic from the worked example becomes a fill-down formula across the whole table instead of a hand calculation per month."
+        },
+        {
+          "title": "Cite by month, not by visit",
+          "body": "A citation that holds names the series, the month, the unit and the source: for example \"copper, monthly average, November 2026, 13,109 US$ per metric tonne, World Bank Pink Sheet\". Monthly averages do not change with the time of day, but a release can revise a recent month, so note which release you read and re-export when a newer one lands rather than patching single cells."
+        },
+        {
+          "title": "Cite by month and benchmark, not by retrieval date",
+          "body": "A citation that says 'retrieved from this site' ages badly, because the dashboard improves and revisions land. A citation that says 'copper, monthly average, November 2026, 13,109 US$ per metric tonne, World Bank Pink Sheet' stays verifiable even after the table changes. Include the commodity, the month, the benchmark if the series has one, the unit and the source. That is everything a reader needs to retrace the figure through the source check above, and it is the same discipline statistical agencies and analysts use when they cite the underlying publication."
+        },
+        {
+          "title": "Version your exports",
+          "body": "If you keep a spreadsheet that depends on this data, store the exported CSV alongside your work instead of re-downloading over it. Each export reflects one release of the source; keeping the file lets you reproduce last quarter's numbers exactly, show which release they came from and diff a revision when one arrives. Rename the file with the export date, keep the raw file unedited, and do your own calculations on a copy, so the original export remains the audit trail."
+        },
+        {
+          "title": "Reusing the numbers in teaching and journalism",
+          "body": "The underlying publication is open data under Creative Commons Attribution 4.0, which means classroom exercises, news graphics, student theses and internal reports can use it freely with attribution. This site adds convenience, not restrictions: the CSV you export carries the same license as the source. When you build a chart, attribute the World Bank publication, say which month or months you used, and keep the units on the axis — those three habits prevent almost every mistake downstream readers make with commodity figures."
+        },
+        {
+          "title": "Benchmark the price against the right peers",
+          "body": "Before citing a copper average, decide whether the reader expects LME cathode spot, a Shanghai futures settlement or a delisted US quotation. The Pink Sheet standardizes toward one benchmark per commodity and names it in the file, which is why two websites can show \"the\" copper price and disagree by a few dollars. Cite the benchmark alongside the number and the argument ends there."
+        },
+        {
+          "title": "Mind revisions when your deadline allows",
+          "body": "Producers revise the prior month occasionally once late trade data lands, so a figure pulled the morning of publication can differ from the same figure pulled a week later. For a blog post the difference is noise; for a printed report, re-export the CSV the day you send it to print and archive the file with your sources."
+        },
+        {
+          "title": "Pair two series in one report",
+          "body": "Export both, then join the CSVs on the month column — the shared key every export carries. Because both files use the same month notation and units column, a spreadsheet VLOOKUP or a one-line script lines copper against, say, iron ore or palm oil without any manual alignment."
+        },
+        {
+          "title": "Cite the release, not the site",
+          "body": "A citation that survives: \"World Bank, Commodity Markets (Pink Sheet), <month> release, monthly average, <series>, US$ per <unit>; retrieved via this converter.\" Name the underlying release month so a reader can re-check the exact figure even after this site changes or disappears."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "Limitations and troubleshooting",
+      "body": "The site does one job and says plainly where it stops. These are the limits a visitor meets most often, and the first thing to check when a figure looks wrong.",
+      "items": [
+        {
+          "title": "Data lag",
+          "body": "The Pink Sheet reports month-end averages and publishes them early the following month, so the newest complete month is usually the previous calendar month. The dashboard's last-checked stamp and the table's gap row show exactly how far the data reaches; there is no way to pull a not-yet-published month earlier."
+        },
+        {
+          "title": "Missing periods stay missing",
+          "body": "A month the source has not published appears as a labelled gap, never as a zero, a carry-forward or an estimate. If a whole stretch is empty, it means the source itself has no values for it yet — check the update notes for releases that backfill."
+        },
+        {
+          "title": "Revisions happen upstream",
+          "body": "The World Bank occasionally revises a published monthly average. A figure you exported months ago can differ from the current table; the dataset version and the update notes record what changed and when."
+        },
+        {
+          "title": "Average, not spot at your hour",
+          "body": "A monthly average will not match the intraday quote you saw this morning, and it should not. If a contract needs a specific day's fixing, take it from the exchange; this site answers month-shaped questions."
+        },
+        {
+          "title": "US dollars only",
+          "body": "Every series here is published and kept in US dollars, as the Pink Sheet publishes it. No series is converted into other currencies, and no exchange rate is applied anywhere in the tool or the export."
+        },
+        {
+          "title": "Nominal, not inflation-adjusted",
+          "body": "The prices are nominal US dollars of their month. A long-run chart mixes price levels across decades, so a 1970 figure is not comparable to a current one without your own deflator; this site adds no inflation adjustment of its own."
+        },
+        {
+          "title": "The figure disagrees with another site",
+          "body": "Other sites may quote daily closes, spot offers or a different benchmark grade. Check the benchmark named under the series and the month-end monthly average definition; if both match yours and the figure still differs, the [contact form](/contact/) takes the details and the source link settles it."
+        },
+        {
+          "title": "Only the source’s commodities",
+          "body": "The commodity list mirrors what the Pink Sheet publishes — energy, metals, agriculture and fertilizer series — and nothing beyond it. A niche regional price or a synthetic index the World Bank does not carry cannot be added here, because every figure on the site must trace back to that one file; requests for other series go to the source first."
+        },
+        {
+          "title": "Benchmark grades are fixed by the source",
+          "body": "Each series tracks one benchmark grade and market: copper is standard grade cathodes, LME spot; wheat is a specific origin and quality. If your business buys a different grade, treat the published series as a directional reference for the market, not a quote for your exact specification, and say so in any document that cites it."
+        },
+        {
+          "title": "Browser-only, nothing stored on a server",
+          "body": "The conversions and the export run entirely in your browser on the data already on the page. Nothing you type into the worked example is uploaded, and there is no account to hold history; close the tab and the session is gone. That keeps the tool private, but it also means there is no saved workspace to return to — keep your own exports."
+        },
+        {
+          "title": "Benchmark grades are the source's choice",
+          "body": "Each series tracks a specific benchmark grade and market — copper, for instance, is standard grade cathodes at LME spot. If your physical business deals in a different grade, premium or discount to that benchmark, the published monthly average is a reference point, not your exact price. The site keeps the benchmark name beside every series so the difference is stated rather than hidden."
+        },
+        {
+          "title": "Browser-only tooling, nothing stored",
+          "body": "The converter, the worked example and the CSV export run entirely in your browser; no figure you enter is uploaded, and no account is needed. That also means nothing is saved between visits — a refresh resets the tool to its defaults. If you need the numbers again, re-enter them or keep the exported CSV; the export, not the page state, is the durable artifact."
+        },
+        {
+          "title": "Data lag — how far behind the calendar",
+          "body": "The Pink Sheet reports month-end averages and publishes them early the following month, so a month appears on this site only after the Bank's release carries it. If today's month is missing, that is the lag at work, not a broken table; the dashboard marks exactly which months are not yet available instead of guessing at them."
+        },
+        {
+          "title": "Missing periods — dashes, not zeros",
+          "body": "Some series have gaps: a month the Bank did not publish, or a series that starts later than the table's first column. The dashboard shows those cells as clearly marked gaps. Never treat a gap as a price of zero, and never interpolate one; the source file carries the same gap, so the honest answer is that no figure exists for that month."
+        },
+        {
+          "title": "Revisions — a published month can still move",
+          "body": "The Bank occasionally revises a recent month's average in a later release. This site re-reads the file each release, so a figure you quoted last quarter may differ slightly now. For published work, record the release you read from and re-export the CSV when a new release lands, rather than assuming yesterday's copy is current."
+        },
+        {
+          "title": "Troubleshooting: two figures disagree",
+          "body": "If a figure here disagrees with another site, check three things before reporting it: the month (monthly average, not a spot quote), the unit (US$ per metric tonne, not per pound), and the benchmark (this site tracks the Pink Sheet's own series definitions). The Source link beside each value opens the file the value was read from, and the contact form takes the details if a real mismatch survives those checks."
+        },
+        {
+          "title": "Known gaps in the underlying dataset",
+          "body": "A handful of series have gaps where the source has gaps: a commodity suspended from publication for a period, a benchmark retired and replaced by another, or a country-specific series discontinued. The dashboard renders those months as unavailable rather than interpolating, and the CSV export leaves the cell empty rather than inventing a value. If your analysis cannot tolerate an empty month, decide explicitly — carry the last value forward, drop the month, or switch series — and say which choice you made; silently filling gaps is how bad analyses are born."
+        },
+        {
+          "title": "Rounding is the source's, not ours",
+          "body": "Figures are displayed as published, which in the source means whole US dollars for most dollar-denominated series and two decimals where the series trades in cents. The conversion to kilograms moves the decimal point and invents no precision: 13,109 US$ per tonne becomes 13.109 US$ per kilogram, with the same three significant decimals the tonne figure carried. Do not treat extra digits in a spreadsheet as extra accuracy — the source publishes what it publishes, and this site keeps original units precisely so no precision is lost in a conversion step."
+        },
+        {
+          "title": "If the site looks out of date",
+          "body": "The dashboard should always show the latest published month or one month short of it. If the newest month you expected is missing for more than a few days after the usual release window, it is almost always the upstream release arriving late rather than this site stalling, and the dashboard's unavailable-month marker will say so. Persistent problems, or a figure that contradicts the release you are reading, belong in the [contact form](/contact/) with the commodity, month and what you saw; reports that include a source link get answered fastest."
+        },
+        {
+          "title": "No futures curve, no forward view",
+          "body": "The dashboard is a record of monthly past averages, not a forward curve. It will not tell you what aluminum does next quarter, and no prompt or filter turns it into a forecast. Anyone selling you a prediction built on these rows is dressing a backward average in forward-looking clothes."
+        },
+        {
+          "title": "Holiday and time-zone artifacts stay in",
+          "body": "A February average reflects fewer trading days in Lunar New Year weeks; a US thanksgiving-shortened November thins agricultural settlements. These seasonal wobbles are part of the source's arithmetic and are reproduced faithfully. Deseasonalizing is a decision an analyst makes, not something an export silently does."
+        },
+        {
+          "title": "A monthly average hides the path",
+          "body": "The Pink Sheet records one average per month, so a price that spiked mid-month and settled back shows the same figure as a price that sat still. For intraday paths, daily files or exchange data do the job; for month-to-month and year-over-year questions — the ones this tool answers — the average is the right grain."
+        },
+        {
+          "title": "The lag is a full release cycle",
+          "body": "November 2026 figures appear in the December 2026 release, so the newest complete month is always roughly one publication behind the calendar. Nothing can shorten this: it is the Bank's publishing rhythm, not a defect of the site, and the dashboard labels the newest available month explicitly."
         }
       ]
     }
@@ -171,8 +678,188 @@
     {
       "question": "Can I convert US$ per tonne to US$ per kilogram?",
       "answer": "Yes. The converter divides a tonne price by 1,000, so 8,500 US$ per tonne is 8.50 US$ per kilogram. Coffee is published in US$ per kilogram already, so no conversion is needed."
+    },
+    {
+      "question": "Who publishes the data this site uses?",
+      "answer": "The World Bank, through its Commodity Markets (\"Pink Sheet\") monthly release. Every price on the site is a monthly average read from that publication, and every row’s source link opens the exact file the value came from, so you never have to take the site’s word for a number."
+    },
+    {
+      "question": "How often is the data updated?",
+      "answer": "The World Bank publishes a new Pink Sheet early each month covering the previous month-end. The site re-reads the file with each release, so the dashboard’s newest complete month is usually the previous calendar month; the update notes record what each release added or revised."
+    },
+    {
+      "question": "How far back does the history go?",
+      "answer": "The monthly series reach back decades, to the start of the World Bank’s monthly record for each commodity. Export the CSV and the first data row shows the earliest month for the series you selected; a few newer series naturally start later than the long-running metals and agriculture rows."
+    },
+    {
+      "question": "Can I get today’s intraday price here?",
+      "answer": "No. Monthly averages describe a whole month and are published with a lag; an intraday quote is a different product from an exchange or a broker. If your decision needs today’s price, use an exchange feed; if it needs a documented monthly benchmark, this site and the file behind it are the right source."
+    },
+    {
+      "question": "Is the CSV export free to reuse?",
+      "answer": "Yes. The underlying data is published under Creative Commons Attribution 4.0, so you may reuse, share and adapt it, including commercially, provided you attribute the World Bank Pink Sheet as the source. The citation pattern in the next-steps section above satisfies that requirement."
+    },
+    {
+      "question": "Do I need an account or internet connection to convert?",
+      "answer": "No account, and the conversions run in your browser on the data already loaded, so the page keeps working through short connection drops once it has loaded. There is no sign-up step between arriving and using the dashboard, the worked example or the export."
+    },
+    {
+      "question": "Why does my spreadsheet show a different average than the table?",
+      "answer": "A spreadsheet average over a column that includes the gap row or a partial year will differ from any single published figure, and monthly averages are not meant to be averaged with zeros filling missing months. Filter to the priced rows for the exact period you mean; the export leaves missing months empty rather than zero so averages stay honest."
+    },
+    {
+      "question": "How often is the data updated?",
+      "answer": "Whenever the World Bank publishes a new Pink Sheet monthly release, usually early in the month after the months it covers. The site rebuilds its dataset from that release, and the update notes record every rebuild so you can see what changed and when."
+    },
+    {
+      "question": "How far back does the history go?",
+      "answer": "The monthly table covers the full span the Pink Sheet's monthly file publishes for each series, which reaches back decades for most commodities. Export the CSV to see the whole range, including the months the source has not published, which appear as gaps rather than zeros."
+    },
+    {
+      "question": "Can I get daily or intraday prices here?",
+      "answer": "No. The World Bank's monthly file reports month-end monthly averages, and that is the only cut this site publishes. The World Bank also issues a daily file with different series and definitions, but it is a different product; this site stays with the monthly averages and says so on every page."
+    },
+    {
+      "question": "Why does my figure differ from an exchange quote?",
+      "answer": "Exchanges quote live or settling prices for specific contracts at specific times; the Pink Sheet reports the month's average for a benchmark grade. Both can be correct and still differ, because they answer different questions. For month-shaped questions — contracts, budgets, citations — use the monthly average; for a trade you are placing now, use the exchange."
+    },
+    {
+      "question": "Is the CSV export free to reuse?",
+      "answer": "Yes. The underlying data carries the Creative Commons Attribution 4.0 license, so you may export, share and republish it, including in commercial work, provided you attribute the World Bank Pink Sheet as the source. The suggested citation under the next steps section shows an attribution that satisfies the license."
+    },
+    {
+      "question": "Does the site need an account or payment?",
+      "answer": "No. The dashboard, the converter, the worked example and the CSV export are all free, run in your browser and ask for no sign-up. Paid plans, when they arrive, will add conveniences around the same data — they do not gate the numbers themselves."
+    },
+    {
+      "question": "What browser does the tool need?",
+      "answer": "Any current desktop or mobile browser with JavaScript enabled. Nothing is installed, no plugin is used, and the export is a plain UTF-8 CSV file that Excel, Numbers, Google Sheets and any scripting language can open directly."
+    },
+    {
+      "question": "How current is the newest month on the site?",
+      "answer": "As current as the World Bank's own monthly release: the Pink Sheet reports month-end averages and publishes early the following month, so the newest full month typically appears here within days of that release. The dashboard marks months that are not yet available rather than showing placeholders."
+    },
+    {
+      "question": "Can I get the prices for a date range I choose?",
+      "answer": "Yes. The CSV export contains every month the dashboard shows, so you keep the range you need and delete the rest, or filter it in a spreadsheet. Each row keeps its month and unit, so a filtered extract still cites cleanly."
+    },
+    {
+      "question": "Why does the copper figure differ from what I saw on a trading screen?",
+      "answer": "Trading screens quote spot or futures prices that move minute by minute; this site publishes the Pink Sheet's monthly average for the month as a whole. Both can be correct at once — they answer different questions. For month-level comparisons like the worked example, the monthly average is the right figure."
+    },
+    {
+      "question": "Is the data free to reuse?",
+      "answer": "The Pink Sheet is published under Creative Commons Attribution 4.0, so figures may be reused with attribution to the World Bank. This site adds only formatting, conversions and comparisons; it claims no rights over the underlying numbers, and the Source link on every value points at the file to attribute."
+    },
+    {
+      "question": "What if a month I need is simply not there?",
+      "answer": "Then the Bank did not publish it, or the series began later than your target month. The dashboard's gaps mirror the source file exactly. For months before the dataset begins, no version of this site can help — the history simply does not exist in the monthly file."
+    },
+    {
+      "question": "Does the worked example save anything I type?",
+      "answer": "No. Free use needs no account and stays on your device: the numbers you edit into the worked example exist only in your browser for the moment you are on the page. Nothing is uploaded, and clearing the page resets the example to its published values."
+    },
+    {
+      "question": "Why does my chart of daily prices not match the monthly average?",
+      "answer": "A daily chart traces each trading day; the monthly average collapses roughly twenty-two trading days into one representative figure. A spike on one day moves the daily chart sharply and the monthly average barely. Both are correct answers to different questions, and the monthly figure is the one designed for reports, contracts and comparisons."
+    },
+    {
+      "question": "Can I get prices in euros, yen or another currency?",
+      "answer": "No. The source publishes dollar-denominated series in US$ and this site keeps original units rather than converting currencies, because a currency conversion adds an exchange-rate assumption to every figure. Convert after export if your report needs another currency, and state which rate and date you used."
+    },
+    {
+      "question": "Does the site store what I search for or export?",
+      "answer": "No. The dashboard, the converter and the CSV export all run in your browser on data already on the page. Nothing you look up, convert or download is sent anywhere or stored by the site, and there is no account to log into."
+    },
+    {
+      "question": "How far back does the history go?",
+      "answer": "The underlying World Bank publication stretches back to 1960 for many series, and the dashboard serves the whole published range for each series it carries. The earliest month differs by commodity — newer benchmarks start later — so check the first row of the table for the series you care about."
+    },
+    {
+      "question": "Is a monthly average the same as the closing price on the last day?",
+      "answer": "No. The month-end close is one day's number; the monthly average is the month's trading condensed into a representative figure. A month that ends on a rally can have a month-end close far above its average. Always say which of the two you are quoting."
+    },
+    {
+      "question": "Can I use the data in a published paper or news article?",
+      "answer": "Yes. The source is open data under Creative Commons Attribution 4.0. Attribute the World Bank publication, name the commodity, benchmark, month and unit, and your use complies. Exporting the CSV from this site and citing the underlying release is the cleanest chain of custody."
+    },
+    {
+      "question": "Why do some rows show a dash instead of a number?",
+      "answer": "A dash marks a month the source did not publish for that series — a missing release, a discontinued benchmark or a series that had not started yet. It is shown as a gap rather than estimated, and the CSV export leaves the corresponding cell empty for the same reason."
+    },
+    {
+      "question": "Will the site add intraday quotes, alerts or forecasts?",
+      "answer": "No. The site's job is the published historical record: monthly averages, unit conversions and exports you can verify against the source. Live tickers, price alerts and predictions are different products with different reliability obligations, and mixing them would weaken the one thing this site guarantees."
+    },
+    {
+      "question": "Can I compare the tonne price of one metal with the kilogram price of another?",
+      "answer": "Only after converting. The converter divides a per-tonne figure by 1,000 to get per-kilogram, or multiplies back, so bring both metals to the same unit before dividing one by the other. Nickel in dollars per tonne and rubber in dollars per kilogram cannot be divided as published."
+    },
+    {
+      "question": "Does the site cover crude oil, coal and natural gas?",
+      "answer": "Yes, as monthly averages in their published units — dollars per barrel for Brent crude, dollars per tonne for coal, with natural gas quoted per million metric British thermal units. The converter handles tonne-and-kilogram pairs; barrel and BTU rows are exported as published."
+    },
+    {
+      "question": "What is the difference between the monthly file and the annual file?",
+      "answer": "The monthly file holds every month's average for every commodity; the annual file pre-averages whole years. Tracing a single month, as the source check above walks through, needs the monthly workbook — an annual average cannot be decomposed back into its twelve months."
+    },
+    {
+      "question": "Are the prices seasonally adjusted or deflated?",
+      "answer": "Neither. The values are raw nominal monthly averages exactly as the World Bank computes them from the underlying exchange and spot markets. Seasonal adjustment and inflation adjustment are analytical steps this tool deliberately leaves to you, so nothing in the export is silently transformed."
+    },
+    {
+      "question": "How current is the newest month, really?",
+      "answer": "The newest month appears with the following month's release, sometimes a few working days into it, and occasionally with a lag when a data provider reports late. If the row you expected is a dash, wait for the next release rather than assuming the commodity vanished."
+    },
+    {
+      "question": "Can I use the numbers in a commercial report?",
+      "answer": "The Pink Sheet is published under Creative Commons Attribution 4.0, so citing the World Bank as the source and this page as where you read it satisfies the license for commercial work. The CSV export keeps the month and unit next to every value so your citations stay auditable."
+    },
+    {
+      "question": "Why does the same month sometimes change between my two visits?",
+      "answer": "The source revises the previous month when late trade and exchange data arrive, and this site republishes the revision rather than freezing the first print. Treat the newest export as current and keep dated copies if your work depends on knowing what was known at the time."
+    },
+    {
+      "question": "Can I compare two commodities directly in the tool?",
+      "answer": "Pick the first commodity, read the dashboard, pick the second — the monthly table updates instantly. To combine them in one file, export twice and join on the month column; the converter is per-series because units differ across groups (metals in US$ per tonne, coffee in US$ per kilogram, natural gas in US$ per million BTU)."
+    },
+    {
+      "question": "What does 2026M11 mean?",
+      "answer": "The Bank's month notation: the year, then M and the month number, so 2026M11 is November 2026 and 1994M01 is January 1994. The dashboard shows the friendlier month name, but the CSV keeps the notation so the files sort correctly in any spreadsheet."
+    },
+    {
+      "question": "Why does gold show in US$ per troy ounce?",
+      "answer": "Precious metals keep their market units — troy ounces for gold, silver, platinum and palladium — exactly as the source publishes them. The site never rescales a series to force a common unit, because a forced conversion hides the unit the original release used and breaks the trail back to the source file."
+    },
+    {
+      "question": "Is there a fee or an account?",
+      "answer": "No. The dashboard, the converter and the CSV export run free in your browser, and no sign-in is needed. Planned paid tiers are marked as coming soon on the pricing page; until they arrive, every feature shown on this page is usable without an account."
+    },
+    {
+      "question": "How far back does the history reach?",
+      "answer": "Many agriculture and metals series reach 1960, the earliest month of the dataset. Some fertilizer, energy and beverage series start later. The dashboard shows each series's own earliest month, and the export contains exactly the months that series has — nothing is padded with zeros or estimates."
+    },
+    {
+      "question": "Does the site store what I export?",
+      "answer": "No. Selections and results stay on your device for the session; nothing you convert or download is sent to a server or kept after you close the page. The only network request the tool makes is loading the packaged dataset itself, which is the same file the Source links point to."
+    },
+    {
+      "question": "What if I disagree with a figure?",
+      "answer": "Trace the month through the Source link to the Bank's file and read the cell yourself — the worked example shows the walk step by step. If the source file and the dashboard disagree, use the contact form with the commodity, the month and both values, and the figure gets corrected on the next release read."
+    },
+    {
+      "question": "Can I automate the export?",
+      "answer": "The CSV is plain UTF-8 with a header row, so any script can consume it after download. The site itself offers no API: it is a dataset reader, and the honest automation path is downloading the Bank's own monthly file directly, which the source check section walks through."
     }
   ],
+  "closing": {
+    "heading": "Check a month now",
+    "note": "The dashboard above holds every monthly average in the current dataset release, with the per-kilogram conversion and the CSV export one click away.",
+    "action": {
+      "label": "Back to the dashboard",
+      "href": "#tool"
+    }
+  },
   "schema": {
     "@context": "https://schema.org",
     "@graph": [

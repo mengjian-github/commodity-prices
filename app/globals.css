@@ -829,6 +829,36 @@ input[type="file"] {
 .points { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
 .points li { margin: 0; }
 
+.steps { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 10px; max-inline-size: 68ch; }
+.steps li { margin: 0; padding-left: 4px; }
+.steps li::marker { font-weight: 700; color: var(--ink); }
+
+/* Worked example: editable fields, answer recomputed live */
+.worked-example {
+  background: var(--ground);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  padding: 18px clamp(16px, 2.5vw, 24px) 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-inline-size: 620px;
+}
+.worked-fields { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: flex-end; }
+.worked-fields .field { min-inline-size: 200px; flex: 1 1 200px; }
+.worked-fields input {
+  min-block-size: var(--ss-control);
+  padding-inline: var(--space-s);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--paper, #fff);
+  color: var(--ink);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+.worked-sum { margin: 0; font-size: 17px; font-variant-numeric: tabular-nums; }
+.worked-sum strong { font-size: 22px; }
+
 .plain-table { background: var(--ground); }
 .plain-table caption {
   text-align: left;

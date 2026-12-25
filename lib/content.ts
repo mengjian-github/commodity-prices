@@ -62,6 +62,13 @@ export type PageSection = {
   image?: PageImage;
   video?: PageVideo;
   table?: PageTable;
+  workedExample?: {
+    latestLabel: string;
+    priorLabel: string;
+    latest: number;
+    prior: number;
+    unit: string;
+  };
   steps?: { title: string; body: string; image?: PageImage }[];
 };
 
