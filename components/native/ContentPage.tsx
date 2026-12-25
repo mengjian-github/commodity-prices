@@ -97,13 +97,16 @@ export function ContentPage({
                 <p key={i}>{renderInline(paragraph)}</p>
               ))}
               {section.items && section.items.length > 0 && (
-                <ul className="points">
-                  {section.items.map((item) => (
-                    <li key={item.title}>
-                      <strong>{item.title}</strong> — {renderInline(item.body)}
-                    </li>
-                  ))}
-                </ul>
+                <table className="points-table">
+                  <tbody>
+                    {section.items.map((item) => (
+                      <tr key={item.title}>
+                        <th scope="row">{item.title}</th>
+                        <td>{renderInline(item.body)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
               )}
               {section.table && (
                 <div className="ss-scroll">

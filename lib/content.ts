@@ -168,12 +168,21 @@ function stripEvidenceMarkers(value: string): string {
 function sanitizeProse(value: string): string {
   const normalized = stripEvidenceMarkers(String(value ?? "")).replace(VISITOR_HEADING_PREFIX, "").replace(/\bthis shard\b/gi, "this page").trim();
   if (!normalized) return "";
-  return (normalized.match(/[\s\S]*?(?:[.!?。！？]+(?=\s|$)|$)/g) ?? [])
-    .map((sentence) => sentence.trim())
+  // Keep the author's paragraph breaks: each \n\n block is sanitized as its
+  // own prose run and the blocks are rejoined, so sections render as
+  // separate scannable paragraphs instead of one long block.
+  return normalized
+    .split(/\n{2,}/)
+    .map((block) =>
+      (block.match(/[\s\S]*?(?:[.!?。！？]+(?=\s|$)|$)/g) ?? [])
+        .map((sentence) => sentence.trim())
+        .filter(Boolean)
+        .filter((sentence) => !VISITOR_PIPELINE_SENTENCE.test(sentence))
+        .join(" ")
+        .trim(),
+    )
     .filter(Boolean)
-    .filter((sentence) => !VISITOR_PIPELINE_SENTENCE.test(sentence))
-    .join(" ")
-    .trim();
+    .join("\n\n");
 }
 
 export function sanitizePageContent(page: PageContent): PageContent {

@@ -821,7 +821,7 @@ input[type="file"] {
   padding-block: 0;
 }
 /* One spacing token between every pair of same-level sections. */
-.page > .container > section + section { margin-top: var(--ss-section-gap); }
+.page > .container > * + section { margin-top: var(--ss-section-gap); }
 .page-section h2 { margin: 0; }
 .page-section p { margin: 0; }
 .page-section p { max-inline-size: 68ch; }
@@ -908,9 +908,18 @@ main:focus-visible, main:focus { outline: none; }
 
 .page-lede {
   max-width: 62ch;
-  margin: 0 auto 40px;
+  margin: 0 auto;
   color: var(--ink-soft);
   line-height: 1.6;
+  text-wrap: balance;
 }
 
-.tool-hero h1 { text-wrap: initial; font-size: clamp(26px, 3vw, 36px); }
+.tool-hero h1 { text-wrap: balance; font-size: clamp(26px, 3vw, 36px); }
+
+.points-table { inline-size: 100%; background: var(--ground); }
+.points-table th, .points-table td { vertical-align: top; text-align: left; }
+.points-table th { white-space: nowrap; font-weight: 650; inline-size: 1%; padding-right: 24px; }
+.points-table td { max-inline-size: 68ch; }
+
+li { text-wrap: pretty; }
+.tool-lede { text-wrap: balance; }

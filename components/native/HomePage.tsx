@@ -272,15 +272,20 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           {content.sections.map((section) => (
             <section key={section.id} id={section.id} className="page-section">
               <h2>{section.title}</h2>
-              <p>{renderCopy(section.body)}</p>
+              {section.body.split("\n\n").map((para, i) => (
+                <p key={i}>{renderCopy(para)}</p>
+              ))}
               {section.items && (
-                <ul className="points">
-                  {section.items.map((item) => (
-                    <li key={item.title}>
-                      <strong>{item.title}</strong> — {renderCopy(item.body)}
-                    </li>
-                  ))}
-                </ul>
+                <table className="points-table">
+                  <tbody>
+                    {section.items.map((item) => (
+                      <tr key={item.title}>
+                        <th scope="row">{item.title}</th>
+                        <td>{renderCopy(item.body)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
               )}
               {section.table && (
                 <div className="ss-scroll">
