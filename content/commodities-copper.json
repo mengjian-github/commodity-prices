@@ -39,7 +39,7 @@
     {
       "id": "history",
       "title": "Full monthly history",
-      "body": "The table lists every copper monthly average in this site's dataset, in US$ per metric tonne as published, newest first. Each row carries a link to the source it came from; missing months are shown as gaps with the site's fixed gap label rather than filled in silently, and the newest months carry the lag label where the monthly average has not yet been published. The chart plots the same series alongside the table, drawn from the same values with no separate calculation.",
+      "body": "The table lists every copper monthly average in this site's dataset, in US$ per metric tonne as published, newest first. Each row carries a link to the source it came from; missing months are shown as gaps with the site's fixed gap label rather than filled in silently, and the newest months carry the lag label where the monthly average has not yet been published. The chart plots the same series alongside the table, drawn from the same values with no separate calculation. If your basket also needs a grain, the [wheat price history page](/commodities/wheat/) gives this same treatment — monthly averages, per-kg conversion and CSV export — to US HRW wheat.",
       "items": [
         {
           "title": "One source link per row",

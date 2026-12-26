@@ -267,6 +267,17 @@
       "navLabel": "Copper",
       "lastModified": "2026-12-24",
       "canonical": "/commodities/copper/"
+    },
+    {
+      "path": "/commodities/wheat/",
+      "contentKey": "commodities-wheat",
+      "role": "detail",
+      "title": "Wheat Price History: Pink Sheet US HRW Averages & CSV",
+      "description": "Wheat US HRW monthly average prices from the World Bank Pink Sheet, month by month, with US$ per tonne to per kilogram conversion and CSV export.",
+      "index": true,
+      "navLabel": "Wheat",
+      "lastModified": "2026-12-26",
+      "canonical": "/commodities/wheat/"
     }
   ],
   "nav": [
@@ -293,6 +304,10 @@
     {
       "label": "Copper price history",
       "href": "/commodities/copper/"
+    },
+    {
+      "label": "Wheat price history",
+      "href": "/commodities/wheat/"
     }
   ],
   "navGroups": [],

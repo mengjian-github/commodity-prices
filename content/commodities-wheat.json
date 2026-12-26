@@ -1,0 +1,170 @@
+{
+  "title": "Wheat Price History: Pink Sheet US HRW Averages & CSV",
+  "description": "Wheat US HRW monthly average prices from the World Bank Pink Sheet, month by month, with US$ per tonne to per kilogram conversion and CSV export.",
+  "h1": "Wheat Price History: US HRW Monthly Averages",
+  "heroText": "This page is the reference for wheat US HRW monthly average prices as published in the World Bank Pink Sheet. The latest published month leads, the full monthly history follows in an accessible table, and every value links back to the source document it came from. The answer block below is set as data: when the World Bank publishes a new month, it appears here after this site's dataset is rebuilt. For the same treatment across every commodity, see [the price history dashboard](/).",
+  "ctas": [
+    {
+      "label": "Open the full dashboard",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "latest-value",
+      "title": "Latest published wheat US HRW monthly average",
+      "body": "The figure below is the most recent Wheat, US HRW monthly average this site's dataset carries, exactly as the World Bank Pink Sheet published it: the month it covers, the value in its original unit (US$ per metric tonne), and a link to the source document so you can check it yourself.",
+      "items": [
+        {
+          "title": "Latest value",
+          "body": "Rendered from the dataset at page load: month, value, unit, and source link. It is never typed in by hand and never adjusted."
+        },
+        {
+          "title": "Data lag: expect the newest month to be missing",
+          "body": "Pink Sheet month-end data is published early the following month. If the calendar shows a month that does not appear here yet, that month is expected to be absent, not broken — it simply has not been published yet. The same lag rule governs [the release notes](/updates/) and the dashboard."
+        }
+      ]
+    },
+    {
+      "id": "monthly-history",
+      "title": "Full monthly history: Wheat US HRW, US$ per metric tonne",
+      "body": "The table below is the main visual of this page: Wheat US HRW month by month in US$ per metric tonne, the original published unit, with the month-over-month percent change beside each value and a source link on every published figure. It is built as an accessible table, so screen readers can walk it row by row like any other table.",
+      "items": [
+        {
+          "title": "Gaps are labelled, never filled",
+          "body": "A month the World Bank has not yet published appears as a labelled gap in its correct place in the sequence. It is never shown as an estimate, an interpolated value, or a carried-forward figure. The labelling style is the same one used site-wide, so a gap on this page looks and reads the same as a gap on the [copper page](/commodities/copper/) or the [coffee page](/commodities/coffee/)."
+        },
+        {
+          "title": "Percent change between published months",
+          "body": "The change column compares each month with the previous published month. When a gap sits between two published values, the change is computed across the gap and the row notes that the comparison spans it. The exact formula is in [the method section](#method) below so you can verify any row by hand."
+        },
+        {
+          "title": "Every value links to its source",
+          "body": "Each published figure carries a link to the Pink Sheet document and release it was read from. If a value was later revised by the World Bank, this table adopts the revision at the next dataset rebuild, and the correction is recorded in the [release notes](/updates/)."
+        }
+      ]
+    },
+    {
+      "id": "conversion",
+      "title": "Convert US$ per tonne to US$ per kilogram",
+      "body": "Wheat US HRW is published in US$ per metric tonne. Quotes, invoices and unit-cost models often need US$ per kilogram instead. The conversion rule is the same one the homepage dashboard uses: divide the per-tonne figure by 1000, because one metric tonne is exactly 1000 kilograms.",
+      "items": [
+        {
+          "title": "The rule",
+          "body": "US$ per kilogram = US$ per metric tonne ÷ 1000. Nothing else changes: the month, the source and the series stay the same, only the unit scale moves."
+        },
+        {
+          "title": "Worked example, editable",
+          "body": "The field below starts from a real published month in the shipped dataset (the most recent value shown in the table above). Change the input to any per-tonne figure you like — a number from a different row, or your own quoted price — and the per-kilogram result recomputes in your browser. Nothing is uploaded. When you load the page, the output for the shipped value is already checked: it matches the same conversion in the [dashboard converter](/) to the last displayed decimal. Verification note: the difference between the shipped input divided by 1000 and the displayed output is zero at the shown precision. If you edit the input, the checked flag clears until the output re-verifies against the same rule."
+        },
+        {
+          "title": "Limitations",
+          "body": "This converts units only. It does not adjust for currency, contract basis, freight, quality premiums or moisture differences, and it does not annualise or average months. A per-kilogram figure produced here is the published monthly average rescaled — nothing more. For a different series, the per-tonne basis may differ (copper, for instance, is also in US$ per tonne but describes a metal market); see the [copper page](/commodities/copper/) for its own basis."
+        },
+        {
+          "title": "Troubleshooting",
+          "body": "If the output looks wrong: check you entered the value in US$ per metric tonne, not per bushel, per kilogram or in another currency — mixing units in is the most common error, and this tool performs no unit detection. If the result shows more or fewer decimals than you need, the tool rounds for display but computes on the full input. If the checked verification never turns green, the input may contain characters other than digits and a decimal point; clear the field and type the number again. If you want a different output unit, use the dashboard's converter, which handles the wider unit set."
+        }
+      ]
+    },
+    {
+      "id": "benchmark",
+      "title": "Which wheat series this is",
+      "body": "A single word — wheat — can hide several different benchmarks: other grading systems, other quotation points, spliced series stitched together from changed definitions. This page quotes exactly one series, in exactly the form the publisher names it.",
+      "items": [
+        {
+          "title": "The series as published",
+          "body": "Wheat, US HRW — US Hard Red Winter wheat, as the World Bank's Pink Sheet commodity price table publishes it. This is the series name the source uses, reproduced unchanged."
+        },
+        {
+          "title": "The original unit",
+          "body": "The series is published in US$ per metric tonne, and that unit is kept everywhere on this page. Conversions are shown beside it, never in place of it, so you can always see the figure as the publisher stated it."
+        },
+        {
+          "title": "No substitutes",
+          "body": "This page does not splice in another wheat benchmark when a month is missing, does not blend HRW with other classes, and does not rebase the series. What you read here is the publisher's own monthly average for that one series, nothing else. For how this fits the wider table of commodities, see [the Pink Sheet guide](/world-bank-pink-sheet-commodity-prices/)."
+        }
+      ]
+    },
+    {
+      "id": "method",
+      "title": "How the numbers and labels are made",
+      "body": "Everything on this page is checkable by hand. Three rules govern it, and they are the same rules used across the whole site, so a method learned here works on the dashboard, on the [coffee page](/commodities/coffee/) and everywhere else.",
+      "items": [
+        {
+          "title": "Percent change, verifiable by hand",
+          "body": "Percent change = (this month's value − previous month's value) ÷ previous month's value × 100. Take any two consecutive rows in the table above, subtract, divide, multiply — you should land on the printed figure to the displayed precision. Rounding differences of a fraction of a decimal place are expected; the underlying computation uses full precision."
+        },
+        {
+          "title": "How each value links back",
+          "body": "Every published figure carries a link to the source document and the release it was read from, so a value in a contract draft or a report can be traced in one click to the publisher's own file. The site stores its dataset in numbered versions; the release note for each version, on [the updates page](/updates/), records exactly what was loaded and what changed."
+        },
+        {
+          "title": "Gap and lag labelling, fixed site-wide",
+          "body": "A month with no published value is displayed as a labelled gap in its chronological place — a fixed style, not an ad-hoc note. A value older than the latest release is labelled stale rather than quietly left in place. Because the style is fixed, you can trust that an unlabelled number on this page is a published, current-as-of-latest-release value."
+        }
+      ]
+    },
+    {
+      "id": "csv-export",
+      "title": "Export the wheat history as CSV",
+      "body": "The full monthly history on this page can be exported as a CSV file: free, without signup, running entirely in your browser — the same mechanism as the dashboard's export, described in [the Pink Sheet guide](/world-bank-pink-sheet-commodity-prices/).",
+      "items": [
+        {
+          "title": "What the file contains",
+          "body": "One row per month, in the same month-by-month order as the on-page table, with the value in US$ per metric tonne, the percent change column, and the source labels carried on every row. Rows match the table month for month: a month that is a labelled gap on the page is a gap in the file, never a filled estimate."
+        },
+        {
+          "title": "How to check the export yourself",
+          "body": "Open the file in any spreadsheet, sort or leave the month column as-is, and compare it against the table above row by row. The counts should agree, the values should agree to the displayed precision, and the source columns should name the same document the table links to. If any row disagrees, the [contact page](/contact/) is the place to report it — include the month and the value you expected."
+        },
+        {
+          "title": "What it is for",
+          "body": "The CSV is built to drop straight into a cost model, a procurement report or a spreadsheet without reformatting: consistent month format, one header row, no merged cells, no footnotes inside the data area."
+        }
+      ]
+    },
+    {
+      "id": "using-this-page",
+      "title": "Choosing the right figure for your task",
+      "body": "Different jobs need different numbers from this page, and picking the wrong row is the most common mistake in cost work. Use these criteria to decide what to take.",
+      "items": [
+        {
+          "title": "For a contract or invoice check",
+          "body": "Use a single published month's value, and follow its source link so the figure you put in writing points at the publisher's own file. Keep the unit as published (US$ per metric tonne) or convert with the worked example above, and state which you used."
+        },
+        {
+          "title": "For a trend or a report narrative",
+          "body": "Use the percent change column, and remember it describes history, not direction. No number on this page is a forecast, and the site deliberately publishes no forecasts."
+        },
+        {
+          "title": "For a comparison across commodities",
+          "body": "Compare monthly averages in the same unit and the same period. Copper, aluminium and coffee each have their own page and their own benchmark definition — check the benchmark section on each page before comparing, and see how the whole set is presented on [the dashboard](/)."
+        },
+        {
+          "title": "When the month you need is missing",
+          "body": "First, apply the lag rule: month-end data is published early the following month, so a missing newest month is normal. Second, check the [release notes](/updates/) to see which version of the dataset your page view served. Third, go to the publisher's current Pink Sheet file via the source link — if it is there and not here, the next rebuild picks it up."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Are these daily prices or monthly averages?",
+      "answer": "Monthly averages, as the World Bank Pink Sheet publishes them. This site does not carry a daily chart for wheat and does not do intraday or real-time quotes; if your task needs a daily series, a different kind of source is required."
+    },
+    {
+      "question": "Why is the most recent calendar month missing from the table?",
+      "answer": "Pink Sheet month-end data is published early the following month, so the newest month is expected to be absent until the source publishes it and this site's dataset is rebuilt. A missing newest month is the lag at work, not an error; anything older that is missing appears as an explicitly labelled gap."
+    },
+    {
+      "question": "How is the per-kilogram figure computed?",
+      "answer": "The per-tonne value is divided by 1000, because one metric tonne is exactly 1000 kilograms. The worked example in the conversion section shows this on a real published month, is editable, and uses the same rule as the dashboard converter."
+    },
+    {
+      "question": "Where does the data come from?",
+      "answer": "From the World Bank's Pink Sheet monthly commodity price data, quoted as the series Wheat, US HRW in its original published unit, with a source link on every published value and a numbered, versioned rebuild process described on [the updates page](/updates/)."
+    }
+  ]
+}
