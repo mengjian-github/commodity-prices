@@ -113,6 +113,58 @@ for (const p of contract.plans) {
 }
 assert.equal(baseEnv.DB.rows.orders.length, 2, "rejected checkouts must not create orders");
 
+// 6. Another-device entitlement (fixtures only): the plan is granted to the
+//    paid email, so a fresh sign-in on a second device — a different session
+//    token, same verified Google email — sees the same entitlement, while a
+//    session bound to another email sees free. No return URL is consulted;
+//    the match happens server-side by session email.
+{
+  const { handleApi } = await import("../backend/api.mjs");
+  const sha256 = (v) => crypto.subtle.digest("SHA-256", new TextEncoder().encode(v)).then((d) => [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, "0")).join(""));
+  const sessions = [
+    { token: "tok-device-a", user_sub: "sub-a", user_email: "buyer@example.com", expires_at: "2099-01-01T00:00:00Z" },
+    { token: "tok-device-b", user_sub: "sub-b", user_email: "buyer@example.com", expires_at: "2099-01-01T00:00:00Z" },
+    { token: "tok-other", user_sub: "sub-c", user_email: "other@example.com", expires_at: "2099-01-01T00:00:00Z" },
+  ];
+  const plans = [{ buyer_email: "buyer@example.com", plan: "pro", status: "active" }];
+  const db = {
+    prepare(sql) {
+      return {
+        bind(...args) {
+          return {
+            async first() {
+              if (sql.includes("FROM shipsite_sessions")) {
+                return sessions.find((s) => s.token_hash === args[0]) ?? null;
+              }
+              if (sql.includes("FROM shipsite_auth_identities")) return null;
+              if (sql.includes("FROM plans")) {
+                return plans.find((p) => p.buyer_email.toLowerCase() === String(args[0]).toLowerCase() && p.status === "active") ?? null;
+              }
+              return null;
+            },
+          };
+        },
+      };
+    },
+  };
+  for (const s of sessions) s.token_hash = await sha256(s.token);
+  const me = async (token) => {
+    const res = await handleApi(
+      new Request("https://preview.example/api/auth/me", { headers: { cookie: `shipsite_session=${token}` } }),
+      { DB: db },
+      undefined
+    );
+    assert.equal(res.status, 200);
+    return res.json();
+  };
+  const deviceA = await me("tok-device-a");
+  assert.equal(deviceA.plan, "pro", "device A (buyer's email) sees pro");
+  const deviceB = await me("tok-device-b");
+  assert.equal(deviceB.plan, "pro", "same entitlement returns on another device");
+  const other = await me("tok-other");
+  assert.equal(other.plan, "free", "a different verified email never inherits the entitlement");
+}
+
 // 5. fulfillStripeEvent takes an already-verified event and answers only
 //    after its work; an invalid event throws before any DB write.
 await assert.rejects(() => fulfillStripeEvent(null, baseEnv), /invalid_stripe_event/);
