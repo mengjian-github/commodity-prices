@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { Brand, Footer, Header } from "@/components/Layout";
+import { AccountArea } from "@/components/AccountArea";
 import type { SiteConfig } from "@/lib/site-config";
 
 type FooterGroup = { title?: string; links: { label: string; href: string }[] };
@@ -39,6 +40,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
         />
       }
       links={links}
+      actions={<AccountArea />}
     />
   );
 }

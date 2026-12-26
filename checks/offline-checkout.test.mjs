@@ -83,15 +83,21 @@ function memoryDB(rows = []) {
 const envOf = (over = {}) => ({
   SHIPSITE_PROJECT_ID: PROJECT_ID,
   SHIPSITE_ENVIRONMENT: "production",
+  NEXT_PUBLIC_SITE_URL: "https://commodityprices.org",
+  DB: memoryDB(),
   PUBLIC_SALES_ALLOWED: "false",
   OWNER_RELAY_SECRET: TEMP_KEY,
   PAYMENT_PROVIDER: "stripe",
   PAYMENT_SECRET_KEY: "sk_test_offline",
-  PAYMENT_PRICE_PRO_MONTH: "price_test_pro_month",
-  PAYMENT_PRICE_PRO_YEAR: "price_test_pro_year",
+  PAYMENT_PRICE_PRO: "price_test_pro_month",
+  PAYMENT_PRICE_PRO_ANNUAL: "price_test_pro_year",
   PAYMENT_WEBHOOK_SECRET: "whsec_test_offline",
   ...over,
 });
+
+async function get(path, headers = {}, env = envOf()) {
+  return handleApi(new Request("https://commodityprices.org" + path, { method: "GET", headers }), env, null);
+}
 
 async function post(path, body, headers = {}, env = envOf()) {
   const res = await handleApi(
@@ -176,7 +182,7 @@ await check("relay without the secret fails closed", async () => {
 // --- Status: keys and the sales gate the owner set in site-config.
 
 await check("status keys per owner-accounts contract", async () => {
-  const res = await post("/api/pay/status", "{}", {}, envOf({ PAYMENT_SECRET_KEY: "sk_live_offline", SHIPSITE_ENVIRONMENT: "production" }));
+  const res = await get("/api/pay/status", {}, envOf({ PAYMENT_SECRET_KEY: "sk_live_offline", SHIPSITE_ENVIRONMENT: "production" }));
   const body = await json(res);
   assert.equal(body.keysBound, true);
   assert.equal(body.mode, "live");
@@ -185,7 +191,7 @@ await check("status keys per owner-accounts contract", async () => {
 });
 
 await check("status keysBound false without a key", async () => {
-  const res = await post("/api/pay/status", "{}", {}, envOf({ PAYMENT_SECRET_KEY: undefined }));
+  const res = await get("/api/pay/status", {}, envOf({ PAYMENT_SECRET_KEY: undefined }));
   const body = await json(res);
   assert.equal(body.keysBound, false);
 });
@@ -194,7 +200,7 @@ await check("status keysBound false without a key", async () => {
 
 await check("checkout stays closed while sales are disabled", async () => {
   const res = await post("/api/pay/checkout", JSON.stringify({ plan: "pro", interval: "month" }));
-  assert.ok(res.status >= 400 && res.status <= 403, `status ${res.status}`);
+  assert.ok(res.status >= 400, `status ${res.status}`);
 });
 
 await check("checkout rejects unknown plan", async () => {

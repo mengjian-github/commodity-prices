@@ -833,7 +833,7 @@
     },
     {
       "question": "Is there a fee or an account?",
-      "answer": "No. The dashboard, the converter and the CSV export run free in your browser, and no sign-in is needed. Planned paid tiers are marked as coming soon on the pricing page; until they arrive, every feature shown on this page is usable without an account."
+      "answer": "No. The dashboard, the converter and the CSV export run free in your browser, and no sign-in is needed for them. Pro's batch export, saved views and update emails do need an account, and they are on sale now — see the plans on the pricing page; every feature shown on this page stays usable without an account."
     },
     {
       "question": "How far back does the history reach?",

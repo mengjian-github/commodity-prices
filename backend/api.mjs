@@ -320,7 +320,10 @@ export async function handleApi(request, env, ctx) {
   if (path === "/api/pay/status" && request.method === "GET") {
     return handleStatus(request, env);
   }
-  if (path === "/api/pay/checkout" && request.method === "POST") {
+  if (path === "/api/pay/checkout" && (request.method === "POST" || request.method === "GET")) {
+    // GET serves the page's checkout anchor (<a href="/api/pay/checkout?plan=…">):
+    // a plain navigation with Accept: text/html is answered with the hosted
+    // checkout's 302, not a POST body.
     return handleCheckout(request, env);
   }
   if (path === "/api/pay/relay" && request.method === "POST") {
