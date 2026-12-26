@@ -593,29 +593,47 @@ function shipsiteOrderMetadata(env, order, plan) {
 }
 
 export async function handleCheckout(request, env) {
-  if (!env.DB) return json({ error: "database_unavailable" }, 503);
+  // A visitor who opens this address by clicking (browser navigation) must
+  // never land on raw JSON: navigations get a redirect to the hosted
+  // checkout, or back to the pricing page with a plain-words message; the
+  // page's own fetch calls keep the JSON answers.
+  const isNavigation =
+    request.headers.get("sec-fetch-mode") === "navigate" ||
+    (request.headers.get("accept") || "").includes("text/html");
+  const siteOriginRaw = (env.NEXT_PUBLIC_SITE_URL || "").replace(/\/+$/, "") || originFrom(request);
+  const navigationAnswer = (status, message) =>
+    isNavigation
+      ? new Response(null, {
+          status: 303,
+          headers: {
+            location: `${siteOriginRaw}/pricing/?checkout=unavailable${message ? `&message=${encodeURIComponent(message)}` : ""}`,
+            "cache-control": "no-store",
+          },
+        })
+      : null;
+  if (!env.DB) return navigationAnswer(503, "Checkout is not available right now.") || json({ error: "database_unavailable" }, 503);
   const secret = stripeSecret(env);
-  if (!secret) return json({ error: "payment_not_configured" }, 503);
+  if (!secret) return navigationAnswer(503, "Checkout is not available right now.") || json({ error: "payment_not_configured" }, 503);
   // The site's environment decides the mode, never which key happens to be
   // bound: production charges with a live key, the preview with the test
   // key. A live key on the preview (or a test key on production) is a
   // misconfiguration, refused.
   const modeFromKey = secret.startsWith("sk_live_") || secret.startsWith("rk_live_") ? "live" : "test";
   const siteMode = env.SHIPSITE_ENVIRONMENT === "production" ? "live" : "test";
-  if (modeFromKey !== siteMode) return json({ error: "payment_not_configured" }, 503);
+  if (modeFromKey !== siteMode) return navigationAnswer(503, "Checkout is not available right now.") || json({ error: "payment_not_configured" }, 503);
   const body = await request.json().catch(() => ({}));
   const plan = body.plan || new URL(request.url).searchParams.get("plan");
   const tier = TIERS[plan];
-  if (!tier) return json({ error: "invalid_plan" }, 400);
+  if (!tier) return navigationAnswer(400, "That plan is not available.") || json({ error: "invalid_plan" }, 400);
   const priceId = plan === "pro-annual"
     ? env.PAYMENT_PRICE_PRO_ANNUAL
     : env.PAYMENT_PRICE_PRO;
-  if (!priceId) return json({ error: "price_not_configured" }, 503);
+  if (!priceId) return navigationAnswer(503, "Checkout is not available right now.") || json({ error: "price_not_configured" }, 503);
 
   // Return to the site's own verified origin (NEXT_PUBLIC_SITE_URL), never a
   // bare request host a preview placeholder could spoof; the request origin
   // is the fallback when the var is absent.
-  const siteOrigin = (env.NEXT_PUBLIC_SITE_URL || "").replace(/\/+$/, "") || originFrom(request);
+  const siteOrigin = siteOriginRaw;
   const orderId = "ord_" + crypto.randomUUID().replace(/-/g, "").slice(0, 24);
   const metadata = {
     shipsite_project_id: env.SHIPSITE_PROJECT_ID || "",
@@ -651,5 +669,13 @@ export async function handleCheckout(request, env) {
     "VALUES (?1, 'checkout_started', ?2, ?3, ?4) ON CONFLICT DO NOTHING"
   ).bind(session.id, orderId, JSON.stringify({ plan, amount_usd: tier.amount_usd, currency: tier.currency, shipsite_project_id: env.SHIPSITE_PROJECT_ID || "" }), nowISO()).run();
 
+  // A browser navigation that got this far has a hosted checkout to go to:
+  // send it there, never the JSON body (the page's fetch keeps the JSON).
+  if (isNavigation && session.url) {
+    return new Response(null, {
+      status: 303,
+      headers: { location: session.url, "cache-control": "no-store" },
+    });
+  }
   return json({ url: session.url, session_id: session.id });
 }

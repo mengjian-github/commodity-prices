@@ -59,7 +59,7 @@
   "faq": [
     {
       "question": "How do I cancel Pro?",
-      "answer": "Cancel from your account at any time. Cancellation stops the next charge and keeps Pro active until the end of the period you have already paid for. Your saved views stay available to the end of that period."
+      "answer": "Sign in and choose Manage plan in the account menu at the top right: it opens Stripe's billing portal, where you cancel at any time. Cancellation stops the next charge and keeps Pro active until the end of the period you have already paid for. Your saved views stay available to the end of that period."
     },
     {
       "question": "Can I get a refund?",

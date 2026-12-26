@@ -209,6 +209,15 @@ export default {
     const relayResponse = await handleShipsiteRelay(request, env, { projectId: env.SHIPSITE_PROJECT_ID, fulfill: (event, e) => fulfillStripeEvent(event, e) });
     if (relayResponse) return relayResponse;
 
+    // The sign-in config must answer sensibly even where the sign-in bridge
+    // is not bound: the page's account area reads sign_in_ready from it to
+    // decide whether its sign-in control links anywhere. A 404 here left the
+    // control guessing; answer not-ready instead.
+    const authPath = new URL(request.url).pathname;
+    if (authPath === "/api/auth/config" && request.method === "GET") {
+      return new Response(JSON.stringify({ sign_in_ready: false }), { status: 200, headers: { "content-type": "application/json", "cache-control": "no-store" } });
+    }
+
     const apiResponse = await handleApi(request, env, ctx);
     if (apiResponse) return apiResponse;
 

@@ -199,10 +199,19 @@ export async function handleApi(request, env, ctx) {
   }
 
   if (path === "/api/pay/portal" && request.method === "GET") {
+    // A visitor who clicks the manage/cancel link must land on a page, never
+    // on raw JSON; navigations go back to the pricing page with plain words.
+    const isNavigation =
+      request.headers.get("sec-fetch-mode") === "navigate" ||
+      (request.headers.get("accept") || "").includes("text/html");
+    const navAnswer = (message) =>
+      isNavigation
+        ? Response.redirect(`${url.origin}/pricing/?portal=${message}`, 303)
+        : null;
     const secret = stripeSecret(env);
-    if (!secret) return json({ error: "stripe_not_connected" }, 503);
+    if (!secret) return navAnswer("unavailable") || json({ error: "stripe_not_connected" }, 503);
     const session = await getSession(request, env);
-    if (!session) return json({ error: "sign_in_required" }, 401);
+    if (!session) return navAnswer("sign-in-first") || json({ error: "sign_in_required" }, 401);
     const res = await fetch("https://api.stripe.com/v1/billing_portal/sessions", {
       method: "POST",
       headers: { authorization: `Bearer ${secret}`, "content-type": "application/x-www-form-urlencoded" },

@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import type { NativeRouteProps } from "./registry";
 import ContentPage from "./ContentPage";
 import { Plans, PlanCard } from "@/components/Layout";
@@ -23,9 +24,28 @@ export const ContactPage = page(contactContent as unknown as NativeRouteProps["c
 export const PricingPage = page(pricingContent as unknown as NativeRouteProps["content"]);
 
 /** The pricing page renders like every inner page, but its plans section gains the site's real plan cards with each tier's checkout link. */
+function PortalNotice() {
+  const [message, setMessage] = useState("");
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("portal") === "sign-in-first") {
+      setMessage("To manage or cancel your plan, sign in first — the account menu at the top right then carries a Manage plan item that opens the billing portal.");
+    } else if (params.get("portal") === "unavailable") {
+      setMessage("The billing portal is not available right now. Please try again later or write to us through the contact page.");
+    } else if (params.get("checkout") === "success") {
+      setMessage("Thank you — your payment went through. Pro is now active on your account, and you can manage or cancel it any time from the account menu at the top right.");
+    } else if (params.get("checkout") === "cancelled") {
+      setMessage("Checkout was cancelled — you were not charged. The Free plan stays available, and you can start Pro whenever you like.");
+    }
+  }, []);
+  if (!message) return null;
+  return <p style={{ marginTop: "var(--space-4, 16px)", maxWidth: "80ch" }}>{message}</p>;
+}
+
 export function PricingWithPlans(props: NativeRouteProps) {
   return (
     <ContentPage {...props} content={pricingContent as unknown as NativeRouteProps["content"]} extraBySection={{ plans: (
+      <div>
       <Plans periods={{ month: "Monthly", year: "Yearly" }} defaultPeriod="month">
         <PlanCard
           name="Free"
@@ -72,6 +92,13 @@ export function PricingWithPlans(props: NativeRouteProps) {
           action={<a href="/api/pay/checkout?plan=pro-annual" data-shipsite-checkout data-product="pro-annual">Get Pro — $50/year</a>}
         />
       </Plans>
+      <PortalNotice />
+      <p style={{ marginTop: "var(--space-4, 16px)", maxWidth: "80ch" }}>
+        Already Pro?{" "}
+        <a href="/api/pay/portal" data-shipsite-billing-portal>Manage or cancel your plan</a>{" "}
+        — it opens Stripe's billing portal, where the subscription can be cancelled at any time.
+      </p>
+      </div>
     ) }} />
   );
 }
