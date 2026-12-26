@@ -13,25 +13,6 @@
   ],
   "sections": [
     {
-      "id": "plans",
-      "title": "Plans",
-      "body": "Two ways to use the site: free, or Pro. Pro is one plan with a monthly and a yearly way to pay for it.",
-      "items": [
-        {
-          "title": "Free — $0",
-          "body": "The full monthly historical dashboard: charts, benchmark definitions, the USD per tonne to kilogram converter and CSV export. Anonymous use, no account, no payment details."
-        },
-        {
-          "title": "Pro — $5/month",
-          "body": "Everything in Free, plus batch export of up to 4 commodities per export, 25 saved views, an update email series of up to 10 messages, and support replies within 2 days."
-        },
-        {
-          "title": "Pro — yearly",
-          "body": "The same plan billed once a year: $4.17/month equivalent, $50 billed yearly, saving about 17% against paying monthly. Same features, same limits."
-        }
-      ]
-    },
-    {
       "id": "pro-in-practice",
       "title": "What Pro adds, in a reproducible example",
       "body": "",

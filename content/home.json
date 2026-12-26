@@ -856,7 +856,7 @@
     "heading": "Check a month now",
     "note": "The dashboard above holds every monthly average in the current dataset release, with the per-kilogram conversion and the CSV export one click away.",
     "action": {
-      "label": "Check a month in the dashboard",
+      "label": "Check a month's price in the dashboard",
       "href": "#tool"
     }
   },

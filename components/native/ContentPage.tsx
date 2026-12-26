@@ -70,7 +70,8 @@ export function ContentPage({
   showForm,
   extra,
   extraBySection,
-}: NativeRouteProps & { showForm?: boolean; extra?: ReactNode; extraBySection?: Record<string, ReactNode> }) {
+  heroExtra,
+}: NativeRouteProps & { showForm?: boolean; extra?: ReactNode; extraBySection?: Record<string, ReactNode>; heroExtra?: ReactNode }) {
   return (
     <>
       <a className="ss-skip-link" href="#main">Skip to main content</a>
@@ -80,6 +81,7 @@ export function ContentPage({
           <section className="page-hero">
             <h1>{content.h1}</h1>
             <p className="tool-lede">{renderCopy(content.heroText)}</p>
+            {heroExtra}
           </section>
           {content.show_last_updated && content.lastUpdated && (
             <p className="page-updated">

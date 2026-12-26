@@ -113,6 +113,17 @@
   .ss-band { background: var(--surface-alt, var(--surface, transparent)); }
   .ss-scroll { max-inline-size: 100%; overflow-x: auto; overscroll-behavior-x: contain; }
   .ss-scroll > table { min-inline-size: 100%; }
+  /* A centred reading column can take its width from a wide table even
+     when the table has its own scroller. Fit the whole chain to its tracks.
+     Stretch includes the margins of a figure. Zero specificity preserves
+     the frame's gutters and explicit column sizes. */
+  @media (max-width: 47.99rem) {
+    :where(main :is(div, section, article, figure):has(.ss-scroll > table)) {
+      min-inline-size: 0;
+      inline-size: -webkit-fill-available;
+      inline-size: stretch;
+    }
+  }
   /* A result can introduce a wide table and several export actions after
      input. Let the scroll box shrink through its nested grid parents and
      let flex rows of actions wrap inside the tool, even on a laptop. */
@@ -132,6 +143,30 @@
   :where(.ss-section, .ss-tool) :where(h3) { font-size: var(--step-1); }
   :where(.ss-lead, .ss-hero-lead) { font-size: var(--step-1); line-height: 1.45; }
   :where(.ss-small) { font-size: var(--step--1); }
+
+  /* Plain article introductions also need a title after the reset has
+     given headings body type. Leave the tool, navigation, and a site's
+     own classes in charge of their compositions. */
+  :where(main > header, main > article.ss-article, main > .page-head, main > .ss-container > header) > :where(h1:first-child:not([class])) {
+    font-size: var(--step-4); font-weight: 700; line-height: 1.13;
+    text-wrap: balance; overflow-wrap: anywhere;
+  }
+  :where(main > .prose-hero, main > .ss-container > .ss-page-head):where(:first-child:has(> h1:first-child + p)) {
+    padding-block-start: var(--space-l);
+  }
+  :where(main > .prose-hero, main > .page-head, main > .ss-container > .ss-page-head) > :where(h1:first-child + :is(.prose-lede, .ss-lede, .page-lede)) {
+    margin-block-start: var(--space-s); max-inline-size: 68ch; line-height: 1.55; text-wrap: pretty;
+  }
+  /* A full-width article leaves its heading outside the section grid.
+     A page already in a container has the opposite problem, two gutters. */
+  :where(main > article.ss-article:has(> .ss-section.ss-lines) > h1:first-child) {
+    inline-size: min(var(--ss-feature), 100% - 2 * var(--ss-gutter));
+    margin-inline: auto; margin-block-start: var(--space-l);
+  }
+  :where(main > .ss-container:has(> .ss-page-head) > [data-section]) > .ss-section.ss-lines:not(.ss-band) {
+    grid-template-columns: [full-start feature-start content-start] min(100%, var(--ss-measure))
+      [content-end] minmax(0, 1fr) [feature-end full-end];
+  }
 
   /* ── Section: its heading on top, its parts below, one spacing scale ───── */
   .ss-section { padding-block: var(--ss-section); }
@@ -633,6 +668,12 @@ header:where(.ss-header) a:where(:not(.ss-primary, .ss-secondary, .ss-header-dro
     gap: 4px; font-size: clamp(.875rem, 4.5cqi, 1rem); line-height: 1.2; white-space: normal; overflow-wrap: anywhere;
   }
 }
+
+/* A recipe's unlayered .steps li can squeeze an inline link into an empty
+   grid track. Restore text flow only in the numbered step's prose list. */
+:where(ol.steps > li:has(> .step-num)) ul.step-points > li:where(:not(
+  [class], [role], [hidden], :has(> .step-num, > :not(a, b, strong, em, i, code, small, span, br))
+)) { display: list-item; }
 
 /* Keep the plain explanations below a tool on one reading edge. Outside the
    layer so a site's generic heading/paragraph caps don't split the column.
