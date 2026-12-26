@@ -80,3 +80,8 @@ database_id = "e239f433-a507-40ee-90df-e05dafd29da1"
 NEXT_PUBLIC_SITE_URL = "https://commodityprices.org"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_8dfdf1f5-ca4"
+# Live sales are on: the owner approved go-live and the live catalog below.
+PUBLIC_SALES_ALLOWED = "true"
+# Live-mode catalog (production charges with live prices only).
+PAYMENT_PRICE_PRO = "price_1Uq8YSGILeKe9Uofw71kA1Yh"
+PAYMENT_PRICE_PRO_ANNUAL = "price_1Uq8YTGILeKe9Uofh5GkC1Xq"
