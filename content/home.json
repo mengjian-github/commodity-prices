@@ -681,7 +681,7 @@
     },
     {
       "question": "Who publishes the data this site uses?",
-      "answer": "The World Bank, through its Commodity Markets (\"Pink Sheet\") monthly release. Every price on the site is a monthly average read from that publication, and every row’s source link opens the exact file the value came from, so you never have to take the site’s word for a number."
+      "answer": "The World Bank. Its Pink Sheet release covers about 70 commodity series across energy, agriculture, fertilizers and metals; this site draws the monthly averages for its dashboards from that one publication."
     },
     {
       "question": "How often is the data updated?",
