@@ -751,10 +751,20 @@ input[type="file"] {
   inline-size: min(1200px, 100%);
   margin-inline: auto;
 }
-.container.narrow {
-  inline-size: min(1200px, 100%);
+/* Narrow inner pages: one reading column, centred as a whole on desktop,
+   every block sharing its left edge. The phone keeps the container's own
+   margins (the column is full width there, so auto margins do nothing). */
+.container.narrow > * {
+  max-inline-size: 46rem;
+  margin-inline: auto;
 }
-.container.narrow > * { max-inline-size: 620px; }
+/* Inner-page headline: same weight, a measure that wraps to few lines. */
+.container.narrow h1 {
+  font-size: clamp(1.95rem, 3.4vw, 3rem);
+  text-wrap: balance;
+}
+/* The contact form sits one clear step below the last section. */
+.page > .container > form.contact-form { margin-top: 32px; }
 
 /* Home: headline, then the tool as one bounded panel */
 .tool-hero {
@@ -920,6 +930,32 @@ main:focus-visible, main:focus { outline: none; }
 .points-table th, .points-table td { vertical-align: top; text-align: left; }
 .points-table th { white-space: nowrap; font-weight: 650; inline-size: 1%; padding-right: 24px; }
 .points-table td { max-inline-size: 68ch; }
+
+/* Name-and-explanation tables (a th label, a td paragraph) read better
+   stacked on a phone than squeezed into two narrow columns. Only this
+   table stacks: real data tables keep their columns and scroll. */
+@media (max-width: 560px) {
+  .points-table, .points-table tbody { display: block; }
+  .points-table tr {
+    display: block;
+    padding-block: 10px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .points-table tr:last-child { border-bottom: none; }
+  .points-table th {
+    display: block;
+    inline-size: auto;
+    white-space: normal;
+    padding: 0;
+    text-align: left;
+  }
+  .points-table td {
+    display: block;
+    max-inline-size: none;
+    padding: 6px 0 0;
+    text-align: left;
+  }
+}
 
 li { text-wrap: pretty; }
 .tool-lede { text-wrap: balance; }
