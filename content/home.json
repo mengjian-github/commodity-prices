@@ -665,7 +665,7 @@
     },
     {
       "question": "Where do the numbers come from?",
-      "answer": "The World Bank's Pink Sheet, its monthly commodity price report at the Commodity Markets page. Each value in the dashboard links to the release it came from, and the data is published under Creative Commons Attribution 4.0."
+      "answer": "The workbook on the Bank's Commodity Markets page: one .xlsx file (CMO-Historical-Data-Monthly) whose \"Monthly Prices\" sheet holds every series side by side. The site reads that sheet and keeps each value's unit exactly as printed there. The data is published under Creative Commons Attribution 4.0."
     },
     {
       "question": "Why is the latest month missing?",
