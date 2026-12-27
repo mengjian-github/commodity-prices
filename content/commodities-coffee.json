@@ -26,6 +26,25 @@
    ]
   },
   {
+   "id": "price-per-pound",
+   "title": "Coffee price per pound",
+   "body": "The Pink Sheet publishes this series in US$ per kilogram, but most US retail quotes, roaster price lists and futures commentary talk about the **coffee price per pound**. The conversion is exact and fixed: 1 kilogram = 2.20462 pounds, so **US$ per kg ÷ 2.20462 = US$ per pound**. Converted the other way, US$ per lb × 2.20462 = US$ per kg.\n\n**Current price per pound:** the latest month in the table above, November 2026, sits at 7.05 US$/kg, which is **US$3.20 per pound** (7.05 ÷ 2.20462 = 3.198). A year earlier, November 2025's average of 9.05 US$/kg was **US$4.10 per pound**, so the same month-over-month move of −22.1% reads on a per-pound basis as a fall from 4.10 to 3.20 US$/lb.\n\n**Historical average per pound:** across the monthly history held in the dataset (the rows in the table above), the arabica benchmark has averaged 6.31 US$/kg, which is **US$2.86 per pound**. The monthly per-pound values range from about US$1.84 to US$4.10 over that span, so the current US$3.20 per pound sits in the upper half of the recent history but below the 2025 peak.\n\n**Per-pound retail quotes vs per-kg exchange quotes:** the figures converted here are wholesale green-bean prices quoted per kg at the exchange/export level. A per-pound retail price is a different product measured in a different unit: roasted rather than green (roasting loses roughly 15–20% of weight), packaged, duty-paid and carrying retail margin on top. A supermarket price per pound of roasted coffee is therefore always much higher than the benchmark converted above, and the two are never directly comparable. Use the per-pound figures on this page when you need the benchmark series itself in pounds; compare a retail per-pound quote only against another retail quote.\n\nThe [converter](#compare-and-convert) below keeps every underlying value in the published US$/kg unit; divide its answer by 2.20462 whenever you need it per pound.",
+   "items": [
+    {
+     "title": "The conversion, exactly",
+     "body": "Divide by 2.20462 to go from US$/kg to US$/lb, multiply by 2.20462 to go back. Check by hand: 2.20462 US$/kg × 1 kg = 2.20462 US$ per 2.20462 lb = 1.00 US$ per pound."
+    },
+    {
+     "title": "Latest coffee price per pound",
+     "body": "November 2026: 7.05 US$/kg = US$3.20 per pound. The CSV download keeps values in the published US$ per kilogram unit; apply the same division in your spreadsheet for a per-pound column."
+    },
+    {
+     "title": "Why the two quoting conventions differ",
+     "body": "Exchange and export contracts for green coffee quote per kilogram (or per tonne) because the trade settled that way; US consumers and roasters quote roasted coffee per pound because that is what the shelf sells. Unit difference alone accounts for the kg/lb factor; the grade and processing difference accounts for the much larger retail gap."
+    }
+   ]
+  },
+  {
    "id": "worked-example",
    "title": "Worked example: Nov 2026 vs Nov 2025",
    "body": "Both prices below come straight from the monthly green coffee price history table above: **November 2025 at 9.05 US$/kg** and **November 2026 at 7.05 US$/kg**. Edit either coffee price per kg and the difference, the percent change and the tonne value recalculate where you are, in your browser.\n\nFormula: change = (later − earlier) ÷ earlier × 100. With the published values that is (7.05 − 9.05) ÷ 9.05 = **−22.10%**, a difference of **−2.00 US$/kg**, and one metric tonne at November 2026's average is **US$7,050**. To run the same arithmetic on any other pair of months, use the [period comparison tool](#compare-and-convert).",
