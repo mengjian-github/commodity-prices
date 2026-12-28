@@ -290,7 +290,7 @@ export async function handleApi(request, env, ctx) {
       const siteVersion = typeof props.site_version_id === "string" && /^ver_[a-zA-Z0-9_.-]{1,124}$/.test(props.site_version_id)
         ? props.site_version_id.slice(0, 128) : null;
       const kept = { ...props };
-      delete kept.probe; delete kept.entrance; delete kept.site_version_id;
+      if (siteVersion && !kept.site_version_id) kept.site_version_id = siteVersion;
       stored.push({
         // "evt_" is the id space of rows the Worker keeps from a page's POST;
         // "evs_" is the Worker's own purchase-family space (owner-accounts.md).

@@ -74,7 +74,10 @@ async function main() {
     ok(Number(row.entrance) === 1, "entrance retained", String(row.entrance));
     ok(row.page_path === "/", "page_path retained", String(row.page_path));
     ok(row.sid === "a1b2c3d4e5f60718", "sid kept exactly as the page sent it", String(row.sid));
-    ok(!String(row.props_json).includes("site_version_id"), "site_version_id not duplicated in props", String(row.props_json));
+    const storedProps = JSON.parse(String(row.props_json || "{}"));
+    ok(storedProps.site_version_id === "ver_testisolated00000000", "site_version_id preserved in props_json", String(row.props_json));
+    ok(storedProps.entrance === 1, "entrance preserved in props_json", String(row.props_json));
+    ok("probe" in storedProps, "probe preserved in props_json", String(row.props_json));
   }
 
   console.log("2. server-only names are rejected and persist nothing");
