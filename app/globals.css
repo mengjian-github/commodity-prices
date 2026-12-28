@@ -779,7 +779,7 @@ input[type="file"] {
 }
 .tool-lede {
   margin: 6px 0 0;
-  max-width: 62ch;
+  max-width: 68ch;
   font-size: 17px;
   color: var(--ink-soft);
 }
@@ -837,7 +837,7 @@ input[type="file"] {
 }
 /* One spacing token between every pair of same-level sections. */
 .page > .container > * + section { margin-top: var(--ss-section-gap); }
-.page-section h2 { margin: 0; }
+.page-section h2 { margin: 0; max-inline-size: 48ch; }
 .page-section p { margin: 0; }
 .page-section p { max-inline-size: 68ch; }
 
@@ -921,8 +921,33 @@ input[type="file"] {
 .ss-skip-link:focus-visible { transform: none; outline: 2px solid var(--primary-dark); outline-offset: 2px; }
 main:focus-visible, main:focus { outline: none; }
 
+/* Reading text beside nothing still gets one comfortable measure, also
+   inside the narrow inner-page container (46rem ≈ 92ch would run long). */
+.container.narrow p,
+.container.narrow dd,
+.container.narrow li { max-inline-size: 68ch; }
+
+/* Two-column section: prose and steps on one side, the section's widget
+   or checklist on the other, so no half of the screen is empty. */
+.section-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(260px, 26vw, 340px);
+  gap: 24px 40px;
+  align-items: start;
+}
+.section-main { min-inline-size: 0; }
+.section-main > * + * { margin-top: 10px; }
+.section-main p { max-inline-size: 68ch; }
+.section-aside { min-inline-size: 0; }
+.section-aside .points-table th { white-space: normal; }
+.step-group + .step-group { margin-top: 16px; }
+.step-group h3 { margin: 0 0 8px; font-size: 1.05rem; }
+@media (max-width: 900px) {
+  .section-split { grid-template-columns: 1fr; }
+}
+
 .page-lede {
-  max-width: 62ch;
+  max-width: 68ch;
   margin: 0 0 1rem;
   color: var(--ink-soft);
   line-height: 1.6;

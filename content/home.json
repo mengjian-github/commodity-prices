@@ -382,60 +382,6 @@
       "id": "source-check",
       "title": "Source check: steps to trace one month back to the CMO monthly file",
       "body": "Every value in the dashboard links to the World Bank file it was read from, but you can also verify a month yourself, from scratch, in the Bank's own publication. The walk below takes about two minutes and needs nothing but a browser; it uses the copper November 2026 figure from the worked example as its specimen.",
-      "steps": [
-        {
-          "title": "Fix the month and the series",
-          "body": "Write down what you are checking: copper, monthly average, November 2026 (2026M11 in the dataset's month notation), expected value 13,109 US$ per metric tonne. Naming the series first stops you from comparing against a different copper quote later."
-        },
-        {
-          "title": "Open the Commodity Markets release page",
-          "body": "Go to the World Bank's Commodity Markets page — the same page every Source link in the table points to. It hosts the Pink Sheet monthly release and the data files behind it, published under Creative Commons Attribution 4.0."
-        },
-        {
-          "title": "Download the monthly prices file",
-          "body": "From the release page take the monthly price data file (the CMO monthly workbook). The annual and daily files hold different cuts; the monthly average figures this site publishes come from the monthly one."
-        },
-        {
-          "title": "Find the row and the column",
-          "body": "In the workbook, find the Copper row (standard grade cathodes, LME spot) and the 2026M11 column, and read the cell: 13,109, in US$ per metric tonne. Units are stated in the file's sheet header, and they are the units this site keeps original."
-        },
-        {
-          "title": "Compare, then convert if you need to",
-          "body": "The cell matches the dashboard's November 2026 copper price. If you need it per kilogram, divide by 1,000 as the unit check above shows: 13.109 US$ per kilogram. If it ever does not match, the [contact form](/contact/) takes the commodity, month and what you saw."
-        },
-        {
-          "title": "Troubleshooting: the file will not open",
-          "body": "The monthly workbook is an .xlsx file. If your spreadsheet tool cannot open it, save it first rather than opening it in the browser tab, and open it from your downloads folder. Older viewers may need a current Excel, LibreOffice or Google Sheets import."
-        },
-        {
-          "title": "Troubleshooting: the cell shows a dash or n.a.",
-          "body": "A dash or n.a. in the source file means the month was not published for that series. The dashboard shows the same months as unavailable gaps; there is no hidden value to find, and no estimate should be filled in."
-        },
-        {
-          "title": "Troubleshooting: you need an older month",
-          "body": "The current release page carries recent history; for months further back, use the same page's full-history monthly files. The dashboard's earliest month is the dataset's earliest month, so anything before it is beyond this site's data, not a missing row."
-        },
-        {
-          "title": "Verify the units and the benchmark",
-          "body": "Before copying the cell anywhere, read the sheet header above the column and the series description on the left: the file states the unit (US$ per metric tonne for copper) and the benchmark (standard grade cathodes, LME spot). A figure quoted without its unit and benchmark cannot be checked later, so carry both into your notes."
-        },
-        {
-          "title": "Cross-check against the annual file",
-          "body": "The Commodity Markets page also hosts an annual prices file. The annual figure for a year is not the average of the twelve monthly rows in every series, so do not expect an exact match; use it to confirm the magnitude and the unit, and cite the monthly file when your question is month-shaped."
-        },
-        {
-          "title": "Record the release date",
-          "body": "Each Pink Sheet release carries a date on its cover page. Note the release you read the figure from, not only the month the figure describes: if the World Bank revises the series later, your citation points to the exact snapshot you used, which is what an auditor or a counterparty needs to reproduce your number."
-        },
-        {
-          "title": "Keep an archived copy of the file",
-          "body": "The data is published under Creative Commons Attribution 4.0, so storing your own copy of the monthly workbook is permitted and wise. Saved copies are what let a review reconcile a report written last quarter against the numbers that were published then, rather than against whichever revision is current today."
-        },
-        {
-          "title": "Flag revisions when you meet one",
-          "body": "If a month you exported earlier now shows a different value in a newer release, that is an upstream revision, not an error in your work. Note both values with their release dates, adopt the newer one in current documents, and leave historical reports as they were written — each was correct for its own snapshot."
-        }
-      ],
       "items": [
         {
           "title": "Verify the units column",
@@ -448,6 +394,75 @@
         {
           "title": "Keep an archived copy of the file",
           "body": "The Pink Sheet is published under Creative Commons Attribution 4.0, which permits storing a copy. Saving the workbook beside your analysis means the exact numbers you used stay reproducible even after a revision replaces them upstream. Name the file with its release date, and note beside it which months you read and at what time, so an audit months later can retrace the whole chain — release, file, row, column, cell — without guessing."
+        }
+      ],
+      "stepGroups": [
+        {
+          "heading": "The two-minute walk through one cell",
+          "steps": [
+            {
+              "title": "Fix the month and the series",
+              "body": "Write down what you are checking: copper, monthly average, November 2026 (2026M11 in the dataset's month notation), expected value 13,109 US$ per metric tonne. Naming the series first stops you from comparing against a different copper quote later."
+            },
+            {
+              "title": "Open the Commodity Markets release page",
+              "body": "Go to the World Bank's Commodity Markets page — the same page every Source link in the table points to. It hosts the Pink Sheet monthly release and the data files behind it, published under Creative Commons Attribution 4.0."
+            },
+            {
+              "title": "Download the monthly prices file",
+              "body": "From the release page take the monthly price data file (the CMO monthly workbook). The annual and daily files hold different cuts; the monthly average figures this site publishes come from the monthly one."
+            },
+            {
+              "title": "Find the row and the column",
+              "body": "In the workbook, find the Copper row (standard grade cathodes, LME spot) and the 2026M11 column, and read the cell: 13,109, in US$ per metric tonne. Units are stated in the file's sheet header, and they are the units this site keeps original."
+            },
+            {
+              "title": "Compare, then convert if you need to",
+              "body": "The cell matches the dashboard's November 2026 copper price. If you need it per kilogram, divide by 1,000 as the unit check above shows: 13.109 US$ per kilogram. If it ever does not match, the [contact form](/contact/) takes the commodity, month and what you saw."
+            }
+          ]
+        },
+        {
+          "heading": "If something looks wrong",
+          "steps": [
+            {
+              "title": "Troubleshooting: the file will not open",
+              "body": "The monthly workbook is an .xlsx file. If your spreadsheet tool cannot open it, save it first rather than opening it in the browser tab, and open it from your downloads folder. Older viewers may need a current Excel, LibreOffice or Google Sheets import."
+            },
+            {
+              "title": "Troubleshooting: the cell shows a dash or n.a.",
+              "body": "A dash or n.a. in the source file means the month was not published for that series. The dashboard shows the same months as unavailable gaps; there is no hidden value to find, and no estimate should be filled in."
+            },
+            {
+              "title": "Troubleshooting: you need an older month",
+              "body": "The current release page carries recent history; for months further back, use the same page's full-history monthly files. The dashboard's earliest month is the dataset's earliest month, so anything before it is beyond this site's data, not a missing row."
+            }
+          ]
+        },
+        {
+          "heading": "Verify, record and archive",
+          "steps": [
+            {
+              "title": "Verify the units and the benchmark",
+              "body": "Before copying the cell anywhere, read the sheet header above the column and the series description on the left: the file states the unit (US$ per metric tonne for copper) and the benchmark (standard grade cathodes, LME spot). A figure quoted without its unit and benchmark cannot be checked later, so carry both into your notes."
+            },
+            {
+              "title": "Cross-check against the annual file",
+              "body": "The Commodity Markets page also hosts an annual prices file. The annual figure for a year is not the average of the twelve monthly rows in every series, so do not expect an exact match; use it to confirm the magnitude and the unit, and cite the monthly file when your question is month-shaped."
+            },
+            {
+              "title": "Record the release date",
+              "body": "Each Pink Sheet release carries a date on its cover page. Note the release you read the figure from, not only the month the figure describes: if the World Bank revises the series later, your citation points to the exact snapshot you used, which is what an auditor or a counterparty needs to reproduce your number."
+            },
+            {
+              "title": "Keep an archived copy of the file",
+              "body": "The data is published under Creative Commons Attribution 4.0, so storing your own copy of the monthly workbook is permitted and wise. Saved copies are what let a review reconcile a report written last quarter against the numbers that were published then, rather than against whichever revision is current today."
+            },
+            {
+              "title": "Flag revisions when you meet one",
+              "body": "If a month you exported earlier now shows a different value in a newer release, that is an upstream revision, not an error in your work. Note both values with their release dates, adopt the newer one in current documents, and leave historical reports as they were written — each was correct for its own snapshot."
+            }
+          ]
         }
       ]
     },

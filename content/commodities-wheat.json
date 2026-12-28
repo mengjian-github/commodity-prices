@@ -152,7 +152,7 @@
   "faq": [
     {
       "question": "Are these daily prices or monthly averages?",
-      "answer": "Monthly averages, as the World Bank Pink Sheet publishes them. This site does not carry a daily chart for wheat and does not do intraday or real-time quotes; if your task needs a daily series, a different kind of source is required."
+      "answer": "Monthly averages only. This site does not carry a daily chart for wheat and does not do intraday or real-time quotes; if your task needs a daily series, a different kind of source is required."
     },
     {
       "question": "Why is the most recent calendar month missing from the table?",

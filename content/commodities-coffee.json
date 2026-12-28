@@ -191,7 +191,7 @@
  "faq": [
   {
    "question": "Where does each number on this page come from?",
-   "answer": "From the Coffee — Arabica (**Other Mild Arabicas**) line of the World Bank's Pink Sheet monthly price table. If the World Bank later revises a published month, the site's next rebuild carries the revision in, so a figure saved from an earlier visit may differ from the current table."
+   "answer": "From the World Bank series identified in the source check above, checked against the release every row links to. If the World Bank later revises a published month, the site's next rebuild carries the revision in, so a figure saved from an earlier visit may differ from the current table."
   },
   {
    "question": "Why is the most recent month not the current month?",

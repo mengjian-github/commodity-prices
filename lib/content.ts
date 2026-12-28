@@ -70,6 +70,7 @@ export type PageSection = {
     unit: string;
   };
   steps?: { title: string; body: string; image?: PageImage }[];
+  stepGroups?: { heading: string; steps: { title: string; body: string; image?: PageImage }[] }[];
 };
 
 export type PageContent = {
@@ -202,6 +203,10 @@ export function sanitizePageContent(page: PageContent): PageContent {
       body: sanitizeProse(section.body),
       items: section.items?.map((item) => ({ ...item, title: sanitizeHeading(item.title), body: sanitizeProse(item.body) })),
       steps: section.steps?.map((step) => ({ ...step, title: sanitizeHeading(step.title), body: sanitizeProse(step.body) })),
+      stepGroups: section.stepGroups?.map((group) => ({
+        heading: sanitizeHeading(group.heading),
+        steps: group.steps.map((step) => ({ ...step, title: sanitizeHeading(step.title), body: sanitizeProse(step.body) })),
+      })),
       table: section.table
         ? { ...section.table, caption: section.table.caption ? sanitizeHeading(section.table.caption) : section.table.caption }
         : section.table,

@@ -269,25 +269,60 @@ export default function HomePage({ content, config }: NativeRouteProps) {
 
           <p className="page-lede">{renderCopy(content.heroText)}</p>
 
-          {content.sections.map((section) => (
-            <section key={section.id} id={section.id} className="page-section">
-              <h2>{section.title}</h2>
-              {section.body.split("\n\n").map((para, i) => (
-                <p key={i}>{renderCopy(para)}</p>
-              ))}
-              {section.items && (
-                <table className="points-table">
-                  <tbody>
-                    {section.items.map((item) => (
-                      <tr key={item.title}>
-                        <th scope="row">{item.title}</th>
-                        <td>{renderCopy(item.body)}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              )}
-              {section.table && (
+          {content.sections.map((section) => {
+            const split = section.id === "worked-example" || section.id === "source-check";
+            const itemsTable = section.items && (
+              <table className="points-table">
+                <tbody>
+                  {section.items.map((item) => (
+                    <tr key={item.title}>
+                      <th scope="row">{item.title}</th>
+                      <td>{renderCopy(item.body)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            );
+            const main = (
+              <>
+                {section.body.split("\n\n").map((para, i) => (
+                  <p key={i}>{renderCopy(para)}</p>
+                ))}
+                {section.stepGroups?.map((group) => (
+                  <div key={group.heading} className="step-group">
+                    <h3>{group.heading}</h3>
+                    <ol className="steps">
+                      {group.steps.map((step) => (
+                        <li key={step.title}>
+                          <strong>{step.title}</strong> — {renderCopy(step.body)}
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                ))}
+              </>
+            );
+            return (
+              <section key={section.id} id={section.id} className="page-section">
+                <h2>{section.title}</h2>
+                {split ? (
+                  <>
+                    <div className="section-split">
+                      <div className="section-main">{main}</div>
+                      <aside className="section-aside">
+                        {section.workedExample && <WorkedExample ex={section.workedExample} />}
+                        {section.id === "source-check" && itemsTable}
+                      </aside>
+                    </div>
+                    {section.id === "worked-example" && itemsTable}
+                  </>
+                ) : (
+                  <>
+                    {main}
+                    {section.items && itemsTable}
+                  </>
+                )}
+                {section.table && (
                 <div className="ss-scroll">
                   <table className="plain-table">
                     {section.table.caption && <caption>{section.table.caption}</caption>}
@@ -312,7 +347,6 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                   </table>
                 </div>
               )}
-              {section.workedExample && <WorkedExample ex={section.workedExample} />}
               {section.steps && (
                 <ol className="steps">
                   {section.steps.map((step) => (
@@ -322,8 +356,9 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                   ))}
                 </ol>
               )}
-            </section>
-          ))}
+              </section>
+            );
+          })}
 
           {content.faq && content.faq.length > 0 && (
             <section id="faq" className="page-section">
