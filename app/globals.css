@@ -754,9 +754,14 @@ input[type="file"] {
 /* Narrow inner pages: one reading column, centred as a whole on desktop,
    every block sharing its left edge. The phone keeps the container's own
    margins (the column is full width there, so auto margins do nothing). */
-.container.narrow > * {
+.container.narrow {
   max-inline-size: 46rem;
   margin-inline: auto;
+  text-align: left;
+}
+.container.narrow > * {
+  max-inline-size: 100%;
+  margin-inline: 0;
 }
 /* Inner-page headline: same weight, a measure that wraps to few lines. */
 .container.narrow h1 {
@@ -918,7 +923,7 @@ main:focus-visible, main:focus { outline: none; }
 
 .page-lede {
   max-width: 62ch;
-  margin: 0 auto;
+  margin: 0 0 1rem;
   color: var(--ink-soft);
   line-height: 1.6;
   text-wrap: balance;
