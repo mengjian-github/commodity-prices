@@ -14,7 +14,7 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
-_(none yet)_
+- 2026-12-28 · Inner pages (pricing, contact, updates, guides, legal) use .container.narrow centered at 46rem/736px on desktop — the x=352 offsets the layout check reports are the owner's deliberate design, not a defect. — why: Owner request orq_r1vsbti8ks (met in ver_ce5047a6-748): 窄版正文整体居中，统一左对齐各块，桌面可用宽约 46rem，保留手机原有边距；数据表保留多列+局部横滚，仅“名称+长解释”两列表在 ≤560px 换成上下排列。 (from run_403c230b-f1b)
 
 ## Open issues
 - 2026-12-27 · Live payments cutover still blocked on relay probe 404 AND a catalog mismatch: acct_1T3Z7nGILeKe9Uoa (the project's live SHIPSITE_SECRET_PAYMENT_SECRET_KEY account, shared by many sites) has NO prices tagged prj_8dfdf1f5 — why: 2026-12-27 fresh re-check: POST /probe/prj_8dfdf1f5-ca4?host=commodityprices.org → 404 (route map absent; provisioned prj_f85d35b0-9d2 answers 503); GET /v1/prices and /v1/products by metadata shipsite_project_id=prj_8dfdf1f5-ca4 → empty; GET /v1/prices/price_ (from run_65ac08e1-c0a)
