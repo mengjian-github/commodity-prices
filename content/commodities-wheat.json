@@ -14,7 +14,7 @@
     {
       "id": "latest-value",
       "title": "Latest published wheat US HRW monthly average",
-      "body": "The figure below is the most recent Wheat, US HRW monthly average this site's dataset carries, exactly as the World Bank Pink Sheet published it: the month it covers, the value in its original unit (US$ per metric tonne), and a link to the source document so you can check it yourself.",
+      "body": "Start here if you only need the most recent month. Read the card alongside the lag note below before treating an absent calendar month as an error.",
       "items": [
         {
           "title": "Latest value",
@@ -29,7 +29,7 @@
     {
       "id": "monthly-history",
       "title": "Full monthly history: Wheat US HRW, US$ per metric tonne",
-      "body": "The table below is the main visual of this page: Wheat US HRW month by month in US$ per metric tonne, the original published unit, with the month-over-month percent change beside each value and a source link on every published figure. It is built as an accessible table, so screen readers can walk it row by row like any other table.",
+      "body": "The table below lists each month with its figure in US$ per metric tonne and the month-over-month percent change beside it. It is marked up as an accessible table, so screen readers can walk the sequence row by row like any other table.",
       "items": [
         {
           "title": "Gaps are labelled, never filled",
@@ -40,8 +40,8 @@
           "body": "The change column compares each month with the previous published month. When a gap sits between two published values, the change is computed across the gap and the row notes that the comparison spans it. The exact formula is in [the method section](#method) below so you can verify any row by hand."
         },
         {
-          "title": "Every value links to its source",
-          "body": "Each published figure carries a link to the Pink Sheet document and release it was read from. If a value was later revised by the World Bank, this table adopts the revision at the next dataset rebuild, and the correction is recorded in the [release notes](/updates/)."
+          "title": "Revisions after publication",
+          "body": "If a figure is later revised, this table adopts the revision at the next dataset rebuild, and the correction is recorded in the [release notes](/updates/)."
         }
       ]
     },
@@ -75,7 +75,7 @@
       "items": [
         {
           "title": "The series as published",
-          "body": "Wheat, US HRW — US Hard Red Winter wheat, as the World Bank's Pink Sheet commodity price table publishes it. This is the series name the source uses, reproduced unchanged."
+          "body": "Wheat, US HRW stands for US Hard Red Winter wheat — the exact series name in the commodity price table, reproduced unchanged."
         },
         {
           "title": "The original unit",
@@ -83,7 +83,7 @@
         },
         {
           "title": "No substitutes",
-          "body": "This page does not splice in another wheat benchmark when a month is missing, does not blend HRW with other classes, and does not rebase the series. What you read here is the publisher's own monthly average for that one series, nothing else. For how this fits the wider table of commodities, see [the Pink Sheet guide](/world-bank-pink-sheet-commodity-prices/)."
+          "body": "This page does not splice in another wheat benchmark when a month is missing, does not blend HRW with other classes, and does not rebase the series. What you read here is that single series' monthly average, nothing else. For how this fits the wider table of commodities, see [the Pink Sheet guide](/world-bank-pink-sheet-commodity-prices/)."
         }
       ]
     },
