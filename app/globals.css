@@ -846,6 +846,7 @@ input[type="file"] {
 
 .steps { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 10px; max-inline-size: 68ch; }
 .steps li { margin: 0; padding-left: 4px; }
+.steps li .step-title { display: block; margin-bottom: 4px; }
 .steps li::marker { font-weight: 700; color: var(--ink); }
 
 /* Worked example: editable fields, answer recomputed live */
