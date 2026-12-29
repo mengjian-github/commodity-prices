@@ -168,6 +168,25 @@
       ]
     },
     {
+      "id": "latest-release-answer",
+      "title": "What are commodity prices right now? Latest Pink Sheet monthly averages (November 2026)",
+      "body": "**Short answer:** in the latest World Bank Pink Sheet release used by this site (updated December 2, 2026, covering **November 2026** monthly averages), copper averaged **13,109 US$ per metric tonne**, aluminum **3,093 US$/t**, green coffee (Arabica) **7.05 US$ per kilogram**, and US hard red winter wheat **281 US$/t**. These are monthly averages, not live quotes: the Bank publishes a month's average early the following month.\n\n| Commodity (benchmark) | November 2026 average | October 2026 average | Month-over-month change |\n|---|---|---|---|\n| Copper (LME spot cathodes) | 13,109 US$/t | 14,508 US$/t | -9.6% |\n| Aluminum (LME spot, 99.7%) | 3,093 US$/t | 3,061 US$/t | +1.0% |\n| Coffee, Arabica (NY spot) | 7.05 US$/kg | 7.40 US$/kg | -4.7% |\n| Wheat, US HRW (FOB Gulf) | 281 US$/t | 317 US$/t | -11.4% |\n\nEvery figure above comes from the same versioned dataset behind [the dashboard](#dashboard) and the [Pink Sheet guide](/world-bank-pink-sheet-commodity-prices), and the primary source is the World Bank's Commodity Markets publication (https://www.worldbank.org/en/research/commodity-markets, CC BY 4.0).",
+      "items": [
+        {
+          "title": "Original worked check: a three-metal-and-grain tonne basket",
+          "body": "To see what the November 2026 averages mean in dollars, price one physical metric tonne of each tonne-quoted series — copper, aluminum and wheat — and add the three published monthly averages. In November 2026 that basket cost 13,109 + 3,093 + 281 = **16,483 US$**. In October 2026 the same three rows were 14,508 + 3,061 + 317 = **17,886 US$**. The basket fell by 1,403 US$, or (16,483 − 17,886) ÷ 17,886 × 100 = **-7.8%**. Anyone can reproduce this with a calculator and the source spreadsheet; coffee is left out of this sum because it is quoted per kilogram, not per tonne."
+        },
+        {
+          "title": "Unit bridge for comparing rows",
+          "body": "Copper at 13,109 US$/t equals **13.109 US$/kg** (divide by 1,000), aluminum at 3,093 US$/t equals **3.093 US$/kg**, and wheat at 281 US$/t equals **0.281 US$/kg**. Coffee is already published at 7.05 US$/kg, which is equivalent to **7,050 US$ per metric tonne**. Converting every row to one unit before comparing is the only valid way to compare a tonne-quoted metal with a kilogram-quoted beverage."
+        },
+        {
+          "title": "Why these numbers differ from a trading screen",
+          "body": "A trading screen shows a live bid or a single contract settlement; the figures above are averages of the whole November 2026 month for one named benchmark grade. For the full monthly series, per-pound or per-kilogram checks and CSV downloads, open the [coffee price history](/commodities/coffee), [copper price history](/commodities/copper) or the main dashboard."
+        }
+      ]
+    },
+    {
       "id": "about-data",
       "title": "Where the data comes from",
       "body": "Every figure on this site is a monthly average price from the World Bank's Pink Sheet, its long-running commodity price data report, which has published benchmark prices for metals, agricultural goods and energy since 1960.",
