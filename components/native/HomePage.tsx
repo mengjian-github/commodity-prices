@@ -285,8 +285,8 @@ export default function HomePage({ content, config }: NativeRouteProps) {
             );
             const main = (
               <>
-                {section.body.split("\n\n").map((para, i) => (
-                  <p key={i}>{renderCopy(para)}</p>
+                {section.body.split(/\r?\n\r?\n/).map((para, i) => (
+                  <SectionBlock key={i} text={para} title={section.title} />
                 ))}
                 {section.stepGroups?.map((group) => (
                   <div key={group.heading} className="step-group">
@@ -392,6 +392,38 @@ export default function HomePage({ content, config }: NativeRouteProps) {
   );
 }
 
+
+function SectionBlock({ text, title }: { text: string; title: string }) {
+  const lines = text.trim().split(/\r?\n/);
+  const plain = <p>{renderCopy(text)}</p>;
+  if (lines.length < 3 || !lines.every((line) => /^\s*\|.*\|\s*$/.test(line)) || text.includes("\\|")) return plain;
+  const [columns, rule, ...dataRows] = lines.map((line) =>
+    line.trim().slice(1, -1).split("|").map((cell) => cell.trim()),
+  );
+  if (
+    columns.length < 2 || columns.some((cell) => !cell) ||
+    rule.length !== columns.length || !rule.every((cell) => /^:?-{3,}:?$/.test(cell)) ||
+    dataRows.some((row) => row.length !== columns.length)
+  ) return plain;
+
+  return (
+    <div className="ss-scroll series-scroll" role="region" aria-label={title} tabIndex={0}>
+      <table className="ss-table" aria-label={title}>
+        <thead>
+          <tr>{columns.map((label, i) => <th scope="col" key={i}>{renderCopy(label)}</th>)}</tr>
+        </thead>
+        <tbody>
+          {dataRows.map(([series, ...values], i) => (
+            <tr key={i}>
+              <th scope="row">{renderCopy(series)}</th>
+              {values.map((value, j) => <td key={j} data-label={columns[j + 1]}><span>{renderCopy(value)}</span></td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
 
 function renderCopy(value: string) {
   const text = String(value ?? "");
