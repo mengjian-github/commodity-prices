@@ -2,7 +2,7 @@
   "title": "Wheat Price History: Pink Sheet US HRW Averages & CSV",
   "description": "Wheat US HRW monthly average prices from the World Bank Pink Sheet, month by month, with US$ per tonne to per kilogram conversion and CSV export.",
   "h1": "Wheat Price History: US HRW Monthly Averages",
-  "heroText": "This page is the reference for wheat US HRW monthly average prices as published in the World Bank Pink Sheet. The latest published month leads, the full monthly history follows in an accessible table, and every value links back to the source document it came from. The answer block below is set as data: when the World Bank publishes a new month, it appears here after this site's dataset is rebuilt. For the same treatment across every commodity, see [the price history dashboard](/).",
+  "heroText": "Check wheat price history for US hard red winter wheat using the World Bank Pink Sheet. Each row is a monthly average in US dollars per metric tonne. Find the reference month, compare it with the previous month or the same period a year earlier, then download the observations or convert one price to a kilogram basis.",
   "ctas": [
     {
       "label": "Open the full dashboard",
@@ -13,158 +13,188 @@
   "sections": [
     {
       "id": "latest-value",
-      "title": "Latest published wheat US HRW monthly average",
-      "body": "Start here if you only need the most recent month. Read the card alongside the lag note below before treating an absent calendar month as an error.",
+      "title": "Identify the wheat in the headline figure",
+      "body": "For November 2026, the US hard red winter benchmark was 281.00 dollars per metric tonne. The October average was 317.00. Those figures appear in the December 2026 Pink Sheet and describe a decline of about 11.4 percent in one month. The date at the head of the table tells you which observation appears first in this edition.",
       "items": [
         {
-          "title": "Latest value",
-          "body": "Rendered from the dataset at page load: month, value, unit, and source link. It is never typed in by hand and never adjusted."
+          "title": "Start with the class",
+          "body": "The letters HRW stand for hard red winter. The publisher identifies its US reference as No. 2 hard red winter wheat at the Gulf export market. That definition is the starting point for this wheat price history. A number from a different class, grade or delivery location needs a separate label."
         },
         {
-          "title": "Data lag: expect the newest month to be missing",
-          "body": "Pink Sheet month-end data is published early the following month. If the calendar shows a month that does not appear here yet, that month is expected to be absent, not broken — it simply has not been published yet. The same lag rule governs [the release notes](/updates/) and the dashboard."
+          "title": "Confirm the observation period",
+          "body": "A report dated 2 December can show the completed month of November. Using the release date as the observation month would shift every point forward. Record both dates when you need to explain which information was available at a particular time."
+        },
+        {
+          "title": "Look for the unit",
+          "body": "The price column is in US dollars per metric tonne. The smaller number beside it is the equivalent per kilogram. In November, 281.00 and 0.2810 refer to the same observation. The different decimal places reflect the different amounts of grain represented by each unit."
         }
       ]
     },
     {
       "id": "monthly-history",
-      "title": "Full monthly history: Wheat US HRW, US$ per metric tonne",
-      "body": "The table below lists each month with its figure in US$ per metric tonne and the month-over-month percent change beside it. It is marked up as an accessible table, so screen readers can walk the sequence row by row like any other table.",
+      "title": "Read a run of months in the wheat price history",
+      "body": "This wheat price history table puts the newest month first. Read down one row when you need the previous month's figure. To see movement in chronological order, take the monthly observations from the download or start with the older date and read upward. Always carry the dates with the figures. A filtered spreadsheet can make two months look adjacent even if an observation is missing.",
       "items": [
         {
-          "title": "Gaps are labelled, never filled",
-          "body": "A month the World Bank has not yet published appears as a labelled gap in its correct place in the sequence. It is never shown as an estimate, an interpolated value, or a carried-forward figure. The labelling style is the same one used site-wide, so a gap on this page looks and reads the same as a gap on the [copper page](/commodities/copper/) or the [coffee page](/commodities/coffee/)."
+          "title": "Compare September with October",
+          "body": "The September 2026 observation was 347 dollars per tonne. October was 317. The decrease was 30 dollars for the same unit of wheat. Dividing 30 by the September value of 347 gives a fall of about 8.65 percent."
         },
         {
-          "title": "Percent change between published months",
-          "body": "The change column compares each month with the previous published month. When a gap sits between two published values, the change is computed across the gap and the row notes that the comparison spans it. The exact formula is in [the method section](#method) below so you can verify any row by hand."
+          "title": "Compare October with November",
+          "body": "The next decrease was 36 dollars per tonne. The denominator is now 317. The decline works out to about 11.36 percent before the table rounds it to one decimal place. The change in the denominator matters even though the two observations belong to the same calendar quarter. To verify those source amounts, see [the method section](#method)."
         },
         {
-          "title": "Revisions after publication",
-          "body": "If a figure is later revised, this table adopts the revision at the next dataset rebuild, and the correction is recorded in the [release notes](/updates/)."
+          "title": "Check the full interval",
+          "body": "From September to November the decrease was 66 dollars per tonne. Divide 66 by the original 347 to get about 19.02 percent. Adding the two monthly percentage decreases would produce a different number because each month used a different starting value."
         }
       ]
     },
     {
-      "id": "conversion",
-      "title": "Convert US$ per tonne to US$ per kilogram",
-      "body": "Wheat US HRW is published in US$ per metric tonne. Quotes, invoices and unit-cost models often need US$ per kilogram instead. The conversion rule is the same one the homepage dashboard uses: divide the per-tonne figure by 1000, because one metric tonne is exactly 1000 kilograms.",
+      "id": "season-check",
+      "title": "Compare the same month across years",
       "items": [
         {
-          "title": "The rule",
-          "body": "US$ per kilogram = US$ per metric tonne ÷ 1000. Nothing else changes: the month, the source and the series stay the same, only the unit scale moves."
+          "title": "Explain two directions",
+          "body": "The November 2026 figure was lower than October 2026 and higher than November 2025. You can describe both changes accurately by naming the two reference months. A headline that simply says “wheat fell” loses the distinction between these intervals."
         },
         {
-          "title": "Worked example, editable",
-          "body": "The field below starts from a real published month in the shipped dataset (the most recent value shown in the table above). Change the input to any per-tonne figure you like — a number from a different row, or your own quoted price — and the per-kilogram result recomputes in your browser. Nothing is uploaded. When you load the page, the output for the shipped value is already checked: it matches the same conversion in the [dashboard converter](/) to the last displayed decimal. Verification note: the difference between the shipped input divided by 1000 and the displayed output is zero at the shown precision. If you edit the input, the checked flag clears until the output re-verifies against the same rule."
+          "title": "Keep the comparison modest",
+          "body": "Looking at the same calendar month helps align the dates in the comparison. Two observations do not establish a seasonal pattern or identify the reasons for a change. A claim about recurring seasonality would need more years and a method that accounts for other variation."
+        }
+      ],
+      "body": "A different question about wheat price history is whether one November was above or below another. In November 2025 the local series reports 245.90 dollars per tonne. November 2026 was 281.00. The later observation was 35.10 dollars higher. Measured against the earlier year's 245.90, that is an increase of approximately 14.27 percent."
+    },
+    {
+      "id": "conversion",
+      "title": "Convert the price per tonne to a price per kilogram",
+      "body": "A metric tonne contains 1,000 kilograms. The calculator takes a positive price in US dollars per metric tonne and divides it by 1,000. To check the November example, type 281. The result should read 0.2810 dollars per kilogram. Multiply that by 100 and the same unit price becomes 28.1 US cents per kilogram.",
+      "items": [
+        {
+          "title": "Check an example quantity",
+          "body": "Treat 50 kilograms as a simple arithmetic example. At the displayed benchmark, multiply 50 by 0.281 to get 14.05 dollars. In tonnes, the same quantity is 0.05, so 281 times 0.05 also gives 14.05. Neither calculation includes packing or transport."
         },
         {
-          "title": "Limitations",
-          "body": "This converts units only. It does not adjust for currency, contract basis, freight, quality premiums or moisture differences, and it does not annualise or average months. A per-kilogram figure produced here is the published monthly average rescaled — nothing more. For a different series, the per-tonne basis may differ (copper, for instance, is also in US$ per tonne but describes a metal market); see the [copper page](/commodities/copper/) for its own basis."
+          "title": "Keep the precision",
+          "body": "Rounding 0.281 to 0.28 first gives 14 dollars for the same calculation. A difference of five cents on 50 kilograms becomes one dollar on 1,000 kilograms. Carry the published price through the full calculation and round the final display."
         },
         {
-          "title": "Troubleshooting",
-          "body": "If the output looks wrong: check you entered the value in US$ per metric tonne, not per bushel, per kilogram or in another currency — mixing units in is the most common error, and this tool performs no unit detection. If the result shows more or fewer decimals than you need, the tool rounds for display but computes on the full input. If the checked verification never turns green, the input may contain characters other than digits and a decimal point; clear the field and type the number again. If you want a different output unit, use the dashboard's converter, which handles the wider unit set."
+          "title": "Enter ordinary decimal numbers",
+          "body": "Type 281 or 281.00. The converter can discard characters it does not recognize. A minus sign can disappear and scientific notation can be misread. If you want to test one thousand, enter 1000. A blank field or zero should leave you with a prompt to enter a price."
+        },
+        {
+          "title": "Treat a bushel quote separately",
+          "body": "The table uses metric mass. Before comparing a quote per bushel, check the mass convention and the type of grain that the source specifies. An assumed conversion can mask a mismatch. Keep the original quote visible until you can document both the unit basis and the wheat class."
         }
       ]
     },
     {
       "id": "benchmark",
-      "title": "Which wheat series this is",
-      "body": "A single word — wheat — can hide several different benchmarks: other grading systems, other quotation points, spliced series stitched together from changed definitions. This page quotes exactly one series, in exactly the form the publisher names it.",
+      "title": "Separate hard red winter from other benchmarks",
+      "body": "A search for wheat price history can return a futures contract, a domestic cash series, a national average or an export benchmark. They can all move over the same period without reaching the same level. The World Bank series used here is a specific historical reference. Keep the words US hard red winter in your caption so readers can find the same row.",
       "items": [
         {
-          "title": "The series as published",
-          "body": "Wheat, US HRW stands for US Hard Red Winter wheat — the exact series name in the commodity price table, reproduced unchanged."
+          "title": "A neighboring row",
+          "body": "The December publication also reports US soft red winter wheat. Its November value was 239.40 dollars per tonne. That is 41.60 below the HRW observation. The two rows describe different references. Treating this gap as a monthly price change would give a false result."
         },
         {
-          "title": "The original unit",
-          "body": "The series is published in US$ per metric tonne, and that unit is kept everywhere on this page. Conversions are shown beside it, never in place of it, so you can always see the figure as the publisher stated it."
+          "title": "A quote from a local elevator",
+          "body": "The quoted location, date, quality specifications and delivery conditions can differ from those in the source series. Compare those details first. A local figure and a Gulf export figure can both be accurate within their own definitions."
         },
         {
-          "title": "No substitutes",
-          "body": "This page does not splice in another wheat benchmark when a month is missing, does not blend HRW with other classes, and does not rebase the series. What you read here is that single series' monthly average, nothing else. For how this fits the wider table of commodities, see [the Pink Sheet guide](/world-bank-pink-sheet-commodity-prices/)."
+          "title": "A chart for a futures month",
+          "body": "A contract month names a period in the contract. The observation month in this wheat price history identifies when a reference price was measured. A chart labeled December can therefore mean different things. Read its description before matching it to a row in the CSV."
         }
       ]
     },
     {
       "id": "method",
-      "title": "How the numbers and labels are made",
-      "body": "Everything on this page is checkable by hand. Three rules govern it, and they are the same rules used across the whole site, so a method learned here works on the dashboard, on the [coffee page](/commodities/coffee/) and everywhere else.",
+      "title": "Verify a monthly observation at the source",
+      "body": "To verify the wheat price history, open the source link beside the row and locate the World Bank historical monthly workbook. Find the series for Wheat, US HRW. Read the unit from the column heading. Then follow the period row across to the matching cell. For the recent months in a particular edition, the summary PDF provides a second way to check the displayed amount.",
       "items": [
         {
-          "title": "Percent change, verifiable by hand",
-          "body": "Percent change = (this month's value − previous month's value) ÷ previous month's value × 100. Take any two consecutive rows in the table above, subtract, divide, multiply — you should land on the printed figure to the displayed precision. Rounding differences of a fraction of a decimal place are expected; the underlying computation uses full precision."
+          "title": "Verify three details",
+          "body": "In the December 2026 release, find the wheat lines under grains. Check HRW, dollars per metric tonne and November 2026 before you read 281.0. When checking wheat price history, these details protect you against copying a nearby annual average or the adjacent wheat class by mistake."
         },
         {
-          "title": "How each value links back",
-          "body": "Every published figure carries a link to the source document and the release it was read from, so a value in a contract draft or a report can be traced in one click to the publisher's own file. The site stores its dataset in numbered versions; the release note for each version, on [the updates page](/updates/), records exactly what was loaded and what changed."
+          "title": "Keep the publication date",
+          "body": "A workbook at a current download address may be replaced when new figures or corrections arrive. Record which edition you opened and when. If two extracts differ, compare their headers, release notes and observation dates before choosing a figure for a historical report."
         },
         {
-          "title": "Gap and lag labelling, fixed site-wide",
-          "body": "A month with no published value is displayed as a labelled gap in its chronological place — a fixed style, not an ad-hoc note. A value older than the latest release is labelled stale rather than quietly left in place. Because the style is fixed, you can trust that an unlabelled number on this page is a published, current-as-of-latest-release value."
+          "title": "Separate original and derived data",
+          "body": "The published monthly price is the input. The kilogram conversion and the month-to-month percentage are calculations from that input. A reviewer should be able to recover the original value even if they choose a different rounding rule."
         }
       ]
     },
     {
       "id": "csv-export",
-      "title": "Export the wheat history as CSV",
-      "body": "The full monthly history on this page can be exported as a CSV file: free, without signup, running entirely in your browser — the same mechanism as the dashboard's export, described in [the Pink Sheet guide](/world-bank-pink-sheet-commodity-prices/).",
+      "title": "Inspect the downloaded wheat price history",
+      "body": "The wheat price history CSV file contains one record per month in chronological order. In the local December 2026 snapshot the first is January 2022 and the last is November 2026. Expect 59 observations and one header line. The first observation has no previous month inside the extract, so its percentage field can be empty.",
       "items": [
         {
-          "title": "What the file contains",
-          "body": "One row per month, in the same month-by-month order as the on-page table, with the value in US$ per metric tonne, the percent change column, and the source labels carried on every row. Rows match the table month for month: a month that is a labelled gap on the page is a gap in the file, never a filled estimate."
+          "title": "Match the columns",
+          "body": "The seven fields hold the month, price per tonne, price per kilogram, monthly change, unit, benchmark and source address. Choose a CSV import that recognizes quotation marks. A comma inside the benchmark description belongs to the same field."
         },
         {
-          "title": "How to check the export yourself",
-          "body": "Open the file in any spreadsheet, sort or leave the month column as-is, and compare it against the table above row by row. The counts should agree, the values should agree to the displayed precision, and the source columns should name the same document the table links to. If any row disagrees, the [contact page](/contact/) is the place to report it — include the month and the value you expected."
+          "title": "Check the last row",
+          "body": "Read November's 281.00, 0.2810 and the change of minus 11.4 percent. Confirm that your spreadsheet treats the two price fields as numbers. The decimal point may require an explicit import setting if your local format normally uses a comma."
         },
         {
-          "title": "What it is for",
-          "body": "The CSV is built to drop straight into a cost model, a procurement report or a spreadsheet without reformatting: consistent month format, one header row, no merged cells, no footnotes inside the data area."
+          "title": "Check the calendar",
+          "body": "Keep a separate month column with a real date value or a year followed by a two-digit month. Sorting month names alphabetically can put April ahead of February. Check the December-to-January boundary after any sort and keep the whole record together."
         }
       ]
     },
     {
-      "id": "using-this-page",
-      "title": "Choosing the right figure for your task",
-      "body": "Different jobs need different numbers from this page, and picking the wrong row is the most common mistake in cost work. Use these criteria to decide what to take.",
+      "id": "revision-test",
+      "title": "Reconcile two extracts of the same wheat price history",
       "items": [
         {
-          "title": "For a contract or invoice check",
-          "body": "Use a single published month's value, and follow its source link so the figure you put in writing points at the publisher's own file. Keep the unit as published (US$ per metric tonne) or convert with the worked example above, and state which you used."
+          "title": "Keep a distinct revision column",
+          "body": "If a shared month has two prices, keep both observations in separate columns labeled by their release dates. Check the original source files and the relevant correction notes. A format change from 317 to 317.00 is harmless. A change from 317 to 347 deserves a closer look at the observation month."
         },
         {
-          "title": "For a trend or a report narrative",
-          "body": "Use the percent change column, and remember it describes history, not direction. No number on this page is a forecast, and the site deliberately publishes no forecasts."
+          "title": "Check the chart after the update",
+          "body": "Your wheat price history plot should gain one new point for a single newly published month. Look for a repeated date or a jump backwards in time. Then recalculate the last monthly change using the two final dates and check that the direction agrees with the table."
         },
         {
-          "title": "For a comparison across commodities",
-          "body": "Compare monthly averages in the same unit and the same period. Copper, aluminium and coffee each have their own page and their own benchmark definition — check the benchmark section on each page before comparing, and see how the whole set is presented on [the dashboard](/)."
+          "title": "Keep your explanation with the data",
+          "body": "Include a note about the matching key, the edition used for shared months and how you handled revisions. The next person reviewing the series can repeat the process when another month arrives."
+        }
+      ],
+      "body": "Suppose a colleague has saved a shorter file at the end of October and you receive a longer one after the November publication. Make a list of months present in both. Compare the US dollar amount per tonne for each shared date before you append anything. If only November is new, you need one more observation. Pasting the whole second file underneath the first would give the earlier months twice the weight."
+    },
+    {
+      "id": "using-this-page",
+      "title": "Choose a defensible comparison for your report",
+      "body": "Use wheat price history to answer a specific question about a defined interval. A reader asking for the average of September, October and November 2026 needs a different calculation from a reader asking for the percentage change between September and November.",
+      "items": [
+        {
+          "title": "A simple three-month mean",
+          "body": "Add 347, 317 and 281, then divide by three. The result is 315 dollars per metric tonne. Name all three months and explain that you have given each monthly value equal weight. This interval crosses a calendar-quarter boundary."
         },
         {
-          "title": "When the month you need is missing",
-          "body": "First, apply the lag rule: month-end data is published early the following month, so a missing newest month is normal. Second, check the [release notes](/updates/) to see which version of the dataset your page view served. Third, go to the publisher's current Pink Sheet file via the source link — if it is there and not here, the next rebuild picks it up."
+          "title": "A chart for two years",
+          "body": "A file ending in November contains an incomplete final year. Choose January through November for both years if you want matching coverage. If you need an official annual average, check the annual report for the completed period."
+        },
+        {
+          "title": "A source note",
+          "body": "A useful caption names the World Bank Pink Sheet, the US HRW series, the release edition and the observation dates. State which values were converted. The [Pink Sheet guide](/world-bank-pink-sheet-commodity-prices/) explains the publication layout. Use the [dashboard](/) to compare the date coverage of other commodities."
         }
       ]
     }
   ],
   "faq": [
     {
-      "question": "Are these daily prices or monthly averages?",
-      "answer": "Monthly averages only. This site does not carry a daily chart for wheat and does not do intraday or real-time quotes; if your task needs a daily series, a different kind of source is required."
+      "question": "Is this a wheat price per bushel?",
+      "answer": "The original amounts are per metric tonne. The table also shows a calculated price per kilogram."
     },
     {
-      "question": "Why is the most recent calendar month missing from the table?",
-      "answer": "Pink Sheet month-end data is published early the following month, so the newest month is expected to be absent until the source publishes it and this site's dataset is rebuilt. A missing newest month is the lag at work, not an error; anything older that is missing appears as an explicitly labelled gap."
+      "question": "Does the converter update the download?",
+      "answer": "The field converts the number you enter. The CSV contains the historical series from the site data."
     },
     {
-      "question": "How is the per-kilogram figure computed?",
-      "answer": "The per-tonne value is divided by 1000, because one metric tonne is exactly 1000 kilograms. The worked example in the conversion section shows this on a real published month, is editable, and uses the same rule as the dashboard converter."
-    },
-    {
-      "question": "Where does the data come from?",
-      "answer": "From the World Bank's Pink Sheet monthly commodity price data, quoted as the series Wheat, US HRW in its original published unit, with a source link on every published value and a numbered, versioned rebuild process described on [the updates page](/updates/)."
+      "question": "Can a lower monthly price coexist with an annual rise?",
+      "answer": "Yes. November 2026 was below October 2026 and above November 2025 for this specific reference."
     }
   ]
 }
