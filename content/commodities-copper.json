@@ -4,7 +4,7 @@
   "show_last_updated": true,
   "lastUpdated": "2026-12-21",
   "h1": "Copper Price History: World Bank Pink Sheet Monthly Averages",
-  "heroText": "Every copper figure on this page is a World Bank Pink Sheet monthly average, traceable to the publisher's own file with one source link per value. The answer block below gives the latest published month, its change from the previous month and the benchmark it measures; the table and chart give the full history; the converter and CSV export put the numbers straight into your cost sheet. For how the whole dashboard works, start at [the price history dashboard](/).",
+  "heroText": "Explore copper price history in US dollars per metric tonne and per kilogram. Read the monthly World Bank Pink Sheet figures, check a conversion or download the series for a spreadsheet. The November 2026 example below shows how a monthly fall and an annual rise can describe exactly the same observation.",
   "ctas": [
     {
       "label": "Open the price history dashboard",
@@ -19,70 +19,86 @@
   "sections": [
     {
       "id": "latest",
-      "title": "The latest published copper monthly average",
-      "body": "The figures below come straight from this site's shipped Pink Sheet dataset. Nothing on this page is estimated, interpolated or forecast; the value is the monthly average as the World Bank published it, the change is computed from the two published months, and every figure links back to the source file so you can check it yourself.",
+      "title": "Read a dated copper price",
+      "body": "In November 2026, the World Bank's copper benchmark averaged 13,109 US dollars per metric tonne. That corresponds to 13.109 dollars per kilogram. The figure comes from the December 2026 publication and is a monthly observation. To identify the newest period in this copy of the series, check the month printed in the summary table.",
       "items": [
         {
-          "title": "Latest monthly average",
-          "body": "The newest month in the dataset, in US$ per metric tonne, is shown first, with its benchmark definition — the average of the month's daily quotes for standard grade copper, as published in the Pink Sheet — printed beside it so you always know what the number measures."
+          "title": "Match the reference",
+          "body": "The December report describes Grade A copper on the London Metal Exchange, including cathodes and wire bar shapes. If your source describes wire with insulation, copper tubing or scrap metal, first identify which costs or quality adjustments it includes. The benchmark measures a different product."
         },
         {
-          "title": "Month-over-month change, with the formula",
-          "body": "The change shown is the difference between the latest month and the month before it, divided by that previous month and expressed as a percent: (latest − previous) ÷ previous × 100. The two input values sit in the table below, so the arithmetic can be checked line by line."
+          "title": "Check the unit",
+          "body": "In this copper price history, mt means a metric tonne of 1,000 kilograms. Watch for tables that use pounds, short tons or a currency other than US dollars. Two quotes can look wildly different before the unit and currency are aligned."
         },
         {
-          "title": "Data lag and last updated",
-          "body": "The newest row the dataset has not yet confirmed carries the site's fixed data-lag label, and the date this dataset was last refreshed is printed at the top of the page, so you can check both at a glance before quoting a figure."
+          "title": "Read the period",
+          "body": "The release arrived in December and the example covers November. A record of the time you downloaded the file serves a different purpose. Keep those dates in separate fields when you add the observation to a report."
         }
       ]
     },
     {
       "id": "history",
-      "title": "Full monthly history",
-      "body": "The table lists every copper monthly average in this site's dataset, in US$ per metric tonne as published, newest first. Each row carries a link to the source it came from; missing months are shown as gaps with the site's fixed gap label rather than filled in silently, and the newest months carry the lag label where the monthly average has not yet been published. The chart plots the same series alongside the table, drawn from the same values with no separate calculation. If your basket also needs a grain, the [wheat price history page](/commodities/wheat/) gives this same treatment — monthly averages, per-kg conversion and CSV export — to US HRW wheat.",
+      "title": "Find the comparison month before reading the change",
+      "body": "The main table presents copper price history with recent observations first. The number next to a month compares it with the preceding calendar month. If your copper price history report asks how prices changed since the same month last year, you need a different row. Identify that row by its date instead of counting lines in a filtered table.",
       "items": [
         {
-          "title": "One source link per row",
-          "body": "Every value links to the World Bank file it was read from, so a figure used in a contract or report can be verified against the publisher's own data at the moment you cite it."
+          "title": "One month",
+          "body": "Read October 2026 at 14,508 dollars per tonne. Moving to November at 13,109 gives a decrease of 1,399 dollars per tonne. Divide that decrease by 14,508 and multiply by 100. The result is about 9.64 percent lower, displayed as a decline of 9.6 percent to one decimal place."
         },
         {
-          "title": "Accessible table and chart",
-          "body": "The table is a real data table readable by screen readers and scrapers alike, and the chart is a visual companion to it, never a replacement — the numbers always live in the table."
+          "title": "Twelve months",
+          "body": "Read November 2025 at 10,812 dollars per tonne. Use that value as the denominator for the same-month comparison. The increase was 2,297 dollars per tonne, or about 21.24 percent. At one decimal place this is 21.2 percent. Round once from the unrounded calculation."
+        },
+        {
+          "title": "Several years",
+          "body": "The local extract starts in January 2022. If you need an earlier observation, check the historical monthly workbook at the source. Confirm the series label and read any notes about historical changes before joining two exports into a longer copper price history."
         }
       ]
     },
     {
       "id": "converter",
-      "title": "US$ per tonne to US$ per kilogram",
-      "body": "Quotes and cost sheets often work in US$ per kilogram, while the Pink Sheet publishes copper in US$ per metric tonne. The conversion is a single division: US$ per kilogram = US$ per tonne ÷ 1,000. Take any month from the table above as a worked example: divide that month's per-tonne value by 1,000 and the result is the per-kilogram figure for the same month, exactly. The converter on this page applies the same rule to any row, so a procurement quote can be turned from the published unit into the unit your suppliers use without leaving the screen.",
+      "title": "Convert a tonne quote to a kilogram quote",
+      "body": "Enter the original price in the field for US dollars per metric tonne. For the November example, type 13109. The result should read 13.1090 dollars per kilogram. The extra zero comes from the display format. The arithmetic is a division by 1,000, so a quick check is to move the decimal point three places to the left.",
       "items": [
         {
-          "title": "CSV download, mirroring the table",
-          "body": "The export downloads every row of the table, in the same order, including the source-attribution columns — the source URL, the benchmark definition and the data-status labels — so a CSV pasted into a report carries its own provenance. Nothing in the file is rounded differently from what the table shows."
+          "title": "Check a smaller example",
+          "body": "Typing 2500 gives 2.5000 per kilogram. A value of 2,500 per tonne and 2.5 per kilogram express the same price. Multiplying either expression by the corresponding mass should recover the same total."
+        },
+        {
+          "title": "Use plain positive numbers",
+          "body": "Enter digits and a decimal point if needed. Remove labels, signs, scientific notation and currency symbols yourself. The field can strip nonnumeric characters, so an entry such as 1e3 may produce a result based on 13. To check one thousand dollars per tonne, type 1000 and expect 1.0000 per kilogram."
+        },
+        {
+          "title": "Check the starting side",
+          "body": "If your figure is already per kilogram, multiply it by 1,000 to express it per tonne. Putting a kilogram figure into the tonne field and then dividing again makes the result one thousand times too small. Keep the units beside both numbers while comparing them."
         }
       ]
     },
     {
       "id": "worked-example",
-      "title": "A worked example: pricing a 40-tonne shipment",
-      "body": "Here is how the published figure turns into a number a contract can carry. Take the December 2025 row from the history table above — US$ 9,588 — as the reference figure. A buyer in Osaka is pricing a 40-tonne shipment of cathode and wants the reference in the unit its cost sheet uses, US$ per kilogram.\n\n**Step one:** divide the monthly average by 1,000, which gives US$ 9.588 per kilogram.\n\n**Step two:** multiply by the shipment weight in kilograms — 40 tonnes is 40,000 kilograms — for a reference value of US$ 383,520.\n\n**Step three:** state the reference in writing as 'the World Bank Pink Sheet monthly average for December 2025, US$ 9,588 per metric tonne', so anyone checking the contract can find the same figure in the same published file.\n\nThe worked example uses the table's own value, not a spot quote, and the three steps are the same for any month: divide by 1,000, multiply by weight in kilograms, cite the month and source.\n\nIf the buyer's terms call for a price at delivery instead, this page cannot supply it — a monthly average is not a delivery-day price, and the scope section above says so plainly.",
+      "title": "Use copper price history in a quantity calculation",
+      "body": "Suppose a class is checking whether two worksheets express the same value for a hypothetical 375 kilograms of copper. One worksheet uses tonnes. The other uses kilograms. Start both calculations from the same November observation. These figures illustrate units and arithmetic only. They provide no estimate for a specific order, delivery or manufactured product.",
       "items": [
         {
-          "title": "Where each number in the calculation comes from",
-          "body": "The US$ 9,412.45 tonne figure is the March 2026 monthly average exactly as it appears in the history table above — copy it from there, not from a news headline. The 1,000 divisor is the fixed tonne-to-kilogram conversion; it never changes with the market. The 40-tonne shipment weight comes from your own contract or bill of lading. The result, US$ 9.41245 per kilogram, is the only number you derived, and it inherits the monthly average's meaning: it is the average of the month, not the price on your invoice date."
+          "title": "Worksheet A uses tonnes",
+          "body": "Divide 375 by 1,000 to obtain 0.375 metric tonnes. Multiply 0.375 by the published 13,109 dollars per metric tonne. You get 4,915.875 dollars before rounding. Leave the input values unchanged so another reader can repeat the calculation."
         },
         {
-          "title": "The same example with an annual contract",
-          "body": "If your contract prices quarterly deliveries on the average of the three months in the quarter, take each month's row from the table, add the three figures and divide by three before converting. For Q1 2026 that is the January, February and March rows averaged to a quarterly benchmark, then divided by 1,000 for a per-kilogram figure. Never average per-kilogram and per-tonne figures together, and never mix averages of different month counts — state which months you averaged in the contract wording so the counterparty can reproduce the number from the same table."
+          "title": "Worksheet B uses kilograms",
+          "body": "Multiply 375 by 13.109 dollars per kilogram. The figure is again 4,915.875 dollars. If a report requires two decimal places and rounds half up, display 4,915.88. The agreement between the two sheets is an independent check on the unit conversion."
+        },
+        {
+          "title": "Find a small discrepancy",
+          "body": "Rounding the unit price up to 13.11 before multiplication gives 4,916.25 dollars. The difference is 37.5 cents before rounding the final totals. A gap of this scale has a different explanation from a misplaced factor of 1,000. Compare the original precision of the inputs before looking for a different market observation."
         }
       ]
     },
     {
       "id": "decide",
-      "title": "When this benchmark fits — and when it does not",
-      "body": "Use this page's figure when a contract, invoice, customs declaration, budget line or research note needs an official, citable monthly average for copper in US dollars. Do not use it when the job needs a price at a moment: a hedge tick, a purchase executed at 11:40, or an intraday spread. The table below turns that rule into the common cases, so the decision takes one glance rather than a judgement call.",
+      "title": "Which question can this benchmark answer?",
+      "body": "Use copper price history for a comparison that names a month and a series. The monthly average has a clear place in a historical report. A request for a live bid, the high price of a particular day or an agreed price for one specific delivery needs a different kind of evidence. Check the purpose of the number before choosing the file.",
       "table": {
-        "caption": "Choosing the right reference for the task",
+        "caption": "Match the observation to the question",
         "columns": [
           "Task",
           "Monthly average fits?",
@@ -91,126 +107,147 @@
         "rows": [
           {
             "cells": [
-              "Budgeting next quarter's raw-material cost",
+              "Monthly report",
               "Yes",
-              "A forward plan built on a monthly frequency should use a monthly-frequency price, and revisions are announced openly."
+              "Name the series, month and unit."
             ]
           },
           {
             "cells": [
-              "Academic or policy research on long-run commodity trends",
-              "Yes",
-              "The series runs decades back in one consistent definition, which is exactly what trend work needs."
+              "Long study",
+              "Check first",
+              "Review changes in the publisher’s definitions over the study period."
             ]
           },
           {
             "cells": [
-              "Setting the settlement price of a delivery this week",
+              "Delivery price",
               "No",
-              "A delivery happens on a day; a month-long average smooths away the very movement the settlement follows."
+              "Use the terms and date of the actual quotation."
             ]
           },
           {
             "cells": [
-              "Timing a purchase for this week's dip or spike",
+              "Daily high",
               "No",
-              "No intraday or live quotes exist here, and an average cannot tell you where today sits within its month."
+              "The monthly mean cannot identify a particular day."
             ]
           },
           {
             "cells": [
-              "Comparing copper with aluminium per unit of value",
-              "Yes",
-              "Both series share the same US$ per tonne unit, so the comparison needs no unit surgery."
+              "Metal comparison",
+              "Check first",
+              "Match the dates and units, then consider the different specifications."
             ]
           },
           {
             "cells": [
-              "Hedging a position with exchange futures",
+              "Futures contract",
               "No",
-              "Exchange contracts settle daily on exchange prices; an average of daily quotes is a different instrument."
+              "A delivery month and a historical observation have different meanings."
             ]
           }
         ]
       },
       "items": [
         {
-          "title": "The rule behind the table",
-          "body": "Match the frequency of the price to the frequency of the decision. Anything decided once a month or slower, over months or years, is served by the monthly average; anything decided by the day needs a daily source this page deliberately does not carry."
+          "title": "An example of scope",
+          "body": "A report might ask whether the November observation was above the January observation in 2026. You can answer that with the two rows. It might also ask which day produced the highest quote in November. The same monthly table cannot tell you which date that was or whether the highest daily quote occurred near the beginning or end of the month."
         }
       ]
     },
     {
       "id": "troubleshooting",
-      "title": "Troubleshooting: when your number does not match ours",
-      "body": "Most mismatches between a reader's figure and this table trace to one of four causes, in roughly this order of frequency. First, a different vintage of the data: the World Bank revises the current month and sometimes the recent ones, so a figure copied from a report printed three months ago can lag the corrected value here. The release notes record every revision we adopt, and the source link on each row opens the exact file the value was read from — compare those two before anything else. Second, a unit mismatch: Copper Development Association charts, some trade press and a few cost sheets publish US$ per pound, while this page publishes US$ per metric tonne exactly as the source does; 9,588 per tonne is about 4.35 per pound, so a factor-of-2,205 disagreement is a pounds-versus-tonnes problem, not a data problem. Third, a period mismatch: an annual average for 2025 is not the December 2025 figure, and a quarter average is not either — this table carries months only. Fourth, an index-versus-level confusion: some services publish an indexed series where a base period equals 100; those numbers cannot be compared with a dollar level at all. If none of the four explains the difference, write to the contact page with the month, the value you hold and where it came from, and the discrepancy will be checked against the publisher's file.",
+      "title": "Import and check the copper CSV",
+      "body": "The downloadable copper price history is a monthly table in chronological order. This snapshot has 59 observations, from January 2022 through November 2026. The on-page history reads in the opposite direction. Use dates as your matching keys so that a change in sort order cannot accidentally pair January 2022 with November 2026.",
       "items": [
         {
-          "title": "Why a contract formula and this table can disagree",
-          "body": "Contracts sometimes specify the average of London Metal Exchange settlement prices on the business days of a month, weighted by the number of business days, in a currency other than US dollars. The Pink Sheet instead reports the month-end monthly average in US dollars on its own publishing basis. Both are legitimate monthly benchmarks, but they are different numbers by construction, and the difference is not an error on either side. Check which basis your contract names before treating a gap as a data problem, and cite the basis in any reconciliation note."
+          "title": "Count the fields",
+          "body": "Each observation contains a month, a dollar amount per tonne, its equivalent per kilogram, a monthly percentage change, a unit, a benchmark description and a source link. A value such as 13,109.00 contains a comma. A CSV reader must keep quoted fields together or that amount will occupy two columns."
         },
         {
-          "title": "Currency conversions and unit rounding",
-          "body": "If your figure is in euros, yen or another currency, converting it to dollars with one day's rate will not reproduce a dollar monthly average, because the underlying series was averaged on its own basis. Work from the dollar column here and apply your own exchange-rate convention afterwards, stating the rate date. And keep full precision until the last step: rounding US$ 9,412.45 to 9,412 before dividing shifts the per-kilogram result in the fourth decimal, which is enough to fail an automated reconciliation against the CSV this page exports."
+          "title": "Check numeric types",
+          "body": "Some spreadsheet settings read a thousands separator as a decimal marker. Verify that the original November value imports as thirteen thousand one hundred nine. Multiply the per-kilogram field by 1,000 and compare it with the source field. Test at least one lower value as well before applying a formula to the whole column."
+        },
+        {
+          "title": "Check the percentage format",
+          "body": "The exported change contains a percent sign. Some programs import it as text while others store a decimal and format it as a percentage. Compare your import with the October to November calculation above. A factor of one hundred usually points to the percentage format being applied twice."
+        },
+        {
+          "title": "Preserve blanks",
+          "body": "The first row lacks an earlier observation within the local series. An empty percentage is appropriate there. When a later row has a missing value, check the source and the date sequence before filling it. Replacing a gap with zero can create a large artificial move in a chart."
         }
       ]
     },
     {
       "id": "cross-check",
-      "title": "Cross-checking a copper figure against another source",
-      "body": "A monthly average is easy to verify, because the publisher ships the raw series. If a client, a customs declaration or an internal report disagrees with a figure on this page, work through the four checks below in order; in practice the first one settles almost every dispute, and none of them requires data this page does not already show.",
+      "title": "Compare copper with aluminum without mixing units",
+      "body": "The [commodity dashboard](/) also shows aluminum in US dollars per metric tonne. You can compare the two monthly references using matching dates and units. In November 2026 the figures were 13,109 for copper and 3,093 for aluminum. Dividing the copper value by the aluminum value gives about 4.24.",
       "items": [
         {
-          "title": "Same month, same basis",
-          "body": "Confirm both sides quote the monthly average for the same calendar month in US$ per metric tonne, not a daily close, a weekly assessment or a spot range. A daily close on the last trading day routinely differs from that month's average by several percent in volatile months, and neither number is wrong: they measure different things."
+          "title": "Explain the ratio",
+          "body": "The result says how the two benchmark prices per equal mass compared for that month. It does not tell you how much of each metal a finished part needs. A comparison of production costs would require other information, including specifications, processing and quantities."
         },
         {
-          "title": "Same unit",
-          "body": "Convert everything to US$ per tonne before comparing. Quotes in US$ per pound are common in North American trade press, and US$ per kilogram appears in manufactured-goods cost sheets. This page's converter gives the per-kilogram figure directly; per pound is US$ per tonne divided by 2,204.62."
+          "title": "Check the neighboring month",
+          "body": "For October, divide 14,508 by 3,061. The result is about 4.74. Between the two observations, copper declined and aluminum increased slightly. The change in the ratio reflects both movements. A line chart of copper alone would omit half the explanation."
         },
         {
-          "title": "Same revision",
-          "body": "The World Bank sometimes revises a published month. A report written from the file as released in March may legitimately differ from the corrected value this site adopted at a later rebuild. The release notes record every revision, so the two figures can be traced to their respective file versions rather than argued about."
-        },
-        {
-          "title": "Same currency",
-          "body": "Non-US-dollar comparisons convert at a rate of the checker's choosing, which moves the number on its own. Compare in US dollars only, as published, and do the conversion separately as a stated assumption with its own source."
+          "title": "Plot relative movement",
+          "body": "For a common starting point, set both October levels to 100. Divide each November observation by its own October observation and multiply by 100. Copper appears near 90.36 and aluminum near 101.05. Label the chart with the starting month and identify these as calculated index values."
         }
       ]
     },
     {
       "id": "method",
-      "title": "Source, licence and update cadence",
-      "body": "All copper figures here come from the World Bank Pink Sheet monthly commodity tables, which publish month-end averages early the following month; this site re-reads them at each dataset rebuild, and the cadence and mechanics are described on [the updates page](/updates/). The Pink Sheet data is released under the CC BY 4.0 licence: you may reuse, republish and build on these figures free of charge, including commercially, provided the World Bank is credited as the source. Every table and CSV on this page carries that attribution, so a report built on this data already satisfies the terms. For what the Pink Sheet contains and how to read it directly, see [the Pink Sheet guide](/world-bank-pink-sheet-commodity-prices/).",
+      "title": "Trace a row back to its source",
+      "body": "Choose the month in the copper price history table and follow the source link to the World Bank historical monthly data. Locate the nominal copper series, read the original unit and find the row for that month. For a dated summary, locate the matching Pink Sheet edition and use the metals section. The [guide to the monthly release](/world-bank-pink-sheet-commodity-prices/) walks through the headers and files.",
       "items": [
         {
-          "title": "Revisions handled openly",
-          "body": "If the World Bank revises a past month, the corrected value is adopted at the next dataset rebuild and recorded in the release notes — never changed silently."
+          "title": "Record the edition",
+          "body": "Write down the release date, original observation and conversion formula. If a later workbook differs, first check that the row and unit match. Then compare the two publication dates and read any correction notes. Keep the earlier extract when your work needs to show which data were available at the time."
+        },
+        {
+          "title": "Write a useful caption",
+          "body": "A short caption might read “Copper, November 2026 monthly average, World Bank Pink Sheet, December 2026 edition, US dollars per metric tonne.” Add “divided by 1,000” beside the kilogram series. This separates the source observation from your own calculated column."
         }
       ]
     },
     {
       "id": "scope",
-      "title": "What these numbers are — and are not",
-      "body": "This page publishes monthly averages only: each figure is the average of a month's quotes, not a price at any moment within it. There are no live or intraday quotes here, no forecasts of where copper is heading, and no investment advice. If your task is pricing, costing or reporting against an official monthly benchmark, these figures are built for it; if your task is timing a trade, they are not."
+      "title": "Before you reuse a chart",
+      "body": "Give the start month and end month, and identify the source release. Describe the copper price history as monthly averages and make clear whether the vertical scale shows dollars per tonne, dollars per kilogram or an index. Check that the last plotted point matches the last complete observation you intended to include.",
+      "items": [
+        {
+          "title": "A partial year",
+          "body": "In this extract 2026 ends in November. If you are comparing year-to-date observations, take the same eleven months from each year. If you need a complete official annual average, use the publisher's annual figure once available. A partial sequence cannot stand in for a completed calendar year."
+        }
+      ]
+    },
+    {
+      "id": "report-check",
+      "title": "Give a reader one independent check",
+      "items": [
+        {
+          "title": "Show the path as well as the endpoints",
+          "body": "October's 14,508 sits above both of those points. A small difference between January and November can coexist with a much larger change inside the interval. Displaying the intervening monthly observations makes that clear. If space limits you to a single comparison, identify it as a comparison of two months and leave the intervening pattern open."
+        }
+      ],
+      "body": "A chart of copper price history often travels further than the spreadsheet behind it. Put one reproducible pair of observations in the accompanying text. For example, the January 2026 amount was 13,012 dollars per metric tonne. November was 13,109. The later level exceeded the earlier one by 97 dollars per tonne, about three quarters of one percent of the January level."
     }
   ],
   "faq": [
     {
-      "question": "Where do the copper numbers on this page come from?",
-      "answer": "From the World Bank Pink Sheet monthly commodity tables, read at each rebuild of this site's dataset. Every row of the table links to the source it came from, the series is published in its original unit (US$ per metric tonne) with its benchmark definition, and revisions from the publisher are adopted at the next release and logged on [the updates page](/updates/)."
+      "question": "How do I look up an individual day?",
+      "answer": "The observations here represent months. Choose a source with daily coverage and the required contract or benchmark for a particular date."
     },
     {
-      "question": "How do I convert US$ per tonne to US$ per kilogram?",
-      "answer": "Divide by 1,000 — the tonne is a thousand kilograms, so the conversion is exact and loses nothing. The converter on this page applies it to any month in the table, and the worked example in the conversion section shows the same arithmetic on a real published value."
+      "question": "Does downloading a CSV include my calculator input?",
+      "answer": "The download contains the historical observations and their calculated fields. Keep a separate record of any example you enter."
     },
     {
-      "question": "Why is the latest calendar month not shown yet?",
-      "answer": "Because of the publication lag: the Pink Sheet publishes month-end averages early the following month, so the newest month appears here weeks after it ends. The page labels the lag explicitly and shows the dataset's last-updated date, so you can see what the newest available month is and how recently it was refreshed."
-    },
-    {
-      "question": "Can I compare copper with other commodities on the same basis?",
-      "answer": "Yes. Sibling pages hold the same Pink Sheet monthly averages for other commodities — see [the coffee price history page](/commodities/coffee/) for the same table, converter and export format — and the [dashboard](/) compares the series side by side, all in their published units."
+      "question": "What does an empty change at the start mean?",
+      "answer": "The local extract has no preceding observation for that month. An empty change differs from a measured zero."
     }
   ]
 }
