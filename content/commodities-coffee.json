@@ -1,205 +1,200 @@
 {
- "title": "Coffee Price History: Pink Sheet Averages, Sources & CSV",
- "description": "Verified World Bank Pink Sheet green coffee monthly averages in US$ per kilogram, with month-over-month change, converter, CSV download and source links.",
- "h1": "Coffee price history: monthly averages from the World Bank Pink Sheet",
- "heroText": "The latest green coffee monthly average in this site's dataset is **7.05 US$/kg** for **November 2026**, down 4.7% month over month. Every value on this page is read from the [World Bank Pink Sheet release](https://www.worldbank.org/en/research/commodity-markets) this dataset was built from — nothing is typed in by hand.",
- "ctas": [
-  {
-   "label": "How the Pink Sheet data works",
-   "href": "/world-bank-pink-sheet-commodity-prices/"
-  }
- ],
- "sections": [
-  {
-   "id": "monthly-history",
-   "title": "Monthly green coffee price history",
-   "body": "Scope: monthly averages only — no live quotes, no forecasts, no investment advice. Last updated 2026-12-21.",
-   "items": [
+  "title": "Coffee Price History: Pink Sheet Averages, Sources & CSV",
+  "description": "Verified World Bank Pink Sheet green coffee monthly averages in US$ per kilogram, with month-over-month change, converter, CSV download and source links.",
+  "h1": "Coffee price history: monthly averages from the World Bank Pink Sheet",
+  "heroText": "Read coffee price history for green Arabica coffee in US dollars per kilogram. The monthly table shows how the benchmark moved, the calculator compares two prices and the CSV gives you the series for your own checks. For the full definition, use the World Bank's Other Mild Arabicas indicator description below.",
+  "ctas": [
     {
-     "title": "Newest month first",
-     "body": "Rows run from the most recent published month back through the history held in the dataset. Each row gives the date, the average in US$/kg, the month-over-month percent change and a link to the source value. On a phone the table scrolls sideways with the column headers kept in place."
-    },
-    {
-     "title": "CSV download",
-     "body": "The download mirrors the values shown in the table and adds unit, source and attribution columns, so a spreadsheet carries its own provenance."
+      "label": "How the Pink Sheet data works",
+      "href": "/world-bank-pink-sheet-commodity-prices/"
     }
-   ]
-  },
-  {
-   "id": "price-per-pound",
-   "title": "Coffee price per pound",
-   "body": "The Pink Sheet publishes this series in US$ per kilogram, but most US retail quotes, roaster price lists and futures commentary talk about the **coffee price per pound**. The conversion is exact and fixed: 1 kilogram = 2.20462 pounds, so **US$ per kg ÷ 2.20462 = US$ per pound**. Converted the other way, US$ per lb × 2.20462 = US$ per kg.\n\n**Current price per pound:** the latest month in the table above, November 2026, sits at 7.05 US$/kg, which is **US$3.20 per pound** (7.05 ÷ 2.20462 = 3.198). A year earlier, November 2025's average of 9.05 US$/kg was **US$4.10 per pound**, so the same month-over-month move of −22.1% reads on a per-pound basis as a fall from 4.10 to 3.20 US$/lb.\n\n**Historical average per pound:** across the monthly history held in the dataset (the rows in the table above), the arabica benchmark has averaged 6.31 US$/kg, which is **US$2.86 per pound**. The monthly per-pound values range from about US$1.84 to US$4.10 over that span, so the current US$3.20 per pound sits in the upper half of the recent history but below the 2025 peak.\n\n**Per-pound retail quotes vs per-kg exchange quotes:** the figures converted here are wholesale green-bean prices quoted per kg at the exchange/export level. A per-pound retail price is a different product measured in a different unit: roasted rather than green (roasting loses roughly 15–20% of weight), packaged, duty-paid and carrying retail margin on top.\n\nThat is why a supermarket price per pound of roasted coffee is always much higher than the benchmark converted above — and the two are never directly comparable.\n\n**How to use each:** the per-pound figures on this page are for the benchmark series itself in pounds; compare a retail per-pound quote only against another retail quote.\n\nThe [converter](#compare-and-convert) below keeps every underlying value in the published US$/kg unit; divide its answer by 2.20462 whenever you need it per pound.",
-   "items": [
+  ],
+  "sections": [
     {
-     "title": "The conversion, exactly",
-     "body": "Divide by 2.20462 to go from US$/kg to US$/lb, multiply by 2.20462 to go back. Check by hand: 2.20462 US$/kg × 1 kg = 2.20462 US$ per 2.20462 lb = 1.00 US$ per pound."
+      "id": "monthly-history",
+      "title": "Read the monthly Arabica price table",
+      "body": "The November 2026 observation was 7.05 US dollars per kilogram. October was 7.40. A reader comparing those two rows will see a decline of about 4.7 percent. A reader comparing November with the same month a year earlier will see a much larger decline. Both statements can be true. The difference comes from the starting month you choose.",
+      "items": [
+        {
+          "title": "Find the right month",
+          "body": "The table puts recent months at the top. To check the change beside November, move down one row to find October. Keep the month and year together when you transcribe the value. Searching for “November” in a long coffee price history can return several matches."
+        },
+        {
+          "title": "Read the change",
+          "body": "The amount changed by 35 US cents per kilogram between October and November. Divide that difference by the earlier 7.40, then multiply by 100. The result is a fall of about 4.73 percent. The table displays a single decimal place. The calculator carries the comparison to two."
+        },
+        {
+          "title": "Recognize the first observation",
+          "body": "The January 2022 row starts this local snapshot. Its change column lacks an earlier observation within the file. An empty change carries no conclusion about what happened between December and January. A recorded zero would require two comparable monthly values."
+        }
+      ]
     },
     {
-     "title": "Latest coffee price per pound",
-     "body": "November 2026: 7.05 US$/kg = US$3.20 per pound. The CSV download keeps values in the published US$ per kilogram unit; apply the same division in your spreadsheet for a per-pound column."
+      "id": "price-per-pound",
+      "title": "Convert a price per kilogram into cents per pound",
+      "body": "A frequent reason to look up coffee price history is to compare a report in dollars per kilogram with a chart labeled in US cents per pound. The price unit changes twice. First convert the mass, then the currency denomination. One international pound is exactly 0.45359237 kilograms. Multiply the price for a kilogram by that number to get dollars for a pound. Multiply again by 100 for cents.",
+      "items": [
+        {
+          "title": "Work through November",
+          "body": "Start from 7.05 dollars per kilogram. Multiplication by 0.45359237 gives 3.1978262085 dollars per pound. In cents, that is about 319.78 per pound. Keep the longer value in your calculation and round the final display to the precision your table needs."
+        },
+        {
+          "title": "Try the reverse",
+          "body": "Take a hypothetical price of 300 US cents per pound. Divide by 100 to get 3 dollars per pound. Divide that by 0.45359237 to get about 6.61 dollars per kilogram. A result near 1.36 means you multiplied by the mass factor on the return trip."
+        },
+        {
+          "title": "Make the comparison meaningful",
+          "body": "The conversion only changes the units. A chart for a particular exchange delivery month can still differ from the physical coffee indicator. Check the series definition and observation interval before treating the two converted prices as measurements of the same thing."
+        }
+      ]
     },
     {
-     "title": "Why the two quoting conventions differ",
-     "body": "Exchange and export contracts for green coffee quote per kilogram (or per tonne) because the trade settled that way; US consumers and roasters quote roasted coffee per pound because that is what the shelf sells. Unit difference alone accounts for the kg/lb factor; the grade and processing difference accounts for the much larger retail gap."
+      "id": "worked-example",
+      "title": "Compare the two Novembers in the calculator",
+      "body": "The comparison fields start with November 2025 at 9.05 dollars per kilogram and November 2026 at 7.05. This example uses two observations from the same coffee price history, twelve months apart. It can answer how the benchmark changed between those two months. It cannot give the average price over the twelve months in between.",
+      "items": [
+        {
+          "title": "First read the difference",
+          "body": "Subtract 9.05 from 7.05. The result is a decline of exactly 2.00 dollars per kilogram at the precision shown. On a one-tonne basis that difference would be 2,000 dollars. The calculator also shows 7,050 dollars for one metric tonne at the later price."
+        },
+        {
+          "title": "Then read the percentage",
+          "body": "Divide the decline of 2.00 by the starting price of 9.05. The change is about minus 22.10 percent. Going from 7.05 back to 9.05 would require a rise of about 28.37 percent. Reversing the dates changes the denominator, so reversing the sign alone would give the wrong answer. See [Limits](#limits) for what these monthly figures can tell you."
+        },
+        {
+          "title": "Try an adjacent month",
+          "body": "Replace the earlier value with 7.40 and keep the later value at 7.05. The result becomes minus 4.73 percent. The field captions still describe the original November example. If you write down this second calculation, label it October to November 2026 yourself. Editing a number does not fetch a different month."
+        }
+      ]
+    },
+    {
+      "id": "arabica-benchmark",
+      "title": "Which green coffee does the series represent?",
+      "body": "This coffee price history uses the Arabica line in the World Bank Pink Sheet. The December 2026 source describes the International Coffee Organization indicator for Other Mild Arabicas using quotations from New York and the Bremen or Hamburg markets. The short benchmark field in the local file mentions New York alone. Use the complete description from the release when identifying the indicator in your work.",
+      "items": [
+        {
+          "title": "Distinguish Arabica from Robusta",
+          "body": "The same report shows a separate Robusta series. Its November value was 3.32 dollars per kilogram. Seeing that number beside an Arabica value of 7.05 is a reason to check the row labels. Converting between pounds and kilograms cannot reconcile two distinct groups of coffee."
+        },
+        {
+          "title": "Distinguish green beans from a retail bag",
+          "body": "A retail product has already gone through some combination of processing, roasting, packing and distribution. The green commodity series does not measure the sale price of a finished bag. A small pack and a kilogram of green coffee also represent different amounts and forms of product."
+        },
+        {
+          "title": "Distinguish an indicator from a single lot",
+          "body": "Country of origin, quality specifications, shipment terms and timing can vary across lots. If a supplier uses a named reference, follow the reference in that document. The series shown here may answer a different question even when the units match."
+        }
+      ]
+    },
+    {
+      "id": "verify-source",
+      "title": "Check a specific coffee observation",
+      "body": "To verify the November row, open [the current Pink Sheet release](https://www.worldbank.org/en/research/commodity-markets) and look for the publication dated 2 December 2026. In the beverages group, locate Arabica. Read the unit on that line and the year and month at the top. For older coffee price history, use the monthly workbook rather than relying on the few recent months printed in the summary.",
+      "items": [
+        {
+          "title": "Check three adjacent months",
+          "body": "The printed values for September, October and November 2026 are 7.26, 7.40 and 7.05 dollars per kilogram. Seeing them in this order in your file is an easy check that a sort or copy operation has preserved the month labels."
+        },
+        {
+          "title": "Keep a release reference",
+          "body": "Record the edition date, series label, unit and observation month beside your calculation. The workbook link can lead to a new edition as the publisher updates the data. If you need to reproduce a historical report, keep a dated copy of the source you actually used."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "What a monthly average leaves out",
+      "body": "A month can contain changes in both directions. A monthly coffee price history cannot tell you the high and low on a particular trading day, the price offered to one grower or the premium on a particular shipment. A month with a lower average can still contain individual days above the preceding month's average.",
+      "items": [
+        {
+          "title": "Ask the question at the right frequency",
+          "body": "If your report concerns a calendar month, use the monthly observation and name the benchmark. If you need a specific date or delivery term, find a source that records it. Interpolating between two monthly values creates a model assumption and cannot reconstruct a missing daily observation."
+        }
+      ]
+    },
+    {
+      "id": "read-chart",
+      "title": "Read a chart that uses a different starting point",
+      "items": [
+        {
+          "title": "Mark the window",
+          "body": "Write the start and end month directly below the plot. If the chart is indexed to a starting value of 100, identify the month that supplies the 100. A value of about 77.90 in November 2026 on a November 2025 base describes a relative level. It is not a quotation of 77.90 dollars."
+        },
+        {
+          "title": "Keep gaps visible",
+          "body": "If your extract skips a month, look for the original cell before connecting the two points. A missing observation and a month with the same price as its neighbor produce different evidence. Compare the dates against a calendar sequence and document any gap you cannot resolve."
+        }
+      ],
+      "body": "Two charts can use exactly the same coffee price history and appear to tell different stories. A chart beginning in October 2026 shows a small decrease over one interval. A chart beginning in November 2025 includes a decline to June, a partial rise in July and August, and another fall. The last month is identical in both charts."
+    },
+    {
+      "id": "converter-csv-troubleshooting",
+      "title": "Recover a confusing result",
+      "body": "Test the two fields with 4 and 5. The difference should be 1 dollar per kilogram, the percentage change should be 25 percent and the later equivalent should be 5,000 dollars per tonne. Check the observations in the [monthly history table](#monthly-history) before restoring the November comparison.",
+      "items": [
+        {
+          "title": "A blank result",
+          "body": "Enter both prices as ordinary decimal numbers. A zero earlier price makes percentage change undefined. Putting zero in place of a missing observation answers a question you never intended to ask. Confirm the two source cells before repeating the calculation."
+        },
+        {
+          "title": "A change ten times too small",
+          "body": "Check the original decimal point, currency and mass unit in both inputs. A CSV program set up for decimal commas may treat 7.05 as text or convert it to a date. Inspect the file in a text viewer before changing the source data."
+        },
+        {
+          "title": "The file opens with extra columns",
+          "body": "The benchmark description contains punctuation. Use a CSV reader that respects quoted fields. The exported header has six fields. The final column should hold the source address for the row, with the benchmark in the field immediately before it."
+        }
+      ]
+    },
+    {
+      "id": "compare-and-convert",
+      "title": "Compare periods using the downloaded series",
+      "body": "For a three-month view of coffee price history, take the July, August and September 2026 rows. Their displayed values are 7.91, 7.97 and 7.26 dollars per kilogram. Adding those numbers gives 23.14. Dividing by three produces an equal-weight mean of about 7.71 dollars per kilogram.",
+      "items": [
+        {
+          "title": "State what you averaged",
+          "body": "This calculation gives the same weight to each monthly figure. It does not weight individual transactions or reconstruct a daily average across the quarter. If you need the published quarterly statistic, verify it against the publisher's quarterly column."
+        },
+        {
+          "title": "Test a rolling window",
+          "body": "Move the example forward by one month. Drop July's 7.91 and include October's 7.40. The new average is about 7.54. List the three months in each window so a reviewer can see which value left and which one entered."
+        }
+      ]
+    },
+    {
+      "id": "release-checks",
+      "title": "Check the CSV against the visible table",
+      "body": "Download the coffee price history as CSV and look at the first and last observations. The file starts with the earliest local month. The table on this page leads with the newest. That reversal explains why comparing only the first visible row of each can make two matching series appear different.",
+      "items": [
+        {
+          "title": "Keep an untouched price column",
+          "body": "Place cents per pound and any rolling calculations in separate columns. Include units in their headings. Pick one month at random, repeat the conversion by hand and compare the result before you use the full series."
+        }
+      ]
+    },
+    {
+      "id": "data-status",
+      "title": "Check the date range before making a chart",
+      "body": "The local December 2026 snapshot provides 59 monthly observations from January 2022 through November 2026. The final calendar year contains eleven observations. Label any comparison of those months accordingly, or use the matching eleven months of the preceding year. For a longer coffee price history, continue with the publisher's workbook."
+    },
+    {
+      "id": "source-and-license",
+      "title": "Cite the indicator and your calculations",
+      "body": "Identify the World Bank Pink Sheet as the source of the monthly benchmark, include the Arabica group and give the month and unit. Describe percentage changes and pound conversions separately. Consult the terms attached to the edition you use before distributing an extract. The [source guide](/world-bank-pink-sheet-commodity-prices/) explains how to locate the series alongside the other monthly observations."
     }
-   ]
-  },
-  {
-   "id": "worked-example",
-   "title": "Worked example: Nov 2026 vs Nov 2025",
-   "body": "Both prices below come straight from the monthly green coffee price history table above: **November 2025 at 9.05 US$/kg** and **November 2026 at 7.05 US$/kg**. Edit either coffee price per kg and the difference, the percent change and the tonne value recalculate where you are, in your browser.\n\nFormula: change = (later − earlier) ÷ earlier × 100. With the published values that is (7.05 − 9.05) ÷ 9.05 = **−22.10%**, a difference of **−2.00 US$/kg**, and one metric tonne at November 2026's average is **US$7,050**. To run the same arithmetic on any other pair of months, use the [period comparison tool](#compare-and-convert).",
-   "items": [
+  ],
+  "faq": [
     {
-     "title": "Checked output",
-     "body": "Before each release this panel is re-run against the published figures: with both prices untouched it must read a difference of -2.00 US$/kg and a change of -22.10%. If you edit a price, the panel re-derives every line from your values instead of the defaults."
+      "question": "Does the CSV contain a row for every trading day?",
+      "answer": "The records represent calendar months. The workbook link supplies the historical monthly source."
     },
     {
-     "title": "Limitations",
-     "body": "This compares two single monthly averages one year apart. It is not a year-on-year index, not a season-average comparison and not a forecast; a percent change on monthly averages can differ from one computed on daily settlement data. See [Limits](#limits) below."
+      "question": "How much was November 2026 Arabica in cents per pound?",
+      "answer": "At the displayed 7.05 dollars per kilogram, the calculation gives about 319.78 US cents per pound."
     },
     {
-     "title": "Troubleshooting",
-     "body": "A result that reads 0% or shows an empty line means a field was cleared or holds text: type the price back as a plain number such as 7.05. The coffee price by month for every other pair of months is in the table above, and the [converter](#compare-and-convert) handles the unit switch."
+      "question": "Can I use two other prices in the example?",
+      "answer": "Yes. Enter the earlier price first and keep both inputs in dollars per kilogram. Record your own period labels if you change the example."
     }
-   ]
-  },
-  {
-   "id": "arabica-benchmark",
-   "title": "What the Arabica benchmark covers",
-   "body": "The coffee series on this page tracks **Other Mild Arabicas, New York spot** — the Pink Sheet's benchmark price for washed arabica green coffee traded on the New York market — in its original published unit of **US$ per kilogram**. That single benchmark is what every figure on this page, the converter and the CSV export refer to.",
-   "items": [
-    {
-     "title": "One benchmark, one series",
-     "body": "Robusta, naturals and other coffee grades are separate Pink Sheet series and do not appear here. A figure copied from this page describes Other Mild Arabicas only; never blend it with a different grade's price."
-    },
-    {
-     "title": "Green coffee, not retail",
-     "body": "These are wholesale green (unroasted) bean prices at the terminal-market level. Roasted, packaged supermarket coffee carries roasting loss, packaging, duties and retail margin on top, so its price per kg is always higher than the benchmark here."
-    },
-    {
-     "title": "Unit as published",
-     "body": "The series stays in US$ per kilogram, exactly as the source publishes it. The [converter](#compare-and-convert) switches to US$ per metric tonne and back without altering the underlying values."
-    }
-   ]
-  },
-  {
-   "id": "verify-source",
-   "title": "How to verify a coffee row at the source",
-   "body": "Every row's Source link opens the World Bank file the value was read from, so you can check a single month of coffee price history against the publisher's own data. To verify the November 2026 row by hand: open [the current Pink Sheet release](https://www.worldbank.org/en/research/commodity-markets), find the Coffee — Arabica line (**Other Mild Arabicas**) in the monthly price table, read that month's column in US$/kg, and compare it with the table above. The full CMO monthly file this dataset was built from is linked on every row as well.",
-   "items": [
-    {
-     "title": "Attribution",
-     "body": "This page uses World Bank Pink Sheet data licensed under CC BY 4.0. You may reuse the coffee figures, including commercially, provided you credit the World Bank and note that this site has reformatted them."
-    },
-    {
-     "title": "Versioned rebuilds",
-     "body": "Each rebuild re-reads the coffee series from the source file and stores a numbered dataset version, so any figure here can be reproduced later. Release notes for each version are on the [updates page](/updates/), and the [Pink Sheet guide](/world-bank-pink-sheet-commodity-prices/) explains how to read the source tables yourself."
-    },
-    {
-     "title": "If a month is missing at the source",
-     "body": "Coffee months appear in the CMO table once the World Bank averages them. If the source has not published a month yet, this page shows a labelled gap rather than an estimate — the same rule the [homepage monthly average dashboard](/) applies to copper, aluminum and wheat."
-    }
-   ]
-  },
-  {
-   "id": "limits",
-   "title": "Limits: monthly averages only, no live quotes",
-   "body": "Coffee prices here are monthly averages of the benchmark series — nothing on this page updates intraday, quotes the current minute, or forecasts where arabica goes next.",
-   "items": [
-    {
-     "title": "Averages, not ticks",
-     "body": "Each figure is the month's average of the source's daily quotes. A single trading day inside that month can sit well above or below it, so the average is not a price anyone traded at."
-    },
-    {
-     "title": "Publication lag",
-     "body": "The Pink Sheet publishes month-end averages early the following month, so the newest row is the latest month the source has released, not the current one."
-    },
-    {
-     "title": "No forecasts, no advice",
-     "body": "There are no live quotes, no forecasts and no investment advice on this page or anywhere else on the site. Gaps are labelled and never filled with an estimate, an interpolation or a carried-forward value."
-    }
-   ]
-  },
-  {
-   "id": "converter-csv-troubleshooting",
-   "title": "Converter & CSV troubleshooting",
-   "body": "The [monthly history table](#monthly-history), the CSV download beneath it and the [period comparison and converter](#compare-and-convert) all run in your browser on this page's data, and nothing you enter is uploaded. If one of them does not behave, work through these checks before reporting it.",
-   "items": [
-    {
-     "title": "Converter gives an unexpected number",
-     "body": "Check which way you converted: US$/kg × 1,000 = US$/tonne, US$/tonne ÷ 1,000 = US$/kg. A result a factor of 1,000 off almost always means the inputs were swapped between the two fields."
-    },
-    {
-     "title": "CSV opens as one column",
-     "body": "The file is comma-separated with headers on row 1. If your spreadsheet shows everything in one column, re-import it and choose comma as the delimiter."
-    },
-    {
-     "title": "CSV rows differ from the table",
-     "body": "Every table month is exported in source order, with a month the source has not published left as an empty value cell rather than dropped — so the row count can legitimately exceed the rows with prices."
-    },
-    {
-     "title": "Comparing coffee with other commodities",
-     "body": "The [homepage monthly panel](/) holds copper, aluminum, wheat and this coffee series side by side, and the [copper price history page](/commodities/copper/) carries the same converter and CSV format for copper."
-    }
-   ]
-  },
-  {
-   "id": "compare-and-convert",
-   "title": "Compare periods and convert units",
-   "body": "Both tools run in your browser on this page's data. Nothing you enter is uploaded or tracked.",
-   "items": [
-    {
-     "title": "Compare two periods",
-     "body": "Pick an earlier and a later period; the tool averages each and shows the change between them. Formula: change = (later average − earlier average) ÷ earlier average × 100. Worked example from this dataset: October 2026 at 7.40 US$/kg against November 2026 at 7.05 US$/kg gives -4.7%."
-    },
-    {
-     "title": "Convert US$/kg and US$/tonne",
-     "body": "Multiply US$/kg by 1,000 to get US$/tonne; divide US$/tonne by 1,000 to go back. Check by hand: 1 US$/kg = 1,000 US$/tonne."
-    }
-   ]
-  },
-  {
-   "id": "release-checks",
-   "title": "What is checked before this page updates",
-   "body": "A new dataset version goes live only if these checks pass.",
-   "items": [
-    {
-     "title": "Source match",
-     "body": "The latest coffee month is spot-checked against the current Pink Sheet release. Any deviation rolls the release back rather than publishing it."
-    },
-    {
-     "title": "Tools and export",
-     "body": "The converter's worked example is redone by hand, the CSV is opened and compared with the table, and the period comparison control is exercised."
-    },
-    {
-     "title": "Reading the table",
-     "body": "The table is checked on a phone-width screen to confirm it scrolls and stays readable."
-    }
-   ]
-  },
-  {
-   "id": "data-status",
-   "title": "Data status: which months are published",
-   "body": "The Pink Sheet reports month-end prices, published early the following month. Until that release appears, the newest months on this page are shown as a gap with the reason, never as an estimate. The table and CSV mark each unpublished month instead of filling it, so a figure you copy always comes from a released World Bank file."
-  },
-  {
-   "id": "source-and-license",
-   "title": "Source and license",
-   "body": "Every monthly average comes from the World Bank Pink Sheet commodity data, and each table row and CSV record links to the release it was checked against. The Pink Sheet is published under the CC BY 4.0 license, so the figures here are free to reuse with attribution to the World Bank; the built-in converter and CSV download add no restrictions of their own."
-  }
- ],
- "faq": [
-  {
-   "question": "Where does each number on this page come from?",
-   "answer": "From the World Bank series identified in the source check above, checked against the release every row links to. If the World Bank later revises a published month, the site's next rebuild carries the revision in, so a figure saved from an earlier visit may differ from the current table."
-  },
-  {
-   "question": "Why is the most recent month not the current month?",
-   "answer": "The World Bank can only average a month once it has closed, and this page changes only when the dataset is rebuilt and checked. Until that happens, the newest row stays the newest month the source has published."
-  },
-  {
-   "question": "How is the month-over-month percent change worked out?",
-   "answer": "It applies the percent-change formula shown above to each month and the month before it. The oldest row in the table has no earlier month in the dataset, so its change is left blank rather than filled in."
-  }
- ]
+  ]
 }
