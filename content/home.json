@@ -233,7 +233,7 @@
             },
             {
               "title": "Read the column header",
-              "body": "Find Copper in the header row. In the workbook used here the series names are in row 5, with the units directly below. The copper unit is dollars per metric tonne."
+              "body": "Find Copper in the header row. In the workbook used here the series names are in row 5, with the units directly below. If the unit row is hidden or cut off, widen the column before copying a number: a unit read from the wrong row can put a figure off by a factor of 1,000."
             },
             {
               "title": "Find the month down the left side",
