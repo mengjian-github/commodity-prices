@@ -291,7 +291,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                 {section.stepGroups?.map((group) => (
                   <div key={group.heading} className="step-group">
                     <h3>{group.heading}</h3>
-                    <ol className="steps">
+                    <ol className="steps" role="list">
                       {group.steps.map((step) => (
                         <li key={step.title}>
                           <strong className="step-title">{step.title}</strong>
@@ -349,7 +349,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                 </div>
               )}
               {section.steps && (
-                <ol className="steps">
+                <ol className="steps" role="list">
                   {section.steps.map((step) => (
                     <li key={step.title}>
                       <strong className="step-title">{step.title}</strong>

@@ -863,10 +863,45 @@ input[type="file"] {
 .points { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
 .points li { margin: 0; }
 
-.steps { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 10px; max-inline-size: 68ch; }
-.steps li { margin: 0; padding-left: 4px; }
-.steps li .step-title { display: block; margin-bottom: 4px; }
-.steps li::marker { font-weight: 700; color: var(--ink); }
+/* Steps: one numbered card per step so each long item is bounded and can be
+   scanned on its own instead of stacking into a wall of prose. */
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.5rem), 1fr));
+  gap: 12px;
+  max-inline-size: none;
+}
+.steps li {
+  counter-increment: step;
+  margin: 0;
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: var(--ground);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+}
+.steps li::before {
+  content: counter(step);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 26px;
+  block-size: 26px;
+  margin-bottom: 2px;
+  border-radius: var(--radius-pill);
+  background: var(--primary-dark);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.steps li .step-title { display: block; margin-bottom: 0; }
 
 /* Worked example: editable fields, answer recomputed live */
 .worked-example {
