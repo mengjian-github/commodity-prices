@@ -1,8 +1,8 @@
 {
-  "title": "World Bank Pink Sheet Commodity Prices: Latest & History",
-  "description": "What the World Bank Pink Sheet contains, its latest monthly prices with units, and how to look up month-by-month history, plus per-kg conversion and CSV.",
+  "title": "World Bank Pink Sheet (CMO) Commodity Prices: Latest Monthly Averages",
+  "description": "World Bank Commodity Markets Outlook (CMO) Pink Sheet commodity prices: latest monthly averages with original units, month-by-month history, per-kg conversion and CSV.",
   "show_last_updated": true,
-  "lastUpdated": "2026-12-23",
+  "lastUpdated": "2026-12-31",
   "h1": "World Bank Pink Sheet commodity prices: what's inside, latest month, full history",
   "heroText": "The World Bank Pink Sheet commodity prices in this view cover four monthly series. Start with the observation month, then check the unit and the benchmark before using a figure. The December 2026 release reports November averages. The table identifies the release used here so you can compare it with a newer publication.",
   "ctas": [

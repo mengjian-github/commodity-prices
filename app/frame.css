@@ -791,12 +791,12 @@
      details, audio or a long button label and each sat unstyled on Slowed and Reverb, Mashup Maker, BPM Finder and Bank
      Statement Converter). Each selector is a :where() in the kit's layer, so any rule of the site's own wins.
      Tables read in aligned rows, and on a narrow screen a table too wide for it scrolls inside its own box instead of
-     being cut at the screen's edge (a table the page wraps in .ss-scroll scrolls there already). */
-  :where(main, .ss-section, .ss-container, .ss-tool) :where(table) { border-collapse: collapse; inline-size: 100%; }
-  :where(main, .ss-section, .ss-container, .ss-tool) :where(caption) { padding-block-end: var(--space-2xs); text-align: start; font-weight: 600; }
-  :where(main, .ss-section, .ss-container, .ss-tool) :where(th, td) { padding: var(--space-2xs) var(--space-s); text-align: start; vertical-align: top; border-block-end: 1px solid var(--line, color-mix(in srgb, currentColor 15%, transparent)); }
-  :where(main, .ss-section, .ss-container, .ss-tool) :where(thead th) { vertical-align: bottom; }
-  :where(main, .ss-section, .ss-container, .ss-tool) :where(th) { font-weight: 600; }
+     being cut at the screen's edge. A standalone .ss-scroll also owns table spacing on custom document pages. */
+  :where(main, .ss-section, .ss-container, .ss-tool, .ss-scroll) :where(table) { border-collapse: collapse; inline-size: 100%; }
+  :where(main, .ss-section, .ss-container, .ss-tool, .ss-scroll) :where(caption) { padding-block-end: var(--space-2xs); text-align: start; font-weight: 600; }
+  :where(main, .ss-section, .ss-container, .ss-tool, .ss-scroll) :where(th, td) { padding: var(--space-2xs) var(--space-s); text-align: start; vertical-align: top; border-block-end: 1px solid var(--line, color-mix(in srgb, currentColor 15%, transparent)); }
+  :where(main, .ss-section, .ss-container, .ss-tool, .ss-scroll) :where(thead th) { vertical-align: bottom; }
+  :where(main, .ss-section, .ss-container, .ss-tool, .ss-scroll) :where(th) { font-weight: 600; }
   @media (max-width: 47.99rem) {
     :where(main, .ss-section, .ss-container, .ss-tool) :where(table:not(.ss-scroll > table)) { display: block; max-inline-size: 100%; overflow-x: auto; overscroll-behavior-x: contain; }
     :where(.ss-flow table) { overflow-wrap: break-word; }
