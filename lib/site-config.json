@@ -278,6 +278,17 @@
       "navLabel": "Wheat",
       "lastModified": "2026-12-26",
       "canonical": "/commodities/wheat/"
+    },
+    {
+      "path": "/commodities/aluminum/",
+      "contentKey": "commodities-aluminum",
+      "role": "detail",
+      "title": "Aluminum Price History: World Bank Pink Sheet Averages & CSV",
+      "description": "World Bank Pink Sheet aluminum price history: monthly average prices in US$ per metric tonne, converted to US$ per kilogram, with percent change and CSV export.",
+      "index": true,
+      "navLabel": "Aluminum",
+      "lastModified": "2027-01-01",
+      "canonical": "/commodities/aluminum/"
     }
   ],
   "nav": [
@@ -304,6 +315,10 @@
     {
       "label": "Copper price history",
       "href": "/commodities/copper/"
+    },
+    {
+      "label": "Aluminum price history",
+      "href": "/commodities/aluminum/"
     },
     {
       "label": "Wheat price history",

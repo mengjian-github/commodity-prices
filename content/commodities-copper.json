@@ -182,7 +182,7 @@
     {
       "id": "cross-check",
       "title": "Compare copper with aluminum without mixing units",
-      "body": "The [commodity dashboard](/) also shows aluminum in US dollars per metric tonne. You can compare the two monthly references using matching dates and units. In November 2026 the figures were 13,109 for copper and 3,093 for aluminum. Dividing the copper value by the aluminum value gives about 4.24.",
+      "body": "The [commodity dashboard](/) also shows aluminum in US dollars per metric tonne, and the [aluminum price history](/commodities/aluminum/) gives the month-by-month series and conversions. You can compare the two monthly references using matching dates and units. In November 2026 the figures were 13,109 for copper and 3,093 for aluminum. Dividing the copper value by the aluminum value gives about 4.24.",
       "items": [
         {
           "title": "Explain the ratio",

@@ -12,6 +12,7 @@ import { PrivacyPage } from "./InnerPages";
 import { RefundPage } from "./InnerPages";
 import { TermsPage } from "./InnerPages";
 import { UpdatesPage } from "./InnerPages";
+import AluminumPage from "./AluminumPage";
 import CoffeePage from "./CoffeePage";
 import CopperPage from "./CopperPage";
 import PinkSheetGuidePage from "./PinkSheetGuidePage";
@@ -37,6 +38,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/terms/": TermsPage,
   "/updates/": UpdatesPage,
   "/world-bank-pink-sheet-commodity-prices/": PinkSheetGuidePage,
+  "/commodities/aluminum/": AluminumPage,
   "/commodities/coffee/": CoffeePage,
   "/commodities/copper/": CopperPage,
   "/commodities/wheat/": WheatPage,

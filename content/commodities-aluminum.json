@@ -1,0 +1,234 @@
+{
+  "title": "Aluminum Price History: World Bank Pink Sheet Averages & CSV",
+  "description": "World Bank Pink Sheet aluminum price history: monthly average prices in US$ per metric tonne, converted to US$ per kilogram, with percent change and CSV export.",
+  "h1": "Aluminum Price History: World Bank Pink Sheet Monthly Averages",
+  "heroText": "The latest available World Bank Pink Sheet aluminum monthly average is US$2,404 per metric tonne, which is US$2.40 per kilogram, for the July 2025 observation month reported in the August 2025 Pink Sheet release. This page is the aluminum price history: monthly averages only, with no live quotes and no forecasts, published with the same data-lag and gap labelling every commodity page carries. The table, chart and conversion cover the full month-by-month series, and the CSV export keeps the original and converted units together with the percent change and source line.",
+  "ctas": [
+    {
+      "label": "Open the full commodity dashboard",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Download the aluminum CSV",
+      "href": "/commodities/aluminum/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "latest-observation",
+      "title": "Latest observation and data status",
+      "body": "The figure above is a monthly average, not a live quote and not a forecast. It is also the newest observation on this page, not necessarily the newest one the World Bank has published: the dashboard is rebuilt at numbered releases, so a month published since the last rebuild appears at the next one. The dataset was last updated on 12 August 2025 and carries version 2025-08. Missing months in the series are shown as gaps rather than filled in, and a figure superseded by a later release is labelled stale instead of being left in place without comment, which is the same labelling used across the other commodity pages on this site.",
+      "items": [
+        {
+          "title": "Observation month",
+          "body": "July 2025 — the calendar month the average describes."
+        },
+        {
+          "title": "Release",
+          "body": "August 2025 Pink Sheet release, as published in the World Bank Commodity Markets monthly workbook."
+        },
+        {
+          "title": "Original and converted unit",
+          "body": "US$2,404 per metric tonne, equal to US$2.40 per kilogram at 1,000 kg per metric tonne."
+        },
+        {
+          "title": "Change versus the previous month",
+          "body": "Up 1.6% from the June 2025 average of US$2,367 per metric tonne (US$2.37 per kilogram)."
+        }
+      ]
+    },
+    {
+      "id": "price-history",
+      "title": "Aluminum price history, month by month",
+      "body": "The chart plots the monthly average from the first month the series carries, and the table below it gives the same point with the release that first reported it. Percent change is computed between consecutive monthly averages and is descriptive only: it says what moved and by how much, never what will move next. The first available month has no prior-month comparison, so that cell is marked rather than left blank.",
+      "items": [
+        {
+          "title": "Aluminum average price (US$/t and US$/kg)",
+          "body": "Chart of the aluminum series from the World Bank Pink Sheet, monthly averages, with the latest release marked. Alt text: chart of aluminum monthly average price in US dollars per metric tonne from the first Pink Sheet month to July 2025."
+        },
+        {
+          "title": "Month-by-month table",
+          "body": "Columns, each with a screen-reader association: observation month, release date, US$ per metric tonne, US$ per kilogram, percent change versus the previous month. The table is the accessible equivalent of the chart."
+        },
+        {
+          "title": "First row",
+          "body": "The first available month shows no prior-month comparison, marked as such in the percent-change column."
+        },
+        {
+          "title": "Header and unit labelling",
+          "body": "Every header carries its unit, and the table is captioned with its source, so a screen reader announces month, release date, US$ per tonne, US$ per kilogram and percent change in that order."
+        },
+        {
+          "title": "Sample rows",
+          "body": "June 2025: US$2,367 per tonne, US$2.37 per kilogram, percent change as shown in the previous row's comparator month. July 2025: US$2,404 per tonne, US$2.40 per kilogram, up 1.6%."
+        }
+      ]
+    },
+    {
+      "id": "csv-export",
+      "title": "CSV export of the displayed series",
+      "body": "The export contains exactly the rows and columns displayed above, in the same order, so a figure in your spreadsheet can be checked against the table on screen without hunting. Nothing is added to the file that is not visible here.",
+      "items": [
+        {
+          "title": "Columns",
+          "body": "Observation month, release date, US$ per metric tonne, US$ per kilogram, percent change versus the previous month."
+        },
+        {
+          "title": "Source attribution",
+          "body": "The file carries a source line naming the World Bank Pink Sheet aluminum monthly average and the dataset version it was exported from."
+        },
+        {
+          "title": "Gaps",
+          "body": "Missing months appear as empty values, never as zeros or interpolated numbers."
+        },
+        {
+          "title": "Working offline",
+          "body": "The export is generated in the browser from the loaded series, so it works without an account."
+        }
+      ]
+    },
+    {
+      "id": "conversion-metric-tonne",
+      "title": "Converting US$ per metric tonne to US$ per kilogram",
+      "body": "One metric tonne is exactly 1,000 kilograms, so the conversion is division by 1,000: US$ per kilogram = US$ per metric tonne ÷ 1,000. Worked example from the latest row: US$2,404 per metric tonne ÷ 1,000 = US$2.40 per kilogram when rounded to two decimal places. The unrounded value is US$2.404, and that is what the export carries, so re-multiplying it by 1,000 returns US$2,404 exactly. Rounding happens for display only.",
+      "items": [
+        {
+          "title": "Formula",
+          "body": "US$ per kilogram = US$ per metric tonne ÷ 1,000."
+        },
+        {
+          "title": "Worked example",
+          "body": "2,404 ÷ 1,000 = 2.404, displayed as US$2.40 per kilogram."
+        },
+        {
+          "title": "Check",
+          "body": "2.404 × 1,000 = 2,404 — the original tonne price, unchanged."
+        },
+        {
+          "title": "Where the calculator sits",
+          "body": "The editable converter on this page takes the tonne figure you type and returns the per-kilogram value with the arithmetic shown, so you can confirm the result before using it."
+        },
+        {
+          "title": "Common input mistake",
+          "body": "Entering a value already in US$ per kilogram into the tonne field returns a figure a thousand times too small; check the unit label on the field before reading the output."
+        }
+      ]
+    },
+    {
+      "id": "short-ton-trap",
+      "title": "The 2,204.62 lb short-ton trap",
+      "body": "A US short ton is 2,000 lb, which is 907.18474 kg. One metric tonne is 2,204.62 lb. Those two numbers are easy to swap, and swapping them quietly distorts every per-kilogram figure you produce from a short-ton price.",
+      "items": [
+        {
+          "title": "The error",
+          "body": "Dividing a US$ per short ton price by 2,204.62 understates the per-kilogram price, because the divisor is the weight of a metric tonne, not of a short ton."
+        },
+        {
+          "title": "Worked example",
+          "body": "US$2,180 per short ton ÷ 2,204.62 = about US$0.99 per kilogram, which is wrong. The correct figure is US$2,180 ÷ 907.18474 = about US$2.40 per kilogram."
+        },
+        {
+          "title": "The rule",
+          "body": "Use 907.18474 for US$ per short ton, and 1,000 for US$ per metric tonne. Match the divisor to the unit the price is actually quoted in."
+        },
+        {
+          "title": "When it bites",
+          "body": "Prices quoted per short ton from US trade sources, scrap lists and some freight documents; Pink Sheet aluminum is quoted per metric tonne, so the 1,000 kg factor is the one that applies to the table above."
+        }
+      ]
+    },
+    {
+      "id": "benchmark-and-source",
+      "title": "Benchmark definition and source",
+      "body": "The series is the World Bank Pink Sheet aluminum monthly average, published in the Commodity Markets monthly workbook as an average of daily quotations over each calendar month. It is a benchmark reference price, not a delivered price, not a contract price and not an offer.",
+      "items": [
+        {
+          "title": "Series",
+          "body": "World Bank Pink Sheet aluminum, monthly average, original unit US$ per metric tonne."
+        },
+        {
+          "title": "Primary source",
+          "body": "Download the World Bank Commodity Markets monthly workbook directly from the World Bank's own commodity markets page and check any row against it."
+        },
+        {
+          "title": "Related pages on this site",
+          "body": "The [copper price history](/commodities/copper/) uses the same monthly-average build and the same labelling, so the two can be compared on equal terms; the [Pink Sheet guide](/world-bank-pink-sheet-commodity-prices/) explains how the workbook is laid out."
+        },
+        {
+          "title": "Limits to keep in mind",
+          "body": "Monthly average only, published with a lag, no intra-month detail, and no advice attached to the number."
+        }
+      ]
+    },
+    {
+      "id": "limitations-and-checks",
+      "title": "Limitations, checks and troubleshooting",
+      "body": "A reference number is only useful if you know where it stops being true. Three limits apply to everything on this page.",
+      "items": [
+        {
+          "title": "Not a live quote and not a forecast",
+          "body": "The Pink Sheet averages a month's quotations; it does not report a moment's price and it does not project the next one. For an intraday or forward view this page is the wrong instrument."
+        },
+        {
+          "title": "Publication lag",
+          "body": "The month you want may not be published yet, and even when it is, the dashboard shows it only after the next rebuild. The release note records what was picked up each time."
+        },
+        {
+          "title": "Revisions",
+          "body": "The World Bank can revise past monthly averages; this page serves the values from its last rebuild, and any corrected value is listed in the release note rather than swapped in silently."
+        },
+        {
+          "title": "Check 1 — unit",
+          "body": "Does the row you are using say metric tonne or short ton? The conversion factor follows that label and nothing else."
+        },
+        {
+          "title": "Check 2 — month and release",
+          "body": "Confirm the observation month and the release date before quoting the figure in a report; a stale value is labelled as such."
+        },
+        {
+          "title": "Check 3 — rounding",
+          "body": "Rounding the per-kilogram value before multiplying it back will not return the tonne price exactly; round only at the end."
+        },
+        {
+          "title": "Free and local",
+          "body": "The history, chart, table, converter and CSV are free and run in your browser against the loaded dataset; no account is needed, and the Pro direction on this site sells convenience only, never access to the data."
+        }
+      ]
+    },
+    {
+      "id": "aluminum-price-history-converted-units",
+      "title": "Aluminum price history in converted units: a second worked case",
+      "body": "The worked conversion on this page pivots on one displayed row, and the same arithmetic holds for every other month in the aluminum price history. Take a row priced at US$2,500 per metric tonne: 2,500 ÷ 1,000 = US$2.50 per kilogram. The division shifts the decimal three places left and nothing else, which is why the per-kilogram column always reads as a small number beside a large one.\n\nWhen a quote arrives in another unit, convert the unit first and the per-kilogram figure second. A supplier quoting US$1,100 per short ton is quoting 907.18474 kg, so the equivalent is 1,100 ÷ 907.18474 ≈ US$1.21 per kilogram. Run that same figure through the 2,204.62 lb short-ton trap and it lands near US$0.50 per kilogram — roughly half the real cost, and the kind of error that survives into a purchase order unnoticed. The aluminum price history table stays in metric tonnes throughout, so a short-ton quote has to be restated before it can be compared with any row here.\n\nFor a quick audit of your own spreadsheet, check three rows by hand: the newest month, the first month, and one month where the percent change column shows a negative. If those three match the page, the column mapping is sound. A figure that disagrees usually means a column was read as text, or a comma-decimal locale mistook thousands for decimals on the per-tonne figures."
+    },
+    {
+      "id": "reading-the-aluminum-price-history-across-months",
+      "title": "Reading a monthly series across months",
+      "body": "The percent change column answers one narrow question: how did this month's average compare with the month before it. It is not an annual figure, it does not smooth seasonality, and it carries no signal about what the next release will show. A negative month in the aluminum price history is a comparison against the prior month, not a statement that prices are falling.\n\nBecause the buffer is a monthly average of daily quotations, a single volatile week inside a month moves the average less than it would a spot reading. Two months can carry the same average while their daily paths differed sharply, and a procurement decision that hinges on one week of movement will not be answered by this series. Treat the numbers here as the benchmark to reconcile against, and treat intra-month timing as a separate question the page cannot settle.\n\nReading the aluminum price history for a written report works best in three passes: fix the observation month you actually need, note whether that month carried a gap or stale label, then pull the percent changes only for the stretch you are discussing. Doing it in that order keeps a gap label from being read as a price event, and it keeps the converted per-kilogram column as the single unit you quote throughout the document."
+    },
+    {
+      "id": "aluminum-price-history-release-calendar-checks",
+      "title": "Checking a month against the release calendar",
+      "body": "Every row pairs an observation month with the release that reported it, and the two are never the same date. A monthly average for an observation month reaches the public in a later release, so the release date column is the audit trail: it tells you which edition of the monthly workbook produced the figure you are looking at. If a colleague cites a number with a different release attached, one of the two readings is from a different edition and the newer one governs.\n\nThe practical check is to open the World Bank CMO monthly workbook, find the aluminum row and the observation month, and compare the per-tonne figure against this page. The per-kilogram column and the percent change are derived here from those original values, so a mismatch on the original unit is the one that matters; a mismatch on a derived column points at your own rounding.\n\nThe aluminum price history on this page is a mirror of an official publication, which means its limits are the publication's limits. It is a benchmark series, not a settlement price, not a contract price, and not advice. Where a contract or an audit depends on the figure, cite the World Bank series by name and the edition that carried it."
+    },
+    {
+      "id": "aluminum-price-history-using-the-dashboard",
+      "title": "Reaching the same series from the dashboard",
+      "body": "Visitors who arrive from the homepage dashboard land on an industry comparison rather than a single metal, so a two-click route exists between the two views. The dashboard is the free monthly reference for many commodities; this page is the detail view for one of them. Neither supersedes the other, and the aluminum price history here carries the row-level depth the dashboard summary cannot fit.\n\nIf you need a second metal beside aluminum for a cost model, the copper history page uses this site's conventions for lag labels, gap marks and CSV export. Read the aluminum price history as one column of a wider table: the same release month applies to both sheets only where both carry it. The site's methodology explains how a gap is marked and what a carry-forward figure is not, and it is the shortest way to settle a disagreement about what a blank cell means."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is this a live quote?",
+      "answer": "No. Every figure on this page is a monthly average from the World Bank Pink Sheet, published after the month it describes. There are no live or intraday prices here, and no forecasts."
+    },
+    {
+      "question": "Why is the newest month not shown yet?",
+      "answer": "Two reasons can apply: the World Bank may not have published that month yet, or it has published it and the dashboard has not been rebuilt since. A new month appears on the page only at a release, and the release note records when it was added."
+    },
+    {
+      "question": "How do I convert US$ per tonne to US$ per kilogram?",
+      "answer": "Divide by 1,000: one metric tonne is exactly 1,000 kg, so US$2,404 per metric tonne is US$2.40 per kilogram when rounded to two decimals, or US$2.404 unrounded. If the price is quoted per US short ton instead, divide by 907.18474, not by 2,204.62."
+    }
+  ]
+}
