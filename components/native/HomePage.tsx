@@ -295,7 +295,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                       {group.steps.map((step) => (
                         <li key={step.title}>
                           <strong className="step-title">{step.title}</strong>
-                          {renderCopy(step.body)}
+                          <span className="step-body">{renderCopy(step.body)}</span>
                         </li>
                       ))}
                     </ol>
@@ -353,7 +353,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                   {section.steps.map((step) => (
                     <li key={step.title}>
                       <strong className="step-title">{step.title}</strong>
-                      {renderCopy(step.body)}
+                      <span className="step-body">{renderCopy(step.body)}</span>
                     </li>
                   ))}
                 </ol>

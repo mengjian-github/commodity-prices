@@ -863,37 +863,37 @@ input[type="file"] {
 .points { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
 .points li { margin: 0; }
 
-/* Steps: one numbered card per step so each long item is bounded and can be
-   scanned on its own instead of stacking into a wall of prose. */
+/* Steps: one scannable row per step — number badge, bold phrase and body in
+   one aligned column — so a list of long items reads as rows, not a wall. */
 .steps {
   margin: 0;
   padding: 0;
   list-style: none;
   counter-reset: step;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.5rem), 1fr));
-  gap: 12px;
+  gap: 0;
   max-inline-size: none;
 }
 .steps li {
   counter-increment: step;
   margin: 0;
-  padding: 14px 16px 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  background: var(--ground);
-  border: 1px solid var(--rule);
-  border-radius: var(--radius);
+  padding-block: 14px;
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  column-gap: 12px;
+  row-gap: 2px;
+  align-items: start;
 }
+.steps li + li { border-top: 1px solid var(--rule); }
 .steps li::before {
   content: counter(step);
+  grid-column: 1;
+  grid-row: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   inline-size: 26px;
   block-size: 26px;
-  margin-bottom: 2px;
   border-radius: var(--radius-pill);
   background: var(--primary-dark);
   color: #fff;
@@ -901,7 +901,14 @@ input[type="file"] {
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
-.steps li .step-title { display: block; margin-bottom: 0; }
+.steps li .step-title { grid-column: 2; grid-row: 1; display: block; margin: 0; }
+.steps .step-body {
+  display: block;
+  grid-column: 2;
+  grid-row: 2;
+  min-inline-size: 0;
+  max-inline-size: 68ch;
+}
 
 /* Worked example: editable fields, answer recomputed live */
 .worked-example {
