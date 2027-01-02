@@ -196,6 +196,151 @@ async function retainedStyle(request, response, env, ctx) {
   return response;
 }
 
+// --- POST /api/_site/events: the site's own first-party measurement record.
+// Served here in the Worker runtime, ahead of the delegated backend, so the
+// route answers (2xx, or 4xx for a body it refuses — never 404) even where
+// the backend or the asset layer cannot. The demonstrated loss: production
+// page_view rows never persisted, so multi-day traffic produced no countable
+// visits. This writer keeps the plan's rules:
+//   - ids "evt_" + 16 lowercase hex; server-only names (checkout_started,
+//     purchase, refund, paid_task, …) are refused with 400 and store nothing.
+//     Only the Worker's own code writes those, with "evs_" ids and the
+//     trusted deployment marker — a browser claim never labels them.
+//   - probes: every event carrying x-shipsite-probe / x-shipsite-qa-visit
+//     (or probe-shaped props) is stored with props.probe=1. Probe traffic is
+//     a local check only; nothing here is ever sent to production.
+//   - first-party markers: a validated site_version_id (ver_…) from the
+//     deployed build is preserved; a browser-supplied site_commit_sha is
+//     never trusted — only the trusted deployment commit (env.
+//     SHIPSITE_EVENT_VERSION, 40-hex lowercase) may label an event, and only
+//     when this deployment carries one. Never inferred from time, branch or
+//     request.
+//   - props are sanitized to a few short scalars: no raw URLs, query strings
+//     or visitor identifiers; only validated utm_source/utm_medium/
+//     utm_campaign/utm_content survive from the address.
+//   - entrance stays exactly what the kit's page_view computed (the first
+//     external/direct landing); reload, back/forward and internal navigation
+//     arrive without it and are stored without it.
+//   - sid is stored exactly as the page sent it (16 hex), which the
+//     aggregate mode never sends; consent and DNT/GPC remain the kit's
+//     decisions.
+//   - every row is inserted before the acknowledgement answers.
+const EVENT_NAME_RE = /^[a-z][a-z0-9_]{1,39}$/;
+const SERVER_ONLY_EVENT_NAMES = new Set([
+  "checkout_started", "checkout_completed", "checkout_expired", "checkout_error",
+  "payment_failed", "purchase", "refund", "paid_task",
+]);
+const EVENT_SID_RE = /^[0-9a-f]{16}$/;
+const EVENT_VERSION_RE = /^ver_[a-zA-Z0-9_.-]{1,124}$/;
+const EVENT_COMMIT_RE = /^[0-9a-f]{40}$/;
+const EVENT_PROP_RE = /^[a-z][a-z0-9_]{0,39}$/;
+const EVENT_IDENTIFIER_KEYS = /^(?:sid|shipsite_sid|session_?id|attempt_?id|ref|sfr|shipsite_ref|email|mail|user_?id|account|ip|landing|landing_path|url|href|referrer_url|raw_query|query|checkout_reference)$/i;
+
+function eventJson(body, status = 200, extra = {}) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { "content-type": "application/json", "cache-control": "no-store", ...extra },
+  });
+}
+
+function eventHex(bytes) {
+  return [...crypto.getRandomValues(new Uint8Array(bytes))].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+// The trusted deployment commit, or "" when this deployment carries none.
+function trustedEventCommit(env) {
+  const value = String(env?.SHIPSITE_EVENT_VERSION || "").trim().toLowerCase();
+  return EVENT_COMMIT_RE.test(value) ? value : "";
+}
+
+const eventMarked = (value) => value === 1 || value === true || (typeof value === "string" && /^(1|true)$/i.test(String(value).trim()));
+
+function sanitizeEventProps(raw, env, probeForced) {
+  const props = {};
+  const source = raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
+  for (const [key, value] of Object.entries(source)) {
+    if (!EVENT_PROP_RE.test(key) || EVENT_IDENTIFIER_KEYS.test(key)) continue;
+    if (key === "site_commit_sha") continue; // first-party marker: set below or not at all
+    if (key === "site_version_id") {
+      if (typeof value === "string" && EVENT_VERSION_RE.test(value)) props[key] = value.slice(0, 128);
+      continue;
+    }
+    if (key === "probe") continue; // normalized below
+    if (key.startsWith("utm_")) {
+      if (typeof value === "string" && /^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$/.test(value) && !/[?&#]/.test(value)) props[key] = value.toLowerCase();
+      continue;
+    }
+    if (typeof value === "number" && Number.isFinite(value)) { props[key] = value; continue; }
+    if (typeof value === "boolean") { props[key] = value; continue; }
+    if (typeof value === "string" && value.length <= 80 && !value.includes("://") && !/[?&#]/.test(value)) props[key] = value;
+  }
+  const entrance = eventMarked(source.entrance);
+  if (entrance) props.entrance = true;
+  props.probe = probeForced || eventMarked(source.probe) || eventMarked(source.synthetic)
+    || eventMarked(source.is_test) || eventMarked(source.qa_probe) ? 1 : 0;
+  const commit = trustedEventCommit(env);
+  if (commit) props.site_commit_sha = commit;
+  return { props, probe: props.probe, entrance: entrance ? 1 : 0 };
+}
+
+// Rate limit the QA visitor header (per plan): at most 120 posts per hour
+// per qa-visit id. Real visitors carry no such header and are never limited.
+const qaEventWindow = new Map();
+function qaVisitLimited(key) {
+  const now = Date.now();
+  const recent = (qaEventWindow.get(key) || []).filter((t) => now - t < 3600_000);
+  if (recent.length >= 120) { qaEventWindow.set(key, recent); return true; }
+  recent.push(now);
+  qaEventWindow.set(key, recent);
+  return false;
+}
+
+async function handleSiteEvents(request, env) {
+  let pathname = "/";
+  try { pathname = new URL(request.url).pathname; } catch { return null; }
+  if (pathname.replace(/\/+$/, "") !== "/api/_site/events") return null;
+  if (request.method !== "POST") return eventJson({ error: "method_not_allowed" }, 405, { Allow: "POST" });
+  const qaVisit = String(request.headers.get("x-shipsite-qa-visit") || "").trim();
+  if (qaVisit && qaVisitLimited(qaVisit.slice(0, 64))) return eventJson({ error: "rate_limited" }, 429);
+  let payload;
+  try { payload = await request.json(); }
+  catch { return new Response(null, { status: 204 }); }
+  const probeHeader = eventMarked(String(request.headers.get("x-shipsite-probe") || "").trim());
+  const events = Array.isArray(payload?.events) ? payload.events : [payload];
+  const rows = [];
+  for (const event of events) {
+    const name = typeof event?.name === "string" ? event.name.trim().slice(0, 64) : "";
+    if (!EVENT_NAME_RE.test(name)) return eventJson({ error: "bad_name" }, 400);
+    if (SERVER_ONLY_EVENT_NAMES.has(name) || name.startsWith("server_")) return eventJson({ error: "server_only_event" }, 400);
+    if (event?.mode === "none" || event?.props?.mode === "none") continue;
+    const { props, probe, entrance } = sanitizeEventProps(event?.props, env, probeHeader);
+    rows.push({
+      id: "evt_" + eventHex(8),
+      name,
+      page_path: typeof event?.path === "string" ? (event.path.split(/[?#]/)[0] || "/").slice(0, 300) : null,
+      sid: typeof event?.sid === "string" && EVENT_SID_RE.test(event.sid) ? event.sid : null,
+      props_json: JSON.stringify(props).slice(0, 2000),
+      site_version_id: typeof props.site_version_id === "string" ? props.site_version_id : null,
+      probe,
+      entrance,
+      created_at: new Date().toISOString(),
+    });
+  }
+  if (!env.DB) return eventJson({ error: "database_unavailable" }, 503);
+  let stored = 0;
+  for (const row of rows) {
+    try {
+      await env.DB.prepare(
+        "INSERT INTO shipsite_events (id, name, page_path, sid, props_json, site_version_id, probe, entrance, created_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)"
+      ).bind(row.id, row.name, row.page_path, row.sid, row.props_json, row.site_version_id, row.probe, row.entrance, row.created_at).run();
+      stored += 1;
+    } catch (error) {
+      console.error("shipsite_events insert refused", error?.message ?? error);
+    }
+  }
+  return eventJson({ ok: stored === rows.length, stored });
+}
+
 import { handleApi } from "./backend/api.mjs";
 import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
 import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
@@ -217,6 +362,9 @@ export default {
     if (authPath === "/api/auth/config" && request.method === "GET") {
       return new Response(JSON.stringify({ sign_in_ready: false }), { status: 200, headers: { "content-type": "application/json", "cache-control": "no-store" } });
     }
+
+    const eventsResponse = await handleSiteEvents(request, env);
+    if (eventsResponse) return eventsResponse;
 
     const apiResponse = await handleApi(request, env, ctx);
     if (apiResponse) return apiResponse;

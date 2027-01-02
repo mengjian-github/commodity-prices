@@ -49,21 +49,21 @@ async function rowsSince(since) {
 }
 
 async function main() {
-  const marker = new Date().toISOString();
+  const marker1 = new Date().toISOString();
 
   console.log("1. a permitted page_view persists once");
   const first = await post({
     events: [{
       name: "page_view",
       path: "/",
-      at: marker,
+      at: marker1,
       props: { section: "hero", probe: 0, entrance: 1, site_version_id: "ver_testisolated00000000" },
       sid: "a1b2c3d4e5f60718",
     }],
   });
   ok(first.status === 200, `200 acknowledged (got ${first.status})`, JSON.stringify(first.body));
   ok(first.body && first.body.stored === 1, "acknowledges stored=1", JSON.stringify(first.body));
-  let rows = await rowsSince(marker);
+  let rows = await rowsSince(marker1);
   let pageViews = rows.filter((r) => r.name === "page_view");
   ok(pageViews.length === 1, `exactly one page_view row (got ${pageViews.length})`, JSON.stringify(rows.map((r) => r.name)));
   if (pageViews[0]) {
@@ -80,6 +80,37 @@ async function main() {
     ok("probe" in storedProps, "probe preserved in props_json", String(row.props_json));
   }
 
+  console.log("1b. first-party markers: probe header, forged commit, utm hygiene");
+  const marker1b = new Date().toISOString();
+  const hdr = await fetch(BASE + "/api/_site/events", {
+    method: "POST",
+    headers: { "content-type": "application/json", "x-shipsite-probe": "1" },
+    body: JSON.stringify({
+      name: "page_view",
+      path: "/?utm_source=chatgpt.com&utm_medium=referral",
+      at: marker1b,
+      props: {
+        site_commit_sha: "f".repeat(40),
+        utm_source: "ChatGPT.com", utm_medium: "referral", utm_campaign: "launch",
+        utm_content: "bl_0123abcd-456",
+        landing: "https://elsewhere.example/x?q=1", url: "https://evil.example", email: "a@b.c",
+      },
+    }),
+  });
+  ok(hdr.status === 200, `probe-header POST answers 200 (got ${hdr.status})`);
+  rows = await rowsSince(marker1b);
+  const probeRow = [...rows].reverse().find((r) => r.name === "page_view" && Number(r.probe) === 1);
+  ok(!!probeRow, "header-marked probe stored with probe=1");
+  if (probeRow) {
+    const p = JSON.parse(String(probeRow.props_json || "{}"));
+    ok(!("site_commit_sha" in p), "forged browser site_commit_sha dropped (no trusted deployment commit locally)", probeRow.props_json);
+    ok(p.site_version_id === undefined, "no site_version_id invented", probeRow.props_json);
+    ok(p.utm_source === "chatgpt.com" && p.utm_medium === "referral" && p.utm_campaign === "launch" && p.utm_content === "bl_0123abcd-456",
+      "validated utm trio + placement utm_content survive", probeRow.props_json);
+    ok(!("landing" in p) && !("url" in p) && !("email" in p), "raw URLs, query strings and identifiers dropped", probeRow.props_json);
+    ok(Number(probeRow.entrance) === 0, "no entrance invented on a probe", String(probeRow.entrance));
+  }
+
   console.log("2. server-only names are rejected and persist nothing");
   for (const name of ["checkout_started", "checkout_completed", "purchase", "refund", "paid_task", "server_page_view"]) {
     const res = await post({ events: [{ name, path: "/", at: new Date().toISOString() }] });
@@ -94,7 +125,8 @@ async function main() {
   const notJson = await post("{oops");
   ok(notJson.status === 400 || notJson.status === 204, `unparseable body → 400/204 (got ${notJson.status})`);
 
-  const finalRows = await rowsSince(marker);
+  const marker3 = new Date().toISOString();
+  const finalRows = await rowsSince(marker3);
   const rejected = finalRows.filter((r) => r.name !== "page_view");
   ok(rejected.length === 0, "no rejected payload persisted", JSON.stringify(rejected.map((r) => r.name)));
   ok(finalRows.filter((r) => r.name === "page_view").length === 1,
